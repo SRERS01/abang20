@@ -1,0 +1,168 @@
+Friend, this is an important question because F12 DevTools is not just for looking at a website. It can help you discover weaknesses that you might completely miss if you only use Burp Suite or cURL.
+
+The key is this:
+
+F12 helps you understand what the browser is doing, why it is doing it, and what information or decisions are controlled by the client rather than the server.
+
+Let's look at practical examples.
+
+### 1\. Discovering client-side security checks
+
+Imagine a withdrawal form.
+
+The website has JavaScript that checks whether the withdrawal amount is greater than zero.
+
+```javascript
+if (amount <= 0) {
+    alert("Invalid amount");
+    return;
+}
+
+submitWithdrawal(amount);
+```
+
+Using F12 → Sources, you can inspect this JavaScript.
+
+You might discover that the validation happens only in the browser.
+
+Why does this matter?
+
+If the backend does not independently validate the amount, someone could bypass the browser's check by sending a modified request.
+
+That could be a real vulnerability.
+
+However, finding client-side validation does not automatically prove a vulnerability; the backend might perform its own checks.
+
+### 2\. Discovering hidden application logic
+
+Suppose a registration application contains:
+
+```javascript
+if (user.role === "admin") {
+    showAdminDashboard();
+}
+```
+
+Using F12, you can investigate how the browser determines which interface to display.
+
+You can then ask:
+
+* Is the role obtained from the server?
+
+* Can the user modify the role locally?
+
+* Does the backend independently enforce administrator permissions?
+
+If the backend trusts a client-controlled role, that could lead to privilege escalation.
+
+### 3\. Discovering sensitive information exposure
+
+Using F12 → Network and Sources, you might discover:
+
+* API endpoint names.
+
+* Hidden application routes.
+
+* Exposed configuration values.
+
+* Internal identifiers.
+
+* Sensitive information accidentally included in JavaScript responses.
+
+Not every exposed endpoint or identifier is a vulnerability. You must establish whether sensitive information or unauthorized functionality is actually accessible.
+
+### 4\. Discovering authentication problems
+
+Using F12 → Application, examine:
+
+* Cookies.
+
+* Local storage.
+
+* Session storage.
+
+* Authentication-related data.
+
+You can investigate whether authentication tokens are stored insecurely or whether sensitive information is unnecessarily exposed to JavaScript.
+
+### 5\. Discovering TOCTOU-related problems
+
+Consider a wallet application.
+
+Browser action sequence
+
+* User requests withdrawal
+
+    Browser sends the withdrawal request.
+
+* JavaScript processes the response
+
+    Browser updates the displayed wallet balance.
+
+* Another operation occurs
+
+    The wallet state may change on the backend.
+
+* User initiates another operation
+
+    The browser may send another request using outdated information.
+
+F12 helps you understand the browser's request sequence and whether it uses stale client-side information.
+
+Burp helps you investigate the HTTP requests.
+
+The backend investigation establishes whether a genuine TOCTOU vulnerability exists.
+
+### Where to look in F12
+
+Elements
+
+Inspect HTML structure and page elements.
+
+Potential findings: Unexpectedly exposed interface elements.
+
+Console
+
+Inspect JavaScript errors and runtime behaviour.
+
+Potential findings: Broken validation or unexpected application logic.
+
+Network
+
+Inspect requests, responses and request sequence.
+
+Potential findings: Missing checks, unexpected API responses or inconsistent workflows.
+
+Sources
+
+Inspect JavaScript files, functions and execution flow.
+
+Potential findings: Client-side trust assumptions and exposed configuration.
+
+Application
+
+Inspect cookies, storage and service workers.
+
+Potential findings: Insecure storage or exposed authentication information.
+
+### My advice: learn these in this order
+
+* Network
+
+* Sources
+
+* Application
+
+* Console
+
+* Elements
+
+Start with Network because you are already studying APIs, withdrawal workflows, race conditions and TOCTOU.
+
+One important principle to remember:
+
+A security researcher does not just ask, "What request did the browser send?"
+
+They also ask, "What decision did the browser make, what information did it trust, and did the server independently enforce the security rule?"
+
+That is how F12 becomes a vulnerability-discovery tool rather than merely a browser inspection tool.

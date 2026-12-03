@@ -1,0 +1,117 @@
+Absolutely, friend. This is an interesting connection because TOCTOU can create an opportunity for IDOR (Insecure Direct Object Reference) when an application checks ownership of an object but later uses a different object or relies on outdated ownership information.
+
+Let's understand it step by step.
+
+### 1\. First, understand IDOR
+
+IDOR happens when an application allows a user to access or modify another user's resource without properly checking authorization.
+
+Imagine a betting platform:
+
+* User A has account ID `1001`.
+
+* User B has account ID `1002`.
+
+* User A should only access their own withdrawal records.
+
+Suppose the application has this endpoint:
+
+```http
+GET /api/withdrawals/1001
+```
+
+If User A changes the ID to `1002` and the server returns User B's withdrawal details without checking ownership, that is IDOR.
+
+### 2\. How TOCTOU can lead to IDOR
+
+Now imagine the application checks ownership first and retrieves the withdrawal later.
+
+Illustrative vulnerable workflow
+
+STEP 1 — CHECK
+
+User A requests withdrawal record `1001`.
+
+Server checks that record `1001` belongs to User A.
+
+STEP 2 — TIME GAP
+
+Another operation changes the association between the record and its owner, or changes which object the reference identifies.
+
+STEP 3 — USE
+
+The application retrieves or modifies the object using the old authorization decision, without checking ownership again.
+
+Potential IDOR
+
+The important point is that the application may have authorized one object but subsequently accessed another.
+
+### 3\. What could be the other operation?
+
+For example, consider an application that allows administrators to reassign records between accounts.
+
+There are two operations:
+
+* Operation A: checks whether User A owns withdrawal record `W100`.
+
+* Operation B: an authorized administrative operation reassigns `W100` to User B.
+
+* Operation A: continues processing `W100` using its earlier ownership check.
+
+If the application uses the stale authorization decision, User A might access or modify a record that now belongs to User B.
+
+This is a hypothetical TOCTOU-to-IDOR scenario, not a claim about a particular betting platform.
+
+### 4\. Difference between ordinary IDOR and TOCTOU-assisted IDOR
+
+| Ordinary IDOR                                       | TOCTOU-assisted IDOR                                              |
+| --------------------------------------------------- | ----------------------------------------------------------------- |
+| Authorization check is missing or inadequate.       | Authorization check occurs but becomes stale.                     |
+| User accesses another user's object.                | Object ownership or identity changes between check and use.       |
+| No timing gap is necessary.                         | A check/use timing gap is essential.                              |
+| Often caused by missing object-level authorization. | Often caused by stale authorization or object-reference handling. |
+
+### 5\. How developers prevent it
+
+The important protections include:
+
+* Object-level authorization: Verify ownership for every requested object.
+
+* Atomic authorization and use: Perform authorization and the protected operation within an appropriately synchronized transaction.
+
+* Stable object identity: Ensure the object used is exactly the object that was authorized.
+
+* Version checking: Reject operations if the relevant object or ownership version has changed.
+
+* Database constraints: Enforce appropriate ownership and relationship rules.
+
+For example, rather than retrieving a withdrawal by ID alone:
+
+```sql
+SELECT *
+FROM withdrawals
+WHERE id = ?
+AND user_id = ?;
+```
+
+The application should bind the requested withdrawal ID to the authenticated user's identity.
+
+For a modification, the authorization condition should also be enforced as part of the actual update, not merely in an earlier independent check.
+
+### The researcher's most important questions
+
+When investigating a possible TOCTOU-to-IDOR vulnerability, ask:
+
+* What object is the application checking?
+
+* Who owns that object at the time of the check?
+
+* Can ownership or object identity change?
+
+* What operation can change it?
+
+* Does the application use the exact same authorized object?
+
+* Does it revalidate or atomically enforce authorization at the point of use?
+
+Remember this distinction: IDOR does not require TOCTOU, and TOCTOU does not automatically produce IDOR. But when an authorization decision becomes stale and the application uses it to access a different or reassigned object, the two vulnerability classes can intersect.

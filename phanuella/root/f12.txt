@@ -1,0 +1,218 @@
+Friend, this is where F12 DevTools becomes particularly interesting. You can use it to trace how user-controlled input travels through a website and determine whether it reaches an unsafe location in the page.
+
+We'll examine all three XSS types separately, using a local test application or an application you are authorized to test.
+
+### 1\. Reflected XSS
+
+Trace: Request → Server response → Browser rendering
+
+Reflected XSS occurs when input supplied by a user is returned in a response and handled unsafely by the browser.
+
+Example URL:
+
+```text
+http://localhost:5000/search?q=hello
+```
+
+### How to investigate with F12
+
+* Open the test application.
+
+* Press `F12`.
+
+* Select Network.
+
+* Enable Preserve log.
+
+* Enter a search term.
+
+* Select the search request.
+
+* Examine the Query String Parameters.
+
+* Inspect the Response tab.
+
+* Open Elements and locate where the search term appears.
+
+![Using API calls via the Network Panel](https://images.openai.com/static-rsc-4/hCkPwm4m0lQkRtUkezRZGmmjWJZS_WoLK0xqcvhLnkTcPwJGaBtXgITF0KnI-9GqDcdyyqyHCQ5TzBzMj2AmjccAPTYhL1nkdAbMo7YmumVx5JSkCe0_hiAljVqsiRKCk0AwE2N4QZ-KlRsNgaIFuXjkb5DZwT8qAuKwBCkhX0-dHBAVvSNu5gWh9F2VbLZD?purpose=fullsize)
+
+What are you looking for?
+
+* Does the server return your input?
+
+* Is the input inserted into HTML?
+
+* Is it escaped appropriately for its context?
+
+* Does the browser interpret it as executable markup?
+
+Remember: reflection alone does not establish XSS.
+
+### 2\. Stored XSS
+
+Trace: User input → Storage → Later retrieval → Rendering
+
+Stored XSS occurs when an application saves unsafe input and later displays it.
+
+Imagine a comment section.
+
+### How to investigate with F12
+
+Stage 1: Submission
+
+* Open Network.
+
+* Submit a harmless test comment, such as `XSS_TEST_123`.
+
+* Inspect the POST request.
+
+* Record the endpoint and submitted field.
+
+Stage 2: Retrieval
+
+* Reload the page.
+
+* Inspect the GET or Fetch/XHR request that retrieves comments.
+
+* Examine the response.
+
+* Determine whether your test comment is returned.
+
+Stage 3: Rendering
+
+* Open Elements.
+
+* Locate the comment.
+
+* Examine the resulting DOM.
+
+* Investigate how the application inserts the comment into the page.
+
+![Herramientas para desarrolladores de Chrome  |  Chrome DevTools  |  Chrome for Developers](https://images.openai.com/static-rsc-4/tYZHK6uaAuAHr6o_QJHLKbiINPismWVcD1o1rKdsJhPGUaIul2Cg4e6mi7T292XUsH_WKMyRWtb6Y3dWqwyhbkTavPV5AFu1lobHj8f5TXo1CsOXDPjNFJydXNdAXZ148VyBzkufJ8vdaFEWnxns2wymBEzb0FQaZqXs9NJCTwb549lj-F2f3iTUczcvCArZ?purpose=fullsize)
+
+The important question is whether stored input is safely encoded when displayed.
+
+### 3\. DOM-based XSS
+
+Trace: JavaScript source → Data flow → Dangerous sink
+
+This is particularly interesting because the vulnerability can exist entirely in client-side JavaScript.
+
+### Step 1: Open Sources
+
+Press F12 → Sources.
+
+Look for JavaScript files responsible for processing:
+
+* URL parameters
+
+* Search input
+
+* Hash fragments
+
+* User-generated content
+
+### Step 2: Identify possible sources
+
+Examples of JavaScript sources:
+
+```javascript
+location.search
+location.hash
+location.href
+document.referrer
+```
+
+These can contain externally influenced information.
+
+### Step 3: Identify possible sinks
+
+Look for:
+
+```javascript
+innerHTML
+outerHTML
+document.write()
+insertAdjacentHTML()
+eval()
+```
+
+These are potential dangerous sinks when they receive untrusted data.
+
+### Step 4: Trace the data flow
+
+Consider this example:
+
+```javascript
+const params = new URLSearchParams(location.search);
+
+const search = params.get("q");
+
+document.getElementById("result").innerHTML = search;
+```
+
+Your investigation is:
+
+Source
+
+`location.search`
+
+Transformation
+
+`params.get("q")`
+
+Potentially dangerous sink
+
+`innerHTML`
+
+Potential impact
+
+Browser interprets attacker-controlled HTML, potentially executing JavaScript.
+
+### Step 5: Use breakpoints
+
+In Sources, set a breakpoint on the line containing `innerHTML`.
+
+Reload the page and examine:
+
+* The value of `search`.
+
+* The call stack.
+
+* The function that supplied the value.
+
+* Whether any sanitization occurred before the assignment.
+
+This is called source-to-sink tracing.
+
+### 4\. Which F12 panel should you use?
+
+| F12 panel   | Reflected | Stored    | DOM-based |
+| ----------- | --------- | --------- | --------- |
+| Network     |           |           | Useful    |
+| Elements    | Essential | Essential | Essential |
+| Sources     | Useful    | Useful    |           |
+| Console     | Useful    | Useful    | Essential |
+| Application | Sometimes | Sometimes | Sometimes |
+
+### 5\. Your practical learning exercise
+
+I recommend learning the three types in a controlled local environment.
+
+XSS investigation checklist
+
+0/5 completed
+
+Reflected XSSTrace URL input into the server response and rendered page.
+
+Stored XSSTrace submitted input through retrieval and rendering.
+
+DOM-based XSSTrace JavaScript sources to potentially unsafe sinks.
+
+Breakpoint analysisPause execution and inspect the actual values being passed.
+
+Safe remediationCompare unsafe HTML insertion with textContent and contextual encoding.
+
+One final research principle: Finding a suspicious JavaScript function is not the same as finding a vulnerability. You must establish the complete path from attacker-controlled input to an exploitable browser context.
+
+I recommend starting with DOM-based XSS because F12 Sources, breakpoints, and source-to-sink analysis will teach you how to investigate JavaScript deeply.

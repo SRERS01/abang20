@@ -1,0 +1,32 @@
+Yes, friend! You're getting the logic.
+
+When investigating TOCTOU, one of your first tasks is to identify the important states of the resource being processed.
+
+For example, in a deposit system:
+
+| Resource        | Possible states                        |
+| --------------- | -------------------------------------- |
+| Deposit         | PENDING, SUCCESSFUL, FAILED, CANCELLED |
+| Wallet          | ACTIVE, FROZEN, BLOCKED                |
+| Transaction     | UNPROCESSED, PROCESSING, COMPLETED     |
+| Payment request | VALID, EXPIRED, REVOKED                |
+
+### Your investigation should follow this order
+
+* Identify the resource: What is the system processing?
+
+* Identify its states: What conditions can that resource have?
+
+* Identify state-changing operations: What can move it from one state to another?
+
+* Identify the check: When does the system verify its state?
+
+* Identify the use: When does the system act on that verification?
+
+* Look for stale decisions: Can the state change before use while the system still trusts the old result?
+
+### One important point
+
+You do not need to identify every state in the entire application. Concentrate on the states relevant to the operation you are investigating.
+
+Your researcher's mindset should be: Resource → States → State-changing operations → Check → Use → Security impact.

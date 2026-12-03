@@ -1,0 +1,87 @@
+Friend, you can apply TOCTOU thinking in everyday life by learning to recognize situations where something is checked, its condition changes, and someone later acts based on the old information.
+
+TOCTOU is not just a cybersecurity concept. It is also a way of reasoning about decisions, timing and changing conditions.
+
+### 1\. Five everyday examples
+
+### Example 1: School admission
+
+* Check: The gateman verifies that a student is authorized to enter.
+
+* State change: The student's permission is revoked.
+
+* Use: The gateman admits the student using the earlier approval.
+
+### Example 2: Buying a phone
+
+* Check: You inspect a phone and confirm that it is in good condition.
+
+* State change: Someone damages the phone before handing it over.
+
+* Use: You accept it based on your earlier inspection.
+
+### Example 3: Banking
+
+* Check: You verify that your account has sufficient money.
+
+* State change: Another transaction deducts money.
+
+* Use: A subsequent transaction proceeds based on the old balance.
+
+### Example 4: Online shopping
+
+* Check: A website confirms that an item is available.
+
+* State change: Another customer purchases the last item.
+
+* Use: The website still processes your order using outdated stock information.
+
+### Example 5: Workplace access
+
+* Check: A security officer verifies that an employee has permission to enter a restricted room.
+
+* State change: Management revokes the employee's access.
+
+* Use: The door system still uses the earlier authorization.
+
+### 2\. Train your brain with six questions
+
+Whenever you encounter a process, ask:
+
+* What is being checked?
+
+* What is its current state?
+
+* What can change that state?
+
+* When can the change happen?
+
+* Does the person or system still rely on the old check?
+
+* What could happen because of that?
+
+### 3\. A daily mental exercise
+
+Try this scenario:
+
+You check your wallet and find 20,000 FCFA. You decide to spend 15,000 FCFA.
+
+Before you complete the purchase, another transaction deducts 10,000 FCFA.
+
+Question: What is the possible TOCTOU problem?
+
+The purchase still relies on the earlier 20,000 FCFA balance.
+
+The wallet has a balance of 20,000 FCFA.
+
+The customer checks the wallet twice.
+
+Check answer
+
+### 4\. The principle to remember
+
+Never assume that a condition remains unchanged simply because it was true when you checked it.
+
+That is the everyday thinking behind TOCTOU.
+
+You can develop this skill by examining banking, online shopping, school admission, betting transactions and other processes, always looking for the relationship between state, time and operations.

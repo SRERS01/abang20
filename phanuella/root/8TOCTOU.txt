@@ -1,0 +1,49 @@
+Yes, friend! TOCTOU can occur in a deposit process, especially when a betting platform or financial application handles deposits through multiple endpoints or services.
+
+Let's use an example involving MTN Mobile Money.
+
+### Example: Deposit of 10,000 FCFA
+
+Suppose the platform has these operations:
+
+* `/deposit/initiate` — Starts the deposit.
+
+* `/deposit/confirm` — Confirms the payment.
+
+* `/wallet/credit` — Adds money to the wallet.
+
+Imagine this sequence:
+
+* 10:00:00 — Check
+
+    Platform checks the deposit and sees that its status is `PENDING`.
+
+* 10:00:01 — State change
+
+    Another operation marks the deposit as `CANCELLED` or `EXPIRED`.
+
+* 10:00:02 — Use
+
+    The original confirmation operation relies on the earlier `PENDING` result and credits the wallet with 10,000 FCFA.
+
+Potential TOCTOU vulnerability
+
+The problem is that the system checked one state (`PENDING`), but the state changed to (`CANCELLED`) before the wallet credit operation.
+
+### Key questions for investigating deposit TOCTOU
+
+* What does the deposit endpoint check?
+
+* What is the deposit's original state?
+
+* Which other operation can change that state?
+
+* Can that change happen between the check and wallet credit?
+
+* Does the credit operation still trust the old approval?
+
+* Can this result in an unauthorized or duplicate credit?
+
+One important distinction: Multiple deposit endpoints alone do not establish TOCTOU. You must identify a state change between a check and its corresponding use.
+
+You can investigate this safely in your own deposit-testing lab.

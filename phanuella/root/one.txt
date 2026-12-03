@@ -1,0 +1,433 @@
+### Complete guide: Unlocking the TECNO Spark 20 bootloader using Ubuntu
+
+We will start from the beginning, explain what every command does, what should happen on the phone, what you should see on Ubuntu, and what to do if something goes wrong.
+
+Your device information from our earlier conversation:
+
+| Property     | Your phone                          |
+| ------------ | ----------------------------------- |
+| Manufacturer | TECNO                               |
+| Model        | Spark 20                            |
+| Model code   | KJ5                                 |
+| Android      | 13                                  |
+| Chipset      | MediaTek MT6768                     |
+| Build number | KJ5-H6931ABCDEFGHI-T-OP-241009V1507 |
+| Computer     | Ubuntu Linux                        |
+
+### 1\. Understand what we are trying to do
+
+First, understand three different things:
+
+* ADB: Allows Ubuntu to communicate with Android while Android is running.
+
+* Fastboot: Allows Ubuntu to communicate with the bootloader before Android starts.
+
+* Bootloader unlocking: Removes the bootloader's restriction against flashing modified system images, where the manufacturer permits it.
+
+The overall process is:
+
+* Prepare the phone
+
+    Enable Developer options, OEM unlocking and USB debugging.
+
+* Prepare Ubuntu
+
+    Install ADB and Fastboot and verify the USB connection.
+
+* Back up your data
+
+    Copy photos, videos, documents and important files.
+
+* Enter Fastboot mode
+
+    Restart the phone into its bootloader.
+
+* Check unlock eligibility
+
+    Check whether Fastboot recognizes the device and whether unlocking is permitted.
+
+* Unlock the bootloader
+
+    Only proceed if the device supports the unlock operation and you are ready for a factory reset.
+
+* Verify the result
+
+    Restart Android and confirm the bootloader state.
+
+* Prepare for Magisk root
+
+    Obtain the matching firmware and patch the correct boot image.
+
+Important: We must not assume that your KJ5 accepts the standard Fastboot unlock command merely because OEM unlocking is enabled. That setting is permission to request unlocking, not proof that the manufacturer allows it.
+
+### 2\. Prepare the phone before using Ubuntu
+
+### A. Charge the phone
+
+* Aim for at least 60% battery.
+
+* Use a reliable USB cable.
+
+* Keep the phone switched on.
+
+* Do not disconnect it during the unlocking process.
+
+### B. Confirm Developer options
+
+On your TECNO:
+
+* Open Settings.
+
+* Open System or Special Function, depending on your software version.
+
+* Open Developer options.
+
+* Confirm OEM unlocking is ON.
+
+* Confirm USB debugging is ON.
+
+You already showed me a screenshot confirming both settings.
+
+### C. Understand the OEM unlocking option
+
+OEM unlocking tells Android that the bootloader may be unlocked.
+
+However, some manufacturers impose additional restrictions. A community guide for the KJ5 reports a possible TECNO ID waiting period before OEM unlocking becomes available. This is not confirmed manufacturer documentation. GitHub +1
+
+If your OEM unlocking switch is already ON, do not change it.
+
+### 3\. Prepare Ubuntu
+
+Open your Ubuntu terminal.
+
+First command:
+
+```bash
+sudo apt update
+```
+
+This refreshes Ubuntu's package information.
+
+Second command:
+
+```bash
+sudo apt install android-tools-adb android-tools-fastboot -y
+```
+
+This installs:
+
+* `adb`: Android Debug Bridge.
+
+* `fastboot`: Bootloader communication utility.
+
+Third command:
+
+```bash
+adb version
+```
+
+Fourth command:
+
+```bash
+fastboot --version
+```
+
+Both should display version information.
+
+### 4\. Connect the phone
+
+* Connect the USB cable to your computer.
+
+* Connect the other end to your TECNO.
+
+* Unlock your phone's screen.
+
+* If USB connection options appear, choose File Transfer.
+
+* If USB debugging authorization appears, choose Allow.
+
+Now run:
+
+```bash
+adb devices
+```
+
+An example of a successful result:
+
+```text
+List of devices attached
+ABC123456789    device
+```
+
+What the statuses mean:
+
+| Status       | Meaning                         |
+| ------------ | ------------------------------- |
+| device       | Connected and authorized        |
+| unauthorized | Phone has not authorized Ubuntu |
+| No devices   | Ubuntu cannot detect the phone  |
+
+If you get `unauthorized`, check your phone for the authorization prompt.
+
+If you get no devices, try another USB cable or port and check the USB debugging connection.
+
+### 5\. Back up your files
+
+This is essential because unlocking normally wipes the phone.
+
+Create a folder:
+
+```bash
+mkdir -p ~/TECNO_Backup
+```
+
+Copy accessible shared-storage files:
+
+```bash
+adb pull /sdcard/ ~/TECNO_Backup/
+```
+
+This can copy your photos, videos, downloads and documents.
+
+Check that the files actually arrived:
+
+```bash
+ls -lah ~/TECNO_Backup/
+```
+
+Also back up important WhatsApp conversations and app-specific information separately. A normal ADB file copy does not back up every private application database.
+
+### 6\. Restart the phone into Fastboot mode
+
+Now we move from Android communication to bootloader communication.
+
+Run:
+
+```bash
+adb reboot bootloader
+```
+
+What happens?
+
+* Ubuntu sends a reboot instruction to Android.
+
+* Android shuts down normally.
+
+* The phone restarts into bootloader/Fastboot mode.
+
+* You may see a Fastboot screen or a mostly blank screen.
+
+This does not unlock anything. It only changes the phone's operating mode.
+
+The Android documentation describes this same ADB-to-bootloader procedure. Android Open Source Project
+
+### 7\. Confirm Fastboot communication
+
+On Ubuntu, run:
+
+```bash
+fastboot devices
+```
+
+A successful result looks like:
+
+```text
+ABC123456789    fastboot
+```
+
+This means Ubuntu can communicate with the bootloader.
+
+If nothing appears:
+
+* Try another USB port.
+
+* Check the cable.
+
+* Check Linux USB permissions.
+
+* Try:
+
+```bash
+sudo fastboot devices
+```
+
+If `sudo fastboot devices` works but the normal command does not, the problem is likely Linux USB permissions.
+
+Do not continue until Fastboot detects your phone.
+
+### 8\. Inspect the bootloader before unlocking
+
+Run these commands individually:
+
+```bash
+fastboot getvar product
+```
+
+This asks the bootloader for its product identifier.
+
+Then:
+
+```bash
+fastboot getvar unlocked
+```
+
+This checks the current unlock status.
+
+Then:
+
+```bash
+fastboot flashing get_unlock_ability
+```
+
+This checks whether the bootloader currently permits an unlock request, where supported.
+
+Interpretation:
+
+| Result                | Meaning                                    |
+| --------------------- | ------------------------------------------ |
+| unlocked: yes         | Already unlocked                           |
+| unlocked: no          | Still locked                               |
+| get_unlock_ability: 1 | Unlock request is permitted                |
+| get_unlock_ability: 0 | Unlock request is not currently permitted  |
+| Unknown command       | This bootloader may not support that query |
+
+Some bootloaders do not implement every query. An unsupported query does not automatically mean the device is unlockable or permanently locked.
+
+Stop here if the results are unexpected. We need to understand them before attempting to modify the phone.
+
+### 9\. Request bootloader unlocking
+
+Only proceed when:
+
+* Your backup is complete.
+
+* Fastboot detects your phone.
+
+* The product identifier is consistent with your KJ5.
+
+* The phone is eligible for unlocking.
+
+* You accept the factory reset.
+
+The standard Android command is:
+
+```bash
+fastboot flashing unlock
+```
+
+What happens internally?
+
+* Ubuntu sends an unlock request.
+
+* The bootloader evaluates the request.
+
+* If permitted, the phone displays an unlock confirmation screen.
+
+* You use the volume buttons to select the confirmation.
+
+* Press Power to confirm.
+
+* The bootloader performs the unlock operation and normally erases user data.
+
+If the command returns an error such as `Not allowed`, `Flashing unlock is not allowed`, or `FAILED`, stop. Do not try random commands or unofficial bootloader modification tools.
+
+The standard command and confirmation process are documented by Android. Android Open Source Project +1
+
+### 10\. Restart the phone
+
+If unlocking succeeds, run:
+
+```bash
+fastboot reboot
+```
+
+The phone will restart.
+
+Because unlocking normally performs a factory reset, you will need to go through Android's initial setup again.
+
+You may see a warning that the bootloader is unlocked. This is normal.
+
+### 11\. Verify that the bootloader is unlocked
+
+After Android starts:
+
+Connect the phone again and run:
+
+```bash
+adb devices
+```
+
+Then:
+
+```bash
+adb shell getprop ro.boot.flash.locked
+```
+
+A result of:
+
+```text
+0
+```
+
+generally indicates that the bootloader is unlocked.
+
+You can also check:
+
+```bash
+adb shell getprop ro.boot.verifiedbootstate
+```
+
+An unlocked device may report `orange` for Verified Boot state.
+
+### 12\. What happens after bootloader unlocking?
+
+Unlocking is not the same as rooting.
+
+Bootloader
+
+Unlocked
+
+Magisk
+
+Not installed
+
+Root access
+
+Not yet available
+
+Next stage
+
+Obtain your exact firmware, identify the correct boot image, patch it using Magisk and flash it safely.
+
+### References
+
+* [Android official bootloader documentation](https://source.android.com/docs/core/architecture/bootloader/locking_unlocking?utm_source=chatgpt.com)
+
+* [TECNO KJ5 community unlocking guide](https://github.com/Nanilom/Unlock-Bootloader-Tecno-KJ5?utm_source=chatgpt.com)
+
+* [Official Magisk project](https://github.com/topjohnwu/Magisk?utm_source=chatgpt.com)
+
+### Let's perform the process together
+
+I recommend that we do not execute all the commands at once. We should verify each stage before moving to the next.
+
+Your first practical assignment
+
+Open Ubuntu Terminal and execute these commands:
+
+```bash
+sudo apt update
+sudo apt install android-tools-adb android-tools-fastboot -y
+adb version
+fastboot --version
+```
+
+Then connect your phone and execute:
+
+```bash
+adb devices
+```
+
+Send me the complete output.
+
+We will start with the Ubuntu connection, verify it, and then proceed to Fastboot. This way, we can identify problems before they affect your phone.

@@ -1,0 +1,259 @@
+Friend, this is a deep cybersecurity question. One important clarification first: there is no universally accepted ranking of the seven vulnerabilities that are impossible to prevent. In principle, a particular vulnerability class can be eliminated from a properly designed system.
+
+However, some vulnerability classes are particularly difficult to eliminate completely in complex applications because they involve concurrency, changing state, human decisions, dependencies and system boundaries.
+
+Here are seven important examples, ranked by the difficulty of achieving comprehensive prevention across large systems. This is an illustrative ranking, not an industry-standard severity ranking.
+
+### Top 7 difficult vulnerability classes to eliminate completely
+
+### 1\. Race conditions and TOCTOU
+
+Very difficult in concurrent systems
+
+What happens?
+
+Two or more operations interact with shared resources, and their execution order affects the outcome.
+
+Example:
+
+* A betting platform checks that a wallet contains 50,000 FCFA.
+
+* Another operation deducts 30,000 FCFA.
+
+* The first operation proceeds using its earlier balance check.
+
+Why difficult to eliminate completely:
+
+* Multiple threads execute simultaneously.
+
+* Microservices operate independently.
+
+* Database and external payment operations have different transaction boundaries.
+
+* Some state changes are asynchronous.
+
+Prevention: Atomic operations, locking, version checks, reservations and carefully designed transaction workflows.
+
+### 2\. Authorization vulnerabilities (IDOR and privilege escalation)
+
+What happens?
+
+A user accesses a resource or performs an operation beyond their permissions.
+
+Example:
+
+* User A should access withdrawal record W100.
+
+* User A changes the requested record ID to W200.
+
+* The server fails to verify ownership.
+
+Why difficult to eliminate completely:
+
+* Applications have many endpoints.
+
+* Different resources have different ownership rules.
+
+* New features introduce new authorization paths.
+
+* Background jobs and administrative operations may bypass normal authorization mechanisms.
+
+Prevention: Centralized authorization, object-level permission checks, least privilege and automated authorization testing.
+
+### 3\. Business logic vulnerabilities
+
+What happens?
+
+The application performs technically valid operations in an incorrect business sequence.
+
+Example:
+
+* A betting platform allows a bonus to be claimed.
+
+* A user changes their account or transaction state.
+
+* The application grants the bonus twice because it fails to enforce the intended business rule.
+
+Why difficult to eliminate completely:
+
+* Business rules can be complicated.
+
+* Different operations interact.
+
+* Developers may overlook unusual sequences.
+
+* Requirements change over time.
+
+Prevention: Explicit business invariants, state machines, transaction controls and scenario-based testing.
+
+### 4\. Memory corruption vulnerabilities
+
+Examples include:
+
+* Buffer overflow.
+
+* Buffer underflow.
+
+* Use-after-free.
+
+* Out-of-bounds access.
+
+* Double free.
+
+What happens?
+
+Software accesses memory incorrectly.
+
+Example:
+
+A C application allocates 10 bytes but attempts to copy 20 bytes into that buffer.
+
+Why difficult to eliminate completely:
+
+* Complex memory management.
+
+* Unsafe programming languages.
+
+* Incorrect length calculations.
+
+* Interactions between threads and memory lifetimes.
+
+Prevention: Memory-safe languages, bounds checking, sanitizers, secure libraries and code auditing.
+
+### 5\. Authentication and session vulnerabilities
+
+What happens?
+
+An application incorrectly establishes or maintains a user's identity.
+
+Examples:
+
+* Session fixation.
+
+* Session hijacking.
+
+* Weak authentication recovery.
+
+* Incorrect token expiration.
+
+* Inadequate session invalidation.
+
+Why difficult to eliminate completely:
+
+* Authentication involves multiple components.
+
+* Sessions may exist across several services.
+
+* Tokens can be exposed through different channels.
+
+* Account recovery introduces additional security requirements.
+
+Prevention: Secure session management, strong authentication, short-lived tokens where appropriate, rotation and proper revocation.
+
+### 6\. Supply-chain and dependency vulnerabilities
+
+What happens?
+
+An application depends on an external library, package, service or component containing a security weakness.
+
+Example:
+
+A betting application uses a third-party library with a vulnerability that permits attackers to execute unintended code.
+
+Why difficult to eliminate completely:
+
+* Dependencies change.
+
+* New vulnerabilities are discovered.
+
+* Transitive dependencies may be overlooked.
+
+* Developers do not control every upstream component.
+
+Prevention: Dependency scanning, software bills of materials (SBOMs), signed packages, patch management and dependency minimization.
+
+### 7\. Configuration and deployment vulnerabilities
+
+What happens?
+
+A secure application is deployed with unsafe infrastructure settings.
+
+Examples:
+
+* Publicly exposed database.
+
+* Excessive cloud permissions.
+
+* Debug mode enabled in production.
+
+* Incorrect firewall rules.
+
+* Exposed administrative interfaces.
+
+Why difficult to eliminate completely:
+
+* Infrastructure changes frequently.
+
+* Different environments have different settings.
+
+* Human mistakes occur.
+
+* Cloud permissions and network policies are complex.
+
+Prevention: Infrastructure as Code, configuration scanning, least privilege, continuous monitoring and secure deployment pipelines.
+
+### Comparison table
+
+| Rank | Vulnerability class       | Main difficulty                   |
+| ---- | ------------------------- | --------------------------------- |
+| 1    | Race conditions / TOCTOU  | Concurrent state changes          |
+| 2    | IDOR / authorization      | Many objects and permission paths |
+| 3    | Business logic            | Complex operation sequences       |
+| 4    | Memory corruption         | Memory safety and lifetime        |
+| 5    | Authentication / sessions | Identity across components        |
+| 6    | Supply chain              | External dependencies             |
+| 7    | Configuration             | Changing infrastructure           |
+
+### The deeper lesson: Why perfect security is difficult
+
+Consider a modern betting platform:
+
+A simplified system architecture
+
+User / Mobile Application
+
+Authentication and API Gateway
+
+Wallet Service
+
+Betting Service
+
+Withdrawal Service
+
+Database
+
+External MTN Mobile Money Integration
+
+Every component introduces different states, permissions, dependencies and operations.
+
+A weakness may not exist in any individual component but may emerge from how two or more components interact.
+
+### My most important advice for your security research
+
+Don't focus only on finding a vulnerability name.
+
+Train yourself to investigate five underlying questions:
+
+* State: What information or resource does the system maintain?
+
+* Time: When can that information change?
+
+* Operations: Which actions read or modify it?
+
+* Trust: What does the system trust, and why?
+
+* Consistency: Does the system preserve its security rules across all operations?
+
+These five questions are particularly powerful for understanding TOCTOU, IDOR and business logic vulnerabilities.
+
+Remember: Difficult to eliminate completely does not mean impossible to prevent. A well-designed system can eliminate specific vulnerability paths and reduce the remaining risk through layered security, testing and monitoring.

@@ -1,0 +1,70 @@
+Not all, friend. But F12 DevTools is very useful for discovering, investigating and confirming many types of Cross-Site Scripting (XSS).
+
+Let's distinguish the three main XSS categories.
+
+| XSS type      | Can F12 help find it? |
+| ------------- | --------------------- |
+| Reflected XSS | Yes                   |
+| Stored XSS    | Yes                   |
+| DOM-based XSS | Yes                   |
+
+### How F12 helps with each type
+
+1\. Reflected XSS
+
+A value supplied in a URL or request is reflected into the webpage.
+
+Use:
+
+* Network: inspect the request and response.
+
+* Elements: inspect how the value appears in the page.
+
+* Sources: investigate the JavaScript processing it.
+
+2\. Stored XSS
+
+An application saves user input and later displays it to other users.
+
+Use:
+
+* Network: inspect submission and retrieval requests.
+
+* Elements: inspect the rendered content.
+
+* Sources: investigate how the content is inserted into the page.
+
+3\. DOM-based XSS
+
+JavaScript takes untrusted data and inserts it into the page unsafely.
+
+Use:
+
+* Sources: follow the JavaScript execution.
+
+* Console: inspect runtime errors and test behaviour.
+
+* Elements: inspect the resulting DOM.
+
+### Example of a potentially vulnerable JavaScript pattern
+
+```javascript
+const params = new URLSearchParams(location.search);
+const name = params.get("name");
+
+document.getElementById("welcome").innerHTML = name;
+```
+
+The important issue is that untrusted URL input is inserted using `innerHTML` without safe handling.
+
+A safer approach is:
+
+```javascript
+document.getElementById("welcome").textContent = name;
+```
+
+### Important distinction
+
+F12 can help you discover a potential XSS vulnerability, but simply seeing `innerHTML` does not prove XSS. You must establish that attacker-controlled input can reach an unsafe execution context.
+
+My recommendation: Learn DOM-based XSS using F12 Sources first. It will teach you how to trace data from its source to its destination (often called source-to-sink analysis).

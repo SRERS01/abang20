@@ -1,0 +1,88 @@
+Friend, let's distinguish browser activities from network activities. A browser does much more than send HTTP requests.
+
+Below is a practical comparison of browser activities and whether Burp Suite can observe them directly.
+
+### Browser activities vs Burp Suite
+
+| Browser activity                             | Can Burp observe it?                |
+| -------------------------------------------- | ----------------------------------- |
+| Opening a website                            | Yes                                 |
+| Navigating between pages                     | Yes                                 |
+| Clicking a login button                      | No                                  |
+| Clicking a registration button               | No                                  |
+| Submitting a form (HTTP request)             | Yes                                 |
+| Typing into an input field                   | No                                  |
+| Selecting a dropdown option                  | No                                  |
+| Scrolling a webpage                          | No                                  |
+| Hovering over an element                     | No                                  |
+| JavaScript execution                         | No                                  |
+| JavaScript-generated HTTP requests           | Yes                                 |
+| Fetch API requests                           | Yes                                 |
+| XMLHttpRequest (XHR)                         | Yes                                 |
+| GET requests                                 | Yes                                 |
+| POST requests                                | Yes                                 |
+| PUT requests                                 | Yes                                 |
+| PATCH requests                               | Yes                                 |
+| DELETE requests                              | Yes                                 |
+| HTTP response headers                        | Yes                                 |
+| HTTP response body                           | Yes                                 |
+| HTTP cookies transmitted                     | Yes                                 |
+| Local storage changes                        | No                                  |
+| Session storage changes                      | No                                  |
+| IndexedDB changes                            | No                                  |
+| DOM modifications                            | No                                  |
+| HTML page structure                          | No                                  |
+| CSS styling changes                          | No                                  |
+| JavaScript console errors                    | No                                  |
+| JavaScript debugging                         | No                                  |
+| Browser cache activity                       | Partially                           |
+| Image and stylesheet downloads               | Yes                                 |
+| File downloads over HTTP                     | Yes                                 |
+| WebSocket communication                      | Yes                                 |
+| Server-Sent Events (SSE)                     | Yes                                 |
+| DNS lookup details                           | No                                  |
+| TLS handshake details                        | Partially                           |
+| Browser geolocation access                   | No                                  |
+| Camera or microphone access                  | No                                  |
+| Clipboard operations                         | No                                  |
+| Notifications                                | No                                  |
+| Service worker execution                     | No                                  |
+| Service worker network requests              | Yes, if traffic passes through Burp |
+| Browser permissions                          | No                                  |
+| Page rendering                               | No                                  |
+| Form validation performed only by JavaScript | No                                  |
+| Browser-generated navigation request         | Yes                                 |
+
+Here, Yes means Burp can observe the relevant network communication, not necessarily the underlying browser action.
+
+### The three tools together
+
+![Retrieve a HAR file](https://images.openai.com/static-rsc-4/d0f2or0T5APST9WB2GpfUmNVl9szNYvuipj5bQnZRaqArd-PiFGYw-4knaAb9L94iTGKkbOTjryzYCWmIbxnLnH5nPZO9quQxaTBetLj0xi6UXaIkeFaCabGg55E3O9PCWRnlGiPHS0U9aOQsc_rXV-ezv5ehsYFOqam_5baMrodrggU85b9XK8tK3tfCVtx?purpose=fullsize)
+
+F12 – Browser DevTools
+
+Examines browser internals, JavaScript, DOM, storage and network activity.
+
+![W 600: Web Security Academy & Burp (20 pts)](https://images.openai.com/static-rsc-4/tR2U6gWJRXsjpVDbmHz9dW8f6RKE3rNp646fT1JZr7rbos5oSGf1Y0ePpeXAvT4L5f4LLs8nT3VoI64xXWYHPRD08dv5MRKcgeEklgoPOs3-E4lbJy_Ci9Hmx2k7HgJ5jhDpiPRYHuRaRpIPSRDRp0yAF0wbDVMahDErBTPcWfsPd8VbkZ0HsVvfG3l1GvRO?purpose=fullsize)
+
+Burp Suite
+
+Intercepts, inspects, modifies and replays HTTP communication.
+
+![How to Use Chef with Vagrant for Local Infrastructure Testing: A Step-by-Step Guide | Medium](https://images.openai.com/static-rsc-4/rBTbXouhwmYuG0DCzxBFmyWvMwHiPCdPYH9P1-gfrseJClyK9JykGzebOFXBLK22L7nlR48QdeRQLPXt97msnQdik81tOKK0xxSOagnGHqqC59otrAIcxHWdZDTPT3PmRHaZohFMsnJsunXI560ZG6B4xxuGd22rNPFDcciD2BxO_TuUUxBqPJCgyrqetHYy?purpose=fullsize)
+
+cURL
+
+Sends requests directly from the command line and examines server responses.
+
+### The most important lesson
+
+Suppose you click Withdraw.
+
+* F12 can show the click-related JavaScript, browser behaviour and resulting network request.
+
+* Burp can capture the withdrawal HTTP request and its response.
+
+* cURL can independently reproduce that HTTP request.
+
+For your TOCTOU research, this distinction matters because observing a browser action is not the same as observing the backend state transition it triggers.

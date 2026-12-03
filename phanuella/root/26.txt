@@ -1,0 +1,89 @@
+Exactly, friend. That is the central skill in TOCTOU research: understanding the relationship between STATE, TIME, and OPERATIONS.
+
+Let's break those three concepts down.
+
+### 1\. State — What is true in the system?
+
+State is the condition of a resource at a particular moment.
+
+Examples:
+
+* Wallet balance = 50,000 FCFA.
+
+* Account status = Active.
+
+* Withdrawal status = Pending.
+
+* MTN payment status = Successful.
+
+### 2\. Time — When can that state change?
+
+You investigate whether something can change between verification and use.
+
+For example:
+
+* At 10:00:00, wallet balance is 50,000 FCFA.
+
+* At 10:00:01, another transaction deducts 20,000 FCFA.
+
+* At 10:00:02, the original withdrawal proceeds using the earlier balance check.
+
+### 3\. Operations — What actions interact with that state?
+
+Examples:
+
+* `/wallet/balance`
+
+* `/withdraw/validate`
+
+* `/withdraw/submit`
+
+* `/wallet/debit`
+
+* `/wallet/refund`
+
+You investigate how these operations read, modify and rely on shared state.
+
+### Putting everything together
+
+TOCTOU investigation model
+
+STATE
+
+### 50,000 FCFA
+
+Initial wallet balance
+
+CHECK
+
+Withdrawal validates that 40,000 FCFA is available.
+
+Time gap
+
+STATE CHANGES
+
+Another operation deducts 20,000 FCFA.
+
+USE
+
+Original withdrawal proceeds using the earlier approval.
+
+Illustrative vulnerable workflow. A properly atomic withdrawal would prevent this stale approval from authorizing an invalid debit.
+
+### The five questions to train your mind
+
+Whenever you investigate an application, ask:
+
+* What resource or condition is being checked?
+
+* Which operation performs the check?
+
+* What other operation can change that state?
+
+* When does the original operation use the checked resource?
+
+* Does the system guarantee that the checked state remains valid at the point of use?
+
+One important distinction: finding a time gap is not enough to prove TOCTOU. You must demonstrate that the state changed, the later operation relied on the stale check, and the system's protection failed.
+
+That is the thinking process that turns ordinary endpoint testing into serious business-logic security research.

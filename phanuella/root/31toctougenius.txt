@@ -1,0 +1,186 @@
+Friend, this is one of the most important concepts in advanced application security: distributed TOCTOU vulnerabilities across microservices.
+
+Let's build a realistic example using a betting company connected to MTN Mobile Money.
+
+### 1\. Understand the architecture
+
+Imagine a betting company has four independent services.
+
+Deposit Service
+
+Receives and verifies deposit requests
+
+Wallet Service
+
+Manages customer balances and ledger entries
+
+Withdrawal Service
+
+Checks eligibility and processes withdrawals
+
+MTN MoMo Integration
+
+Communicates with the external payment provider
+
+Each service has its own security protections.
+
+For example:
+
+| Service         | Protections                                    |
+| --------------- | ---------------------------------------------- |
+| Deposit         | Idempotency and transaction verification       |
+| Wallet          | Database transactions and atomic updates       |
+| Withdrawal      | Server-side validation and row locking         |
+| MTN integration | Transaction references and status verification |
+
+At first glance, everything looks secure.
+
+But there is another problem to investigate.
+
+### 2\. How TOCTOU can still occur
+
+Consider this scenario.
+
+A customer has 50,000 FCFA in their betting wallet.
+
+They request a withdrawal of 40,000 FCFA.
+
+### Step 1: Withdrawal service checks the balance
+
+The withdrawal service asks the wallet service:
+
+"Does this customer have 40,000 FCFA available?"
+
+The wallet service responds:
+
+"Yes. Available balance: 50,000 FCFA."
+
+The validation succeeds.
+
+### Step 2: Time gap
+
+Before the withdrawal is committed, another legitimate operation changes the customer's wallet state.
+
+For example, a separate financial operation reserves 30,000 FCFA for another transaction.
+
+The available balance is now only 20,000 FCFA.
+
+### Step 3: Withdrawal service uses the earlier result
+
+The withdrawal service continues based on its earlier successful validation.
+
+The problem is that its validation result no longer represents the current available balance.
+
+Distributed TOCTOU timeline
+
+T1 — Check
+
+Withdrawal service receives confirmation of 50,000 FCFA.
+
+T2 — State changes
+
+Another service reserves 30,000 FCFA.
+
+T3 — Use
+
+Withdrawal service attempts to use the old 50,000 FCFA validation.
+
+Notice something important:
+
+The wallet service may have correctly implemented atomic updates. The withdrawal service may have correctly implemented server-side validation.
+
+The weakness is in the coordination between them.
+
+### 3\. Why the seven protections did not prevent it
+
+| Protection               | What went wrong                                                                                |
+| ------------------------ | ---------------------------------------------------------------------------------------------- |
+| Database transactions    | Each service has its own transaction; they are not automatically one global transaction.       |
+| Row-level locking        | The lock may not remain held across the service boundary.                                      |
+| Atomic balance updates   | The withdrawal service may use an earlier validation result rather than an atomic reservation. |
+| Idempotency keys         | Preventing duplicate requests does not guarantee fresh balance information.                    |
+| Transaction references   | Identifying a transaction does not guarantee current wallet state.                             |
+| Server-side validation   | Validation can become stale after it succeeds.                                                 |
+| State-machine validation | Valid transaction statuses do not automatically guarantee sufficient available balance.        |
+
+This is why distributed-system security requires examining the complete workflow, not just individual services.
+
+### 4\. Another example: MTN deposit and wallet credit
+
+Imagine:
+
+* MTN payment reference: `MTN12345`
+
+* Deposit amount: 10,000 FCFA.
+
+* Betting account: Customer A.
+
+The deposit service verifies that the MTN transaction succeeded.
+
+The wallet service then receives a credit instruction.
+
+The deposit service has idempotency protection, and the wallet service uses atomic database transactions.
+
+However, suppose the deposit service records that the transaction was processed separately from the wallet credit.
+
+A failure occurs between those two operations.
+
+The payment may be marked processed while the wallet credit is not completed.
+
+The customer has paid, but the betting wallet has not received the money.
+
+This is not automatically a TOCTOU vulnerability. It is a distributed transaction consistency problem.
+
+It becomes a TOCTOU issue if a later operation relies on an outdated transaction state or verification result.
+
+### 5\. What should a security researcher investigate?
+
+There are five particularly important areas:
+
+| Area                   | What to investigate                                          |
+| ---------------------- | ------------------------------------------------------------ |
+| Service communication  | How does one service transfer validation results to another? |
+| State freshness        | Can the state change after verification?                     |
+| Transaction boundaries | Which operations share a database transaction?               |
+| Lock boundaries        | Are locks maintained for the entire critical operation?      |
+| Failure recovery       | What happens when one service succeeds and another fails?    |
+
+### 6\. How developers prevent these problems
+
+Some important solutions include:
+
+* Atomic reservation: Reserve the required wallet funds before proceeding with the withdrawal.
+
+* Version checking: Reject an operation if the wallet version has changed since validation.
+
+* Optimistic concurrency control: Use version numbers or conditional database updates to detect conflicting modifications.
+
+* Transactional outbox: Reliably coordinate database changes with messages sent to other services.
+
+* Idempotent processing: Ensure retries do not create duplicate financial effects.
+
+* Reconciliation: Compare MTN transaction records against betting-wallet records and resolve discrepancies.
+
+### 7\. Test your understanding
+
+Suppose a betting company implements all seven protections.
+
+The withdrawal service checks that a customer has 50,000 FCFA.
+
+The wallet service then reserves 30,000 FCFA for another transaction.
+
+The withdrawal service still uses its earlier validation result.
+
+What is the main weakness in this scenario?
+
+The validation result became stale before use.
+
+The MTN transaction reference is too long.
+
+The company does not have an idempotency key.
+
+The customer has a betting account.
+
+Check answer
+
+The central lesson: A system can have secure individual components but an insecure interaction between those components. That interaction is one of the most important places to investigate when auditing financial applications.

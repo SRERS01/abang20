@@ -1,0 +1,5 @@
+The most important distinction
+TOCTOU: The system checked something, its state changed, and the system used the outdated verification.
+Pure race condition: Concurrent operations interfered with one another, producing an incorrect result, without necessarily involving an outdated check.
+Remember this exam-ready statement:
+All TOCTOU vulnerabilities are race conditions, but not all race conditions are TOCTOU vulnerabilities.

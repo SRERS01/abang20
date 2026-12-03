@@ -1,0 +1,55 @@
+Friend, let's create a perfect TOCTOU example using your gateman analogy.
+
+### Scenario: The gateman checks a student's identity and permission
+
+The school has a rule:
+
+Only students whose school fees are fully paid are allowed to enter.
+
+Student A has paid their fees, so the school database shows:
+
+Student A — Fees paid.
+
+### What happens?
+
+1\. CHECK — 7:30 AM
+
+The gateman checks Student A's ID number against the school's database.
+
+Result: Fees paid. Student A is allowed to enter.
+
+2\. TIME GAP — 7:31 AM
+
+The school administration updates Student A's record because a payment reversal has occurred.
+
+Student A's status changes from PAID to UNPAID.
+
+3\. USE — 7:32 AM
+
+The gateman relies on the earlier approval and allows Student A to enter without checking the current payment status.
+
+TOCTOU vulnerability
+
+### Why is this genuine TOCTOU?
+
+Look at the three elements:
+
+| Element | What happened                           |
+| ------- | --------------------------------------- |
+| Check   | Student A's fees were paid.             |
+| Time    | The payment status changed.             |
+| Use     | The gateman relied on the old approval. |
+
+The condition that was checked changed before the permission was used.
+
+### How could the gateman prevent it?
+
+The gateman could verify the student's current eligibility immediately before admission, using a system that ensures the verification remains valid for that admission.
+
+In a real computer system, simply checking again may still leave another time gap. The check and admission decision should be properly synchronized or tied to a valid authorization.
+
+The fundamental lesson:
+
+TOCTOU is not simply someone changing something after a check. It is someone or something changing the relevant state after verification, while the system still relies on the earlier verification.
+
+That is the distinction you should always remember.

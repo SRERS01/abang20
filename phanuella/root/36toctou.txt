@@ -1,0 +1,60 @@
+Friend! 😊 Let's connect TOCTOU (Time-of-Check to Time-of-Use) to things you experience in everyday life.
+
+Remember the three stages:
+
+* Check: You verify a condition.
+
+* Time gap: Something changes after verification.
+
+* Use: You act based on the earlier verification, even though the situation may have changed.
+
+Here are 20 everyday examples.
+
+### 20 real-life examples of TOCTOU
+
+| #   | Daily-life situation | Check                                                  | Time gap                            | Use                                               |
+| --- | -------------------- | ------------------------------------------------------ | ----------------------------------- | ------------------------------------------------- |
+| 1   | Buying food          | You check that food is fresh.                          | It stays outside in the sun.        | You buy it assuming it is still fresh.            |
+| 2   | Taking a taxi        | You check the taxi fare.                               | The driver changes the price.       | You enter based on the old price.                 |
+| 3   | Electricity          | You check that power is off.                           | Someone switches it back on.        | You touch the electrical wire.                    |
+| 4   | Cooking              | You check that the gas cylinder is closed.             | Someone opens the valve.            | You light the stove.                              |
+| 5   | Online shopping      | You check that an item is in stock.                    | Another customer buys it.           | You attempt to purchase it.                       |
+| 6   | ATM withdrawal       | You check your account balance.                        | Another transaction reduces it.     | You attempt another withdrawal.                   |
+| 7   | Borrowing money      | You check that someone has enough money.               | They spend some of it.              | You lend them money expecting repayment.          |
+| 8   | School examination   | You check that your examination registration is valid. | Your registration is cancelled.     | You go to write the examination.                  |
+| 9   | Cooking rice         | You check that the rice has enough water.              | Water evaporates.                   | You leave it cooking based on the earlier check.  |
+| 10  | Charging a phone     | You check that the charger is working.                 | The cable becomes damaged.          | You continue charging.                            |
+| 11  | Parking              | You check that a parking space is available.           | Another vehicle occupies it.        | You drive toward that space.                      |
+| 12  | Sending money        | You check the recipient's number.                      | You accidentally change the number. | You confirm the transfer.                         |
+| 13  | Buying medicine      | You check the expiry date.                             | Someone replaces the package.       | You purchase the medicine without checking again. |
+| 14  | Cooking with a knife | You check that the knife is safely positioned.         | Someone moves it.                   | You reach for it.                                 |
+| 15  | Opening a door       | You check that the door is unlocked.                   | Someone locks it.                   | You attempt to open it.                           |
+| 16  | Booking a hotel      | You check room availability.                           | Someone books the last room.        | You attempt to reserve it.                        |
+| 17  | Downloading a file   | You check that a file is safe.                         | The file is replaced.               | You execute the replacement.                      |
+| 18  | Buying a used phone  | You check that the phone works.                        | The seller changes the phone.       | You pay for the replacement.                      |
+| 19  | Travelling           | You check the fuel level.                              | Fuel leaks or is consumed.          | You start a long journey.                         |
+| 20  | Sharing a document   | You check that a document is private.                  | Someone changes its permissions.    | You share it believing it is still private.       |
+
+### The important lesson
+
+Not every example above is automatically a genuine TOCTOU vulnerability. The defining feature is that the condition being checked changes between the check and the use, and the later operation relies on the outdated check.
+
+### Test your understanding
+
+Imagine this situation:
+
+You check your mobile money balance and see 50,000 FCFA. Before you withdraw, another transaction removes 40,000 FCFA. You then attempt to withdraw 50,000 FCFA.
+
+What makes this a possible TOCTOU situation?
+
+The balance changes between checking and withdrawing.
+
+The phone has an Internet connection.
+
+The ATM has cash.
+
+The account belongs to you.
+
+Submit answer
+
+The key principle: A condition that was true during the check may no longer be true during the use.

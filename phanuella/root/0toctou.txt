@@ -1,0 +1,31 @@
+😈😈Exactly, friend. I mentioned F12 → Network → Fetch/XHR because it helps you observe how a web application communicates with its backend.
+
+When you perform an action on a website, such as logging in, depositing, or requesting a withdrawal, the browser may send an API request.
+
+By inspecting that request, you can investigate:
+
+* Endpoint: Which backend operation is being called?
+
+* Method: Is it GET, POST, PUT, PATCH or DELETE?
+
+* Request data: What information is being submitted?
+
+* Response: What does the server return?
+
+* Sequence: Which request happens before or after another?
+
+### How this connects to TOCTOU
+
+Imagine a withdrawal workflow:
+
+Request 1: Check wallet balance
+
+Request 2: Another operation changes the balance
+
+Request 3: Complete withdrawal
+
+You inspect the requests to understand the workflow and determine whether the backend properly handles state changes.
+
+But remember: F12 shows you browser-side traffic. It does not reveal every internal backend operation or prove that a TOCTOU vulnerability exists.
+
+That's why we combine browser observation, API testing, source-code analysis where available, and controlled experiments in an authorized lab.

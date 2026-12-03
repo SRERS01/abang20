@@ -1,0 +1,53 @@
+Exactly, friend! That is one of the defining characteristics of TOCTOU.
+
+TOCTOU requires a check (or verification) followed by a use of the checked resource.
+
+The three essential stages are:
+
+* Check: The system verifies a condition.
+
+* Time gap: The relevant state or resource changes.
+
+* Use: The system acts based on the earlier check, without adequately accounting for the change.
+
+### Example: Betting wallet
+
+| Stage    | What happens                                               |
+| -------- | ---------------------------------------------------------- |
+| Check    | System verifies that the wallet has 50,000 FCFA.           |
+| Time gap | Another transaction deducts 30,000 FCFA.                   |
+| Use      | First transaction proceeds using the earlier verification. |
+
+### What can be checked?
+
+* Account ownership.
+
+* Wallet balance.
+
+* Account status.
+
+* File permissions.
+
+* File identity.
+
+* Transaction status.
+
+* Available memory.
+
+* User privileges.
+
+* Withdrawal limits.
+
+### An important distinction
+
+Not every check followed by a use is TOCTOU.
+
+For TOCTOU, the condition or resource relevant to the check must change before the use, and the operation must improperly rely on the earlier result.
+
+Remember this formula:
+
+### CHECK → CHANGE → USE
+
+The fundamental TOCTOU pattern
+
+The researcher's job is to discover what was checked, what changed, which operation caused the change, and whether the system still trusted the original check.

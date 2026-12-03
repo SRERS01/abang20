@@ -1,0 +1,101 @@
+Yes. We can extract and inspect the Android image partitions from your TECNO Spark 20 (KJ5) using Ubuntu and ADB/Fastboot.
+
+This is useful for understanding the phone's firmware and preparing for Magisk root.
+
+First, an important distinction: ADB cannot normally extract every protected physical partition. We will identify which partitions are accessible and use the appropriate method for the others.
+
+### 1\. Images and partitions we want to identify
+
+| Partition/image | Purpose                                      |
+| --------------- | -------------------------------------------- |
+| boot.img        | Kernel and ramdisk; commonly used for Magisk |
+| init_boot.img   | Generic ramdisk on some Android devices      |
+| vendor_boot.img | Vendor-specific boot components              |
+| recovery.img    | Recovery environment                         |
+| vbmeta.img      | Verified Boot metadata                       |
+| dtbo.img        | Device tree overlays                         |
+| super.img       | Dynamic system partitions                    |
+| system.img      | Android system                               |
+| vendor.img      | Hardware-specific Android components         |
+| product.img     | Device-specific system components            |
+
+We will not assume all these partitions exist on your KJ5.
+
+### 2\. Connect your phone
+
+On Ubuntu:
+
+```bash
+adb devices
+```
+
+Then:
+
+```bash
+adb shell
+```
+
+Inside the Android shell, run:
+
+```bash
+ls -l /dev/block/by-name/
+```
+
+This lists partition names and their corresponding block-device links, if your firmware exposes them.
+
+Exit the shell:
+
+```bash
+exit
+```
+
+### 3\. Identify the partition layout
+
+Run:
+
+```bash
+adb shell getprop ro.build.ab_update
+adb shell getprop ro.boot.slot_suffix
+adb shell getprop ro.boot.dynamic_partitions
+adb shell getprop ro.product.device
+```
+
+These help identify A/B slots, dynamic partitions and device identity.
+
+### 4\. Save the partition information
+
+On Ubuntu:
+
+```bash
+adb shell ls -l /dev/block/by-name/ > ~/KJ5_partitions.txt
+```
+
+Then inspect it:
+
+```bash
+cat ~/KJ5_partitions.txt
+```
+
+### 5\. Important precautions
+
+* Do not write to any partition yet.
+
+* Do not flash images yet.
+
+* Do not assume that `boot_a` or `boot_b` exists.
+
+* Do not use random firmware images from another TECNO model.
+
+* Reading protected partitions may require root or a supported manufacturer service method.
+
+### Let's start
+
+Run this command first:
+
+```bash
+adb shell ls -l /dev/block/by-name/
+```
+
+Send me the complete output.
+
+I will help you identify the available partitions and determine which images we can safely extract from your actual phone, rather than guessing from generic firmware instructions.

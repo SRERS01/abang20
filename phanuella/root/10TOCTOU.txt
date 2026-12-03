@@ -1,0 +1,27 @@
+Exactly, friend! TOCTOU is fundamentally about a change in state between a check and a use.
+
+But there is one additional important condition: the system must rely on the earlier check even though the state has changed.
+
+Remember this formula:
+
+1\. CHECK
+
+System verifies the original state.
+
+2\. STATE CHANGE
+
+Something modifies the checked condition or resource.
+
+3\. USE
+
+System relies on the outdated check.
+
+Potential TOCTOU vulnerability
+
+### The deeper lesson
+
+As a security researcher, train yourself to ask:
+
+"What can change the state of this resource after verification but before the system uses it?"
+
+That question is one of the most important starting points for discovering TOCTOU vulnerabilities.

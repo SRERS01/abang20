@@ -1,0 +1,170 @@
+Friend, this is an important area of betting-platform security research. Let's examine it from the perspective of a security researcher testing a betting company that accepts MTN Mobile Money (MoMo) for deposits and withdrawals.
+
+A betting platform usually has two connected financial systems:
+
+* Betting company's system: Manages user accounts, betting wallets, deposits, withdrawals, bets, bonuses and balances.
+
+* MTN MoMo system: Processes payment requests, debits customer accounts, confirms transactions and sends transaction-status notifications.
+
+The security concern is that the state verified by one system may change before the other system completes its operation.
+
+### 1\. Genuine TOCTOU scenarios
+
+Each example below has three identifiable stages:
+
+* Check: The platform verifies a condition.
+
+* Time gap: The condition changes before the operation is completed.
+
+* Use: The platform proceeds using the earlier verification.
+
+These are potential vulnerability scenarios, not claims that a particular betting company has them.
+
+### 2\. Deposit-related TOCTOU vulnerabilities
+
+Examples 1–8
+
+| #   | Scenario                           | Check                                                                | Time gap                                                  | Use                                                            |
+| --- | ---------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------------- |
+| 1   | Pending deposit credited too early | Deposit endpoint checks whether MTN payment is pending.              | MTN changes the transaction status to failed.             | Betting wallet credits the deposit using the earlier status.   |
+| 2   | Deposit confirmation               | Platform checks that payment is successful.                          | The transaction record or associated account changes.     | Wallet credits the wrong account or transaction.               |
+| 3   | Deposit amount mismatch            | Platform checks that the deposit is 10,000 FCFA.                     | The transaction being processed is changed or mismatched. | Wallet credits an amount based on stale information.           |
+| 4   | Deposit account ownership          | Platform checks which betting account owns the deposit request.      | The account-to-transaction association changes.           | The deposit is credited to a different account.                |
+| 5   | Deposit cancellation               | Platform checks that a deposit can be cancelled.                     | MTN completes the payment before cancellation finishes.   | The platform processes cancellation using the outdated status. |
+| 6   | Deposit reversal                   | Platform checks that a deposit has not been reversed.                | A reversal is processed by another operation.             | The original deposit is credited again.                        |
+| 7   | Duplicate deposit processing       | Platform checks that a transaction reference has not been processed. | Another processing operation records the same reference.  | Both operations credit the wallet.                             |
+| 8   | Deposit retry                      | Platform checks that the original payment failed.                    | The original payment actually becomes successful.         | A retry creates another credit or payment.                     |
+
+Why these are realistic areas to examine: MTN documents asynchronous payment processing. A payment request can initially be accepted for processing, with its final status arriving later. MTN also documents status checking as a way to verify transactions when callbacks are missing. Developer portal - Test environment +2
+
+### 3\. Withdrawal-related TOCTOU vulnerabilities
+
+Examples 9–16
+
+| #   | Scenario                | Check                                                     | Time gap                                         | Use                                                                        |
+| --- | ----------------------- | --------------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------- |
+| 9   | Insufficient balance    | Withdrawal endpoint checks that balance is 20,000 FCFA.   | Another withdrawal reduces the balance.          | The first withdrawal proceeds using the old balance.                       |
+| 10  | Withdrawal eligibility  | Platform checks that the account can withdraw.            | Account becomes restricted.                      | Withdrawal proceeds using the earlier eligibility result.                  |
+| 11  | Withdrawal limit        | Platform checks the daily withdrawal limit.               | Another withdrawal consumes the remaining limit. | A second withdrawal proceeds using the old limit.                          |
+| 12  | MTN number ownership    | Platform checks the registered withdrawal number.         | The registered number changes.                   | Payment is sent using outdated ownership information.                      |
+| 13  | Withdrawal cancellation | Platform checks that withdrawal is cancellable.           | MTN completes the transfer.                      | Betting platform reverses the wallet debit as if payment had not happened. |
+| 14  | Withdrawal status       | Platform checks that a withdrawal failed.                 | MTN changes its final status to successful.      | Platform refunds the wallet while the customer receives the money.         |
+| 15  | Withdrawal approval     | Platform checks that a withdrawal is approved.            | Approval is revoked or the account is frozen.    | The payment operation proceeds using the old approval.                     |
+| 16  | Withdrawal retry        | Platform checks that a previous transfer is unsuccessful. | The original transfer completes.                 | A second transfer is initiated.                                            |
+
+### 4\. Betting wallet and transaction-related TOCTOU vulnerabilities
+
+Examples 17–24
+
+| #   | Scenario                   | Check                                                      | Time gap                                                       | Use                                                        |
+| --- | -------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------- |
+| 17  | Stake deduction            | Betting endpoint checks that the wallet can cover a stake. | A withdrawal reduces the wallet balance.                       | Bet placement proceeds using the previous balance.         |
+| 18  | Stake refund               | Platform checks that a bet qualifies for a refund.         | Another operation has already refunded it.                     | A second refund is processed.                              |
+| 19  | Winning payout             | Platform checks that a bet is a winner.                    | The settlement status changes or the bet is settled elsewhere. | The old winning result is used to credit the wallet again. |
+| 20  | Lost bet settlement        | Platform checks that a bet has lost.                       | The official settlement changes to void or corrected.          | The platform uses the outdated result.                     |
+| 21  | Wallet balance restoration | Platform checks that a transaction was reversed.           | Another process has already restored the balance.              | The wallet is credited twice.                              |
+| 22  | Bonus eligibility          | Platform checks that a customer qualifies for a bonus.     | The customer's eligibility changes.                            | The bonus is awarded using the previous eligibility.       |
+| 23  | Bonus withdrawal           | Platform checks that wagering requirements are completed.  | A bet settlement changes the wagering progress.                | Withdrawal is approved using stale progress.               |
+| 24  | Cash-out                   | Platform checks that cash-out is available.                | The market or bet status changes.                              | Cash-out proceeds using the previous market state.         |
+
+### 5\. Account, promotion and payment-control TOCTOU vulnerabilities
+
+Examples 25–30
+
+| #   | Scenario                 | Check                                                             | Time gap                                                | Use                                                                  |
+| --- | ------------------------ | ----------------------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------------- |
+| 25  | Account suspension       | Platform checks that an account is active.                        | Another operation suspends it.                          | A financial operation continues using the earlier status.            |
+| 26  | KYC verification         | Platform checks that identity verification is complete.           | Verification is revoked or expires.                     | Withdrawal proceeds using outdated verification.                     |
+| 27  | Phone number replacement | Platform checks the verified MTN number.                          | A new number is registered.                             | Payment uses the old or incorrectly associated number.               |
+| 28  | Promotion qualification  | Platform checks that a promotion is active.                       | The promotion expires or its terms change.              | The bonus is awarded using the old promotion state.                  |
+| 29  | Transaction ownership    | Platform checks that a transaction belongs to the logged-in user. | The transaction association or authorization changes.   | Another operation acts on the transaction using stale authorization. |
+| 30  | Payment refund           | Platform checks that a payment qualifies for a refund.            | The original payment is refunded or reversed elsewhere. | Another refund is issued.                                            |
+
+### 6\. Which endpoint combinations should a researcher examine?
+
+This is particularly important because you previously asked about TOCTOU involving two different endpoints.
+
+Here are hypothetical endpoint pairs. They are examples of application architecture, not confirmed endpoint names for any particular betting company.
+
+| #   | First endpoint     | Second endpoint  | What to investigate                                                       |
+| --- | ------------------ | ---------------- | ------------------------------------------------------------------------- |
+| 1   | /deposit/initiate  | /deposit/confirm | Deposit status changing between verification and crediting.               |
+| 2   | /deposit/status    | /wallet/credit   | Whether crediting relies on an outdated payment status.                   |
+| 3   | /withdraw/validate | /withdraw/submit | Balance or eligibility changing before withdrawal.                        |
+| 4   | /withdraw/status   | /wallet/refund   | Whether a successful transfer can be followed by an inappropriate refund. |
+| 5   | /withdraw/cancel   | /momo/callback   | Cancellation and payment completion interacting.                          |
+| 6   | /wallet/balance    | /bet/place       | Balance changing before stake deduction.                                  |
+| 7   | /bet/settle        | /wallet/credit   | Settlement and payout consistency.                                        |
+| 8   | /bonus/eligibility | /bonus/claim     | Eligibility changing before bonus allocation.                             |
+| 9   | /bonus/progress    | /withdraw/submit | Wagering requirements changing before withdrawal.                         |
+| 10  | /account/status    | /withdraw/submit | Account restrictions changing before payment.                             |
+
+### 7\. Three important distinctions
+
+| Situation                                                                              | Classification                          |
+| -------------------------------------------------------------------------------------- | --------------------------------------- |
+| Check balance, balance changes, withdrawal uses old balance.                           | TOCTOU                                  |
+| Two withdrawals execute simultaneously and both deduct from the same original balance. | Race condition; potentially also TOCTOU |
+| Two requests execute simultaneously without any earlier check becoming stale.          | Pure race condition                     |
+
+Remember: A TOCTOU vulnerability does not require two different endpoints. However, two endpoints can create a TOCTOU opportunity when one performs the check and another performs the operation.
+
+### 8\. What should you examine in MTN MoMo integration?
+
+The official MTN MoMo API documentation describes asynchronous transactions, callbacks, status verification and unique transaction references. Developer portal - Test environment +2
+
+Pay particular attention to:
+
+* Payment initiation.
+
+* Pending payment status.
+
+* Successful payment status.
+
+* Failed payment status.
+
+* Callback processing.
+
+* Transaction-status polling.
+
+* Betting wallet crediting.
+
+* Withdrawal initiation.
+
+* Withdrawal completion.
+
+* Refund and reversal processing.
+
+* Transaction reference uniqueness.
+
+* Duplicate transaction handling.
+
+A useful security principle is that a payment should not be treated as successful merely because MTN accepted the initial request. The final transaction status must be verified.
+
+MTN also documents the use of unique reference IDs to prevent duplicate transaction references. Developer portal - Test environment +1
+
+### 9\. The researcher's most important question
+
+For every potential vulnerability, ask:
+
+Can the condition verified by endpoint A change before endpoint B uses the result of that verification?
+
+If yes, investigate whether the application protects the operation against stale state.
+
+One qualification: Examples involving changed ownership, amounts or authorization require an actual mutable record, association or authorization state. An immutable transaction amount does not spontaneously change.
+
+For your security research, I would start with these five flows:
+
+* Deposit initiation → deposit confirmation.
+
+* Deposit status → wallet credit.
+
+* Withdrawal validation → withdrawal submission.
+
+* Withdrawal status → wallet refund.
+
+* Bet settlement → winning payout.
+
+Use your own test accounts, a controlled environment and MTN's sandbox rather than attempting to manipulate real customer payments.
+
+My recommendation: Study the deposit-status-to-wallet-credit flow first. It gives you a particularly clear way to understand how an asynchronous MTN payment and a betting company's internal wallet can become inconsistent.

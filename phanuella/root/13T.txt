@@ -1,0 +1,67 @@
+Ah, I understand your question now, friend. You're asking: What can actually cause the state to change between the check and the use in a TOCTOU vulnerability?
+
+The answer is: any event, action, or process capable of modifying the particular resource or condition that was checked.
+
+Let's use the gateman example.
+
+The gateman checks the school's system and sees:
+
+7:30 AM — Check
+
+Student status
+
+ACTIVE
+
+7:31 AM — State change
+
+Administration suspends the student
+
+SUSPENDED
+
+7:32 AM — Use The gateman relies on the old ACTIVE result and admits the student.
+
+### 10 things that can cause a state change
+
+* Another user: A different user modifies the resource.
+
+* Another process: A separate running program changes the data.
+
+* Another thread: A concurrent thread modifies shared data.
+
+* Another API request: A second request changes the account or transaction.
+
+* An administrator: An administrator revokes access or changes permissions.
+
+* A background job: An automated task updates account or transaction status.
+
+* A database operation: A database update changes a record.
+
+* A scheduled event: An expiry time or deadline is reached.
+
+* An external service: A payment provider sends a status update or reversal.
+
+* The same user: The user performs another operation that changes the original state.
+
+### Applying this to a betting platform
+
+Suppose a withdrawal system checks that your wallet contains 50,000 FCFA.
+
+| Time     | Operation                          | Wallet state               |
+| -------- | ---------------------------------- | -------------------------- |
+| 10:00:00 | Withdrawal checks balance          | 50,000                     |
+| 10:00:01 | Another request deducts 20,000     | 30,000                     |
+| 10:00:02 | First withdrawal uses old approval | 50,000 previously approved |
+
+The second request caused the state change.
+
+### The important distinction
+
+A state change does not automatically mean TOCTOU. Three things must happen:
+
+* A condition or resource is checked.
+
+* Something changes that condition or resource.
+
+* The system uses the old check instead of correctly accounting for the change.
+
+Remember this principle: the cause of the state change can be almost anything. What matters is whether it changes the exact state that the system checked before using it.

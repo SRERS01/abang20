@@ -1,0 +1,72 @@
+Good question, friend. The other operation is any concurrent action that changes the data structure, its length, or the memory associated with it after the first operation checks it but before it uses it.
+
+Let's use a simple C-programming example.
+
+### Example: Two threads accessing the same buffer
+
+Imagine an application has a shared buffer containing 20 bytes.
+
+* Thread A processes the buffer.
+
+* Thread B modifies the buffer.
+
+Thread A — The checking operation
+
+```c
+if (buffer_length >= 10) {
+    // The application believes 10 bytes are available.
+    process_buffer(buffer, 10);
+}
+```
+
+Thread B — The other operation
+
+```c
+buffer_length = 4;
+```
+
+Thread B changes the length from 20 bytes to 4 bytes after Thread A's check.
+
+### What happens?
+
+### Timeline
+
+* Thread A: Check
+
+    20 bytes available
+
+    Checks whether at least 10 bytes are available.
+
+* Thread B: Modify
+
+    4 bytes available
+
+    Changes the shared buffer length.
+
+* Thread A: Use
+
+    Continues using its earlier assumption that 10 bytes are available.
+
+* Potential consequence
+
+    If the processing code calculates an invalid memory address or performs an unchecked access, it may access memory outside the valid buffer.
+
+### What could that other operation be in a real application?
+
+* Another thread modifying the buffer.
+
+* A function resizing or reallocating the buffer.
+
+* A function removing data from a queue.
+
+* A network handler updating the received-data length.
+
+* A cleanup operation freeing the memory.
+
+Important technical distinction: Simply changing `buffer_length` from 20 to 4 does not automatically cause a buffer underflow. The actual memory access must become invalid. Also, accessing memory before a buffer's beginning is technically an out-of-bounds access; a buffer underflow is often used more broadly for this kind of lower-bound violation.
+
+The key TOCTOU question is:
+
+Which other operation can change the resource between the check and the use?
+
+That is exactly what you must identify when reviewing source code.

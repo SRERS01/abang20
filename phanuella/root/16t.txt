@@ -1,0 +1,49 @@
+Yes, friend! This is an excellent real-life analogy of a TOCTOU vulnerability. Let's examine it carefully.
+
+### The scenario
+
+A gateman has a rule:
+
+"Only students wearing a particular pullover are allowed to enter."
+
+Two students are involved.
+
+![The Honest Little Boy | Story.com](https://images.openai.com/static-rsc-4/Ojuw9tYApL6bTk3tpZ5ZJr8qf1Nsk-eh1DbN65_hmDxd8IacPXBtjktB4vMQ31_JGjuDMTAJ8sS95kp2lk8jAJl5tx5mS1lPWo16HXD3MdqBRGlW9n2PbijaFS1q1FGefyGvf3_OHUeX-Ww7gu0_agOod0qF3q3inDDcpyKV7p7MuSDUzs7kuENPkKtoeBiv?purpose=fullsize)
+
+Student A
+
+Has the approved pullover and enters the school.
+
+![Restarting the Educational Journey: Dropouts, GED, and Educa](https://images.openai.com/static-rsc-4/MAF2MSIzuLeN74i5U8ORHaqX0g8jfPfH5wlxgCUUTv1A0n9iDnMSnY8RhvPJcM7kYQlqItn3mcRnZmwQUmHYJ11D3Ten3iONjoKffKJNbAZsQFasy8W1e2ujSmfpVdFvV8zTIwQ2torPP3CR2Zrz0U_CAp68zE992y66NOsSTf3k3nOOTTN5wZMPvOBy2utA?purpose=fullsize)
+
+Student B
+
+Is outside the gate without the approved pullover.
+
+### What happens?
+
+* Check: The gateman checks Student A's pullover and allows A to enter.
+
+* Time gap: Student A removes the pullover and sends it outside to Student B.
+
+* Use: Student B wears the same pullover and presents it to the gateman.
+
+* Potential consequence: The gateman allows Student B to enter because he trusts the pullover as proof of eligibility.
+
+### Is this TOCTOU?
+
+TOCTOU-like scenario
+
+It illustrates a check/use identity problem, but there is an important technical distinction.
+
+If the gateman checks each student independently, and Student B passes because the gateman only checks the pullover rather than verifying the student's identity or eligibility, the primary weakness is inadequate authentication or authorization.
+
+For a strict TOCTOU example, the gateman would need to check that a particular student is eligible, then rely on that earlier check when admitting someone after the relevant identity or eligibility has changed.
+
+### The security lesson
+
+The pullover is a resource or proof being checked. But possession of that pullover does not necessarily establish that the person wearing it is authorized.
+
+This illustrates an important security principle:
+
+Never confuse possession of an approved resource with proof that the current user is authorized to use it.

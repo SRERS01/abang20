@@ -1,0 +1,49 @@
+Absolutely, friend. cURL is another powerful tool for cybersecurity research.
+
+But it serves a different purpose from F12 and Burp Suite.
+
+cURL is a command-line tool for making requests to servers using protocols such as HTTP and HTTPS.
+
+### What cURL can do
+
+* Send GET and POST requests.
+
+* Submit login or registration data.
+
+* Add custom HTTP headers.
+
+* Send cookies and authentication tokens.
+
+* Inspect server responses.
+
+* Test API endpoints.
+
+* Replay requests.
+
+* Test how an application responds to different inputs.
+
+### Comparing your three tools
+
+| Tool         | Main purpose                                      |
+| ------------ | ------------------------------------------------- |
+| F12 DevTools | Observe browser behaviour                         |
+| Burp Suite   | Intercept, inspect and manipulate HTTP traffic    |
+| cURL         | Send HTTP requests directly from the command line |
+
+### Example
+
+```bash
+curl -i https://example.com/api/account
+```
+
+This sends a request and displays the response headers and body.
+
+For your TOCTOU research:
+
+* F12 helps you observe the browser's actions.
+
+* Burp helps you capture and manipulate requests.
+
+* cURL helps you reproduce requests independently of the browser.
+
+The real advantage comes from understanding what each request does, what state it affects, and how the server responds.

@@ -1,0 +1,39 @@
+Yes, friend! For your application-security research, having all three gives you a much more complete testing environment.
+
+But remember, you don't always need all three for every test.
+
+| Tool         | Your main purpose                                              |
+| ------------ | -------------------------------------------------------------- |
+| F12 DevTools | Understand browser behaviour and JavaScript                    |
+| Burp Suite   | Intercept, inspect, modify and replay HTTP requests            |
+| cURL         | Reproduce requests independently and automate controlled tests |
+
+### How they work together in TOCTOU research
+
+Step 1
+
+F12 – Observe
+
+Understand what happens when you initiate a withdrawal.
+
+Step 2
+
+Burp Suite – Investigate
+
+Capture the request, inspect parameters and replay it in your authorized lab.
+
+Step 3
+
+cURL – Reproduce
+
+Repeat controlled requests and compare server responses.
+
+### My recommendation
+
+Learn these three together, then add Python for automation and repeatable experiments.
+
+Your objective should be to understand the entire journey:
+
+Browser action → HTTP request → Backend processing → Database state change → HTTP response.
+
+That understanding is more valuable than simply knowing how to operate the tools.

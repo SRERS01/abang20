@@ -1,0 +1,89 @@
+Yes, friend! But there is an important distinction:
+
+TOCTOU can be the root cause of different security vulnerabilities, potentially including Remote Code Execution (RCE). However, TOCTOU does not automatically produce RCE.
+
+TOCTOU is a timing-related weakness. The final impact depends on what resource is checked, what changes during the time gap, and what the application subsequently uses.
+
+### 1\. How TOCTOU can lead to different vulnerabilities
+
+| Resulting vulnerability | How TOCTOU contributes                                                                    |
+| ----------------------- | ----------------------------------------------------------------------------------------- |
+| Unauthorized access     | Access permission is checked, then changes before the resource is accessed.               |
+| Privilege escalation    | User privileges change between authorization and execution.                               |
+| Financial fraud         | Account balance or transaction status changes before financial processing.                |
+| Arbitrary file access   | A checked file path is replaced before the file is opened.                                |
+| Information disclosure  | File permissions or ownership change between checking and reading.                        |
+| File overwrite          | A file is replaced after validation but before writing.                                   |
+| Authentication bypass   | Authentication state changes between verification and use.                                |
+| Denial of service       | A resource changes after availability verification.                                       |
+| RCE                     | A validated executable, script or other executable resource is replaced before execution. |
+
+### 2\. How TOCTOU can lead to RCE
+
+Consider a hypothetical application running on Linux.
+
+Three-stage example
+
+Application verifies that a file is trusted and safe to execute.
+
+The file at the checked location is replaced with a different executable.
+
+Application executes the replacement without verifying its identity again.
+
+If the replacement contains malicious executable instructions and runs with sufficient privileges, this could result in RCE.
+
+Notice the relationship:
+
+* TOCTOU is the underlying timing weakness.
+
+* Unsafe file replacement is the mechanism.
+
+* Execution of malicious code is the consequence.
+
+* RCE is the resulting impact.
+
+### 3\. Does every TOCTOU vulnerability lead to RCE?
+
+No.
+
+Consider these examples:
+
+| TOCTOU situation                         | Possible impact                          |
+| ---------------------------------------- | ---------------------------------------- |
+| Wallet balance changes before withdrawal | Financial inconsistency                  |
+| Account permissions change before access | Unauthorized access                      |
+| File changes before reading              | Information disclosure                   |
+| Executable changes before execution      | Potential RCE                            |
+| Resource disappears before use           | Application failure or denial of service |
+
+The impact depends on the operation being performed.
+
+### 4\. What should a security researcher investigate?
+
+When studying a potential TOCTOU vulnerability, ask these five questions:
+
+* What resource or condition is being checked?
+
+* Can that resource change after verification?
+
+* What happens between the check and use?
+
+* Does the application use the original resource or a replacement?
+
+* What privileges and capabilities does the final operation have?
+
+These questions help determine whether the impact is financial fraud, unauthorized access, privilege escalation, RCE or something else.
+
+### 5\. One important distinction
+
+TOCTOU is also not the same as a general race condition.
+
+* Race condition describes an undesirable result caused by the timing or ordering of concurrent operations.
+
+* TOCTOU describes a specific pattern where a condition or resource changes between checking and using it.
+
+They can overlap.
+
+Remember this principle: TOCTOU describes the weakness; RCE, privilege escalation and financial fraud describe possible consequences.
+
+If you understand that distinction, you are beginning to think like a vulnerability researcher rather than simply a scanner operator.

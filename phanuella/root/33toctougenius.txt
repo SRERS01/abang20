@@ -1,0 +1,396 @@
+Friend, these three investigations are the foundation of identifying genuine TOCTOU vulnerabilities in betting platforms that integrate MTN Mobile Money.
+
+The important thing is to understand that you are investigating one business operation from three different perspectives.
+
+Let's use a betting company's deposit and withdrawal system throughout the lesson.
+
+### 1\. Source-code analysis
+
+Investigating the internal logic
+
+Source-code analysis means examining the instructions developers wrote to understand how the application makes decisions and performs operations.
+
+Your objective is to identify two important locations:
+
+* Where the application checks a condition.
+
+* Where the application uses the result of that check.
+
+### A. Understand the check
+
+Imagine a developer writes this Python code:
+
+```python
+def withdraw(user, amount):
+    if user.balance >= amount:
+        process_withdrawal(user, amount)
+```
+
+Let's break it down.
+
+```python
+if user.balance >= amount:
+```
+
+This is the CHECK.
+
+The application asks:
+
+"Does this customer have enough money?"
+
+Suppose:
+
+* Wallet balance = 50,000 FCFA.
+
+* Requested withdrawal = 40,000 FCFA.
+
+The condition is true.
+
+### B. Find the use
+
+```python
+process_withdrawal(user, amount)
+```
+
+This is the USE.
+
+The application proceeds to process the withdrawal based on the earlier verification.
+
+### C. Identify the dangerous gap
+
+Imagine that another operation changes the balance between these two stages.
+
+For example:
+
+* Initial balance: 50,000 FCFA.
+
+* First operation checks whether 40,000 FCFA can be withdrawn.
+
+* Another operation withdraws 30,000 FCFA.
+
+* Original operation continues.
+
+The current balance is now 20,000 FCFA.
+
+The original operation may still be relying on the earlier check.
+
+Source-code investigation
+
+CHECK
+
+`user.balance >= amount`
+
+TIME GAP
+
+Another operation changes the balance.
+
+USE
+
+`process_withdrawal(user, amount)`
+
+### D. What should you search for in source code?
+
+| Code concept   | What you are looking for        |
+| -------------- | ------------------------------- |
+| if             | Conditions and checks           |
+| balance        | Financial state                 |
+| status         | Pending, successful, failed     |
+| validate       | Validation functions            |
+| withdraw       | Withdrawal operations           |
+| deposit        | Deposit operations              |
+| credit         | Adding money                    |
+| debit          | Removing money                  |
+| refund         | Returning money                 |
+| transaction_id | Transaction identification      |
+| lock           | Synchronization mechanisms      |
+| commit         | Database transaction completion |
+
+Important: Finding a check followed by a use is not enough to prove a vulnerability. You must establish whether the checked state can change and whether the application safely handles that possibility.
+
+### 2\. Endpoint analysis
+
+Investigating communication between operations
+
+An endpoint is a URL through which an application receives a request and performs a particular operation.
+
+For example:
+
+```text
+POST /api/deposit/initiate
+GET  /api/deposit/status
+POST /api/wallet/credit
+POST /api/withdraw/validate
+POST /api/withdraw/submit
+POST /api/wallet/refund
+```
+
+These are hypothetical endpoint names.
+
+Your objective is to understand what each endpoint does and how they depend on one another.
+
+### A. Identify check endpoints
+
+These endpoints may verify conditions without completing the financial operation.
+
+Examples:
+
+| Endpoint               | Possible responsibility           |
+| ---------------------- | --------------------------------- |
+| /api/wallet/balance    | Retrieve wallet balance           |
+| /api/withdraw/validate | Check withdrawal eligibility      |
+| /api/deposit/status    | Check MTN payment status          |
+| /api/bonus/eligibility | Check bonus eligibility           |
+| /api/bet/validate      | Check whether a bet can be placed |
+
+### B. Identify use endpoints
+
+These endpoints may perform actual operations.
+
+| Endpoint             | Possible responsibility |
+| -------------------- | ----------------------- |
+| /api/wallet/credit   | Add money to wallet     |
+| /api/wallet/debit    | Deduct money            |
+| /api/withdraw/submit | Initiate withdrawal     |
+| /api/wallet/refund   | Refund money            |
+| /api/bonus/claim     | Award bonus             |
+| /api/bet/place       | Place a bet             |
+
+### C. Connect the endpoints
+
+This is where your investigation becomes interesting.
+
+Consider this example:
+
+Deposit investigation
+
+Endpoint A
+
+`GET /api/deposit/status`
+
+Check
+
+Returns whether the MTN transaction succeeded.
+
+Application processes the result
+
+Endpoint B
+
+`POST /api/wallet/credit`
+
+Use
+
+Credits the betting wallet.
+
+Research question
+
+Does Endpoint B independently verify the authoritative MTN payment status, transaction amount, transaction reference and account ownership before crediting the wallet?
+
+This is a possible TOCTOU investigation.
+
+However, there is an important distinction: two endpoints do not automatically create a TOCTOU vulnerability. Sometimes Endpoint A simply displays information, while Endpoint B independently performs all necessary checks.
+
+### D. How do you investigate endpoints?
+
+Using Burp Suite Community Edition, you can:
+
+* Open the application using your authorized test account.
+
+* Navigate to the deposit or withdrawal section.
+
+* Observe the requests in HTTP history.
+
+* Record the HTTP method, URL, parameters and response.
+
+* Identify which request checks a condition.
+
+* Identify which request performs the actual operation.
+
+* Examine whether the second operation revalidates the condition.
+
+For example, your notes might look like this:
+
+| Investigation field | Observation                                                    |
+| ------------------- | -------------------------------------------------------------- |
+| Endpoint A          | /api/withdraw/validate                                         |
+| Method              | POST                                                           |
+| Condition           | Wallet balance                                                 |
+| Endpoint B          | /api/withdraw/submit                                           |
+| Method              | POST                                                           |
+| Operation           | Withdrawal request                                             |
+| Question            | Is the balance checked again when the withdrawal is submitted? |
+
+Do not assume endpoint names from guesses. Discover the actual requests through the application.
+
+### 3\. Controlled concurrency testing
+
+Investigating timing and state changes
+
+This is where you examine whether two or more operations can interact in a way that exposes a TOCTOU weakness.
+
+Concurrency means multiple operations are executing during overlapping periods.
+
+Let's use a hypothetical betting wallet.
+
+### A. Establish the original state
+
+Suppose a test account has:
+
+INITIAL WALLET BALANCE
+
+### 50,000 FCFA
+
+Operation A
+
+Withdraw 40,000 FCFA.
+
+Operation B
+
+Withdraw 30,000 FCFA.
+
+### B. Understand the possible timing problem
+
+Imagine both operations independently check the same original balance before either has completed.
+
+| Stage | Operation A                     | Operation B                     |
+| ----- | ------------------------------- | ------------------------------- |
+| 1     | Checks balance: 50,000          |                                 |
+| 2     |                                 | Checks balance: 50,000          |
+| 3     | Proceeds with 40,000 withdrawal |                                 |
+| 4     |                                 | Proceeds with 30,000 withdrawal |
+
+The original balance cannot legitimately cover both withdrawals.
+
+If the system allows both to complete without correctly accounting for the competing operation, you may have discovered a financial consistency vulnerability.
+
+Notice something important:
+
+The vulnerability is not simply that two requests were sent together. It is that the system failed to preserve the financial invariant when both operations overlapped.
+
+### C. How do you investigate this safely?
+
+For an application you own or have explicit authorization to test:
+
+* Create test accounts with controlled balances.
+
+* Record the initial balance.
+
+* Identify the relevant check and use operations.
+
+* Use a sandbox or simulated payment provider.
+
+* Test operations sequentially to establish normal behaviour.
+
+* Test overlapping operations in a controlled environment.
+
+* Record each request, response, transaction ID and final balance.
+
+* Compare the final financial records against the expected result.
+
+You are looking for inconsistencies, not simply HTTP 200 responses.
+
+### D. What evidence should you collect?
+
+| Evidence               | Why it matters                                |
+| ---------------------- | --------------------------------------------- |
+| Initial balance        | Establishes the starting state                |
+| Request timestamps     | Shows operation timing                        |
+| Response timestamps    | Shows completion order                        |
+| Transaction references | Distinguishes operations                      |
+| MTN payment status     | Establishes actual payment outcome            |
+| Betting wallet ledger  | Shows financial changes                       |
+| Final balance          | Reveals possible inconsistencies              |
+| Server logs            | Helps establish the actual execution sequence |
+
+### E. Understand the difference between sequential and concurrent testing
+
+Sequential testing
+
+* Check balance.
+
+* Complete withdrawal.
+
+* Start another withdrawal.
+
+One operation after another
+
+Concurrent testing
+
+* Operation A checks balance.
+
+* Operation B checks balance before A completes.
+
+* Both operations proceed.
+
+Operations overlap
+
+Concurrency testing helps reveal timing-dependent vulnerabilities that sequential testing may miss.
+
+### 4\. How the three investigations work together
+
+This is the most important part.
+
+You should not treat them as three unrelated activities. They complement one another.
+
+1\. Source-code analysis
+
+Find the check and the use.
+
+2\. Endpoint analysis
+
+Determine how the operations communicate.
+
+3\. Controlled concurrency testing
+
+Determine whether the state can change before use.
+
+4\. Evidence and verification
+
+Establish whether a genuine vulnerability exists.
+
+### 5\. What protects a betting company against TOCTOU?
+
+When investigating source code, look for these protective mechanisms:
+
+| Protection               | Purpose                                                   |
+| ------------------------ | --------------------------------------------------------- |
+| Database transactions    | Keep related financial changes consistent.                |
+| Row-level locking        | Prevent conflicting operations on the same record.        |
+| Atomic balance updates   | Ensure balance conditions and deductions happen together. |
+| Idempotency keys         | Prevent duplicate processing of the same operation.       |
+| Transaction references   | Identify individual MTN payments.                         |
+| Server-side validation   | Recheck important conditions at the point of use.         |
+| State-machine validation | Prevent invalid transaction-status transitions.           |
+
+For example, a properly designed withdrawal should not merely check the balance and later deduct money independently. The balance condition and deduction should be performed as one protected database operation.
+
+### 6\. Test your understanding
+
+Let's see whether you understand the three investigations.
+
+Question 1. You examine Python code and discover where the application checks the wallet balance and later deducts money. Which investigation is this?
+
+Source-code analysis
+
+Endpoint analysis
+
+Concurrency testing
+
+Question 2. You discover /withdraw/validate and /withdraw/submit in Burp HTTP history. Which investigation is this?
+
+Source-code analysis
+
+Endpoint analysis
+
+Concurrency testing
+
+Question 3. You test two authorized operations in a sandbox to determine whether a balance changes between verification and withdrawal. Which investigation is this?
+
+Source-code analysis
+
+Endpoint analysis
+
+Controlled concurrency testing
+
+Check my answers
+
+My recommendation for your next learning step: Learn how to use Python to build a small betting-wallet simulation containing a vulnerable withdrawal function and a protected withdrawal function. Then you can study the check, time gap, use, and database protection without touching real betting accounts or MTN customer transactions.

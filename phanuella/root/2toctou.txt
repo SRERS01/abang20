@@ -1,0 +1,71 @@
+Friend, observation is the starting point of diagnosis. It means carefully examining what is happening before deciding what the problem is.
+
+In simple terms:
+
+> Observation means collecting information about the present situation without jumping to conclusions.
+
+### 1\. How observation works
+
+There are four important activities:
+
+* Look: What is happening?
+
+* Listen: What information is being communicated?
+
+* Measure: What can you verify with evidence?
+
+* Record: What exactly did you observe?
+
+### 2\. Examples in different situations
+
+| Situation     | What you observe                                                  |
+| ------------- | ----------------------------------------------------------------- |
+| Relationship  | Your partner has not replied for three days.                      |
+| Banking       | Your wallet balance decreased from 50,000 to 30,000 FCFA.         |
+| Cybersecurity | A deposit remains marked PENDING.                                 |
+| Networking    | Your device is connected to Wi-Fi but cannot access the internet. |
+| Education     | You repeatedly get a particular calculation wrong.                |
+
+Notice something important: observation identifies what is happening; it does not yet explain why.
+
+For example:
+
+* Observation: Your partner has not replied for three days.
+
+* Assumption: Your partner no longer loves you.
+
+* Diagnosis: Not yet established. You need more information.
+
+### 3\. Train your observation skills
+
+Whenever you encounter a problem, ask yourself:
+
+* What exactly am I seeing?
+
+* What is happening right now?
+
+* What evidence do I have?
+
+* What do I know, and what am I only assuming?
+
+* What information am I missing?
+
+### 4\. Test your understanding
+
+Your partner normally calls you every morning, but for the past three days, they have not called.
+
+Which one is a proper observation?
+
+My partner has not called me for three days.
+
+My partner has stopped loving me.
+
+My partner is cheating.
+
+Check answer
+
+Remember this sequence:
+
+Observation → Information gathering → Analysis → Diagnosis → Action → Verification.
+
+The better your observation, the stronger the foundation for your diagnosis.

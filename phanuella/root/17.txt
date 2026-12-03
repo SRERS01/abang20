@@ -1,0 +1,511 @@
+Absolutely, friend. This is an important part of learning TOCTOU research.
+
+In a website, almost any resource, property, permission, status or condition that the application verifies before performing an operation can potentially become relevant to a TOCTOU investigation.
+
+I'll organize them into categories so you can use this as a checklist when examining website source code, API endpoints or application behaviour.
+
+### 1\. Authentication checks
+
+These determine whether someone is logged in and has an authenticated identity.
+
+* User login status.
+
+* Session validity.
+
+* Session expiration.
+
+* Authentication token validity.
+
+* Refresh token validity.
+
+* OTP verification status.
+
+* Password verification.
+
+* Multi-factor authentication status.
+
+* Account login status.
+
+* Device authentication status.
+
+* Email verification status.
+
+* Phone number verification status.
+
+Example: The website checks that a session is valid, but the session is revoked before a sensitive operation uses it.
+
+### 2\. Authorization and permission checks
+
+These determine what a user is allowed to do.
+
+* Account ownership.
+
+* Resource ownership.
+
+* User role.
+
+* Administrator privileges.
+
+* Permission to withdraw.
+
+* Permission to deposit.
+
+* Permission to edit a profile.
+
+* Permission to delete a record.
+
+* Permission to access a document.
+
+* Permission to access an API endpoint.
+
+* Permission to modify another user's information.
+
+* Permission to access private transactions.
+
+Example: A server verifies that User A owns a record, but ownership changes before the server modifies it.
+
+### 3\. Financial and wallet checks
+
+Particularly important for betting platforms, banking applications and payment websites.
+
+* Available wallet balance.
+
+* Account balance.
+
+* Reserved balance.
+
+* Withdrawal eligibility.
+
+* Deposit eligibility.
+
+* Minimum deposit amount.
+
+* Maximum deposit amount.
+
+* Minimum withdrawal amount.
+
+* Maximum withdrawal amount.
+
+* Daily transaction limit.
+
+* Weekly transaction limit.
+
+* Monthly transaction limit.
+
+* Transaction status.
+
+* Payment confirmation.
+
+* Payment reference validity.
+
+* Refund eligibility.
+
+* Bonus balance.
+
+* Wagering requirements.
+
+* Available promotional funds.
+
+* Currency conversion rate.
+
+Example: A withdrawal service checks that the balance is sufficient, but another transaction changes the balance before the withdrawal is finalized.
+
+### 4\. Account status checks
+
+These determine whether an account is eligible for a particular operation.
+
+* Account active status.
+
+* Account suspended status.
+
+* Account blocked status.
+
+* Account closure status.
+
+* KYC verification status.
+
+* Age eligibility.
+
+* Account restriction status.
+
+* Fraud investigation status.
+
+* Account verification level.
+
+* Withdrawal restriction status.
+
+* Deposit restriction status.
+
+* Account recovery status.
+
+Example: A website checks that an account is active, but an administrator suspends it before a withdrawal is processed.
+
+### 5\. File and document checks
+
+These are particularly important in operating systems, document-management websites and file-upload services.
+
+* File existence.
+
+* File size.
+
+* File type.
+
+* File extension.
+
+* File permissions.
+
+* File ownership.
+
+* File location.
+
+* File identity.
+
+* File contents.
+
+* File checksum.
+
+* File modification time.
+
+* Directory permissions.
+
+* Symbolic-link destination.
+
+* Available storage space.
+
+* Document approval status.
+
+Example: A website verifies that an uploaded file is safe, but the file is replaced before the application processes it.
+
+### 6\. Input and data validation checks
+
+These determine whether submitted information satisfies application rules.
+
+* Input length.
+
+* Input format.
+
+* Data type.
+
+* Numeric range.
+
+* String length.
+
+* File content length.
+
+* Number of submitted items.
+
+* Array size.
+
+* JSON structure.
+
+* Required fields.
+
+* Database record existence.
+
+* Uniqueness of a username.
+
+* Uniqueness of an email address.
+
+* Validity of an identifier.
+
+* Validity of a transaction reference.
+
+Example: The application checks that a data structure contains 10 elements, but another operation changes its contents before processing.
+
+### 7\. Inventory and resource checks
+
+Common in e-commerce, ticketing and reservation websites.
+
+* Product availability.
+
+* Available stock quantity.
+
+* Ticket availability.
+
+* Hotel room availability.
+
+* Reservation status.
+
+* Product price.
+
+* Discount eligibility.
+
+* Shopping cart quantity.
+
+* Available delivery capacity.
+
+* Remaining subscription slots.
+
+* Resource allocation status.
+
+* Coupon availability.
+
+Example: An e-commerce website checks that one product is available, but another customer purchases the final unit before the first customer's order is finalized.
+
+### 8\. Betting and gaming checks
+
+* Bet eligibility.
+
+* Available betting balance.
+
+* Betting odds.
+
+* Match status.
+
+* Market status.
+
+* Betting deadline.
+
+* Cash-out eligibility.
+
+* Bet settlement status.
+
+* Winning status.
+
+* Bonus eligibility.
+
+* Promotion expiration.
+
+* Maximum stake.
+
+* Minimum stake.
+
+* Account betting restrictions.
+
+* Wagering progress.
+
+* Payout calculation.
+
+* Event cancellation status.
+
+Example: A platform checks that a betting market is open, but the market closes before the bet is accepted.
+
+### 9\. Database and transaction checks
+
+* Record existence.
+
+* Record ownership.
+
+* Record version.
+
+* Transaction status.
+
+* Transaction uniqueness.
+
+* Database row status.
+
+* Foreign-key relationships.
+
+* Available database connections.
+
+* Record modification timestamp.
+
+* Data consistency.
+
+* Transaction completion status.
+
+* Lock ownership.
+
+* Reservation status.
+
+* Duplicate transaction detection.
+
+Example: A service checks that a transaction is pending, but another service completes it before the first service processes it.
+
+### 10\. Time and expiration checks
+
+* Token expiration.
+
+* Session expiration.
+
+* Password-reset link expiration.
+
+* OTP expiration.
+
+* Coupon expiration.
+
+* Promotion expiration.
+
+* Betting deadline.
+
+* Reservation expiration.
+
+* Payment request expiration.
+
+* Temporary access expiration.
+
+* Subscription expiration.
+
+* Scheduled task deadline.
+
+Example: A website checks that a password-reset link is valid, but the token is revoked before the password is changed.
+
+### 11\. Network and API checks
+
+* API key validity.
+
+* API token permissions.
+
+* Request origin.
+
+* IP allowlist membership.
+
+* Rate-limit availability.
+
+* Request signature validity.
+
+* Webhook authenticity.
+
+* API request timestamp.
+
+* Nonce uniqueness.
+
+* Remote service availability.
+
+* TLS certificate validity.
+
+* Payment-provider response status.
+
+Example: A system verifies a payment callback but uses an outdated transaction state when processing the payment.
+
+### 12\. Configuration and system checks
+
+* Debug mode status.
+
+* Feature flag status.
+
+* Maintenance mode.
+
+* Service availability.
+
+* Configuration version.
+
+* Security policy status.
+
+* Firewall rule status.
+
+* Access-control configuration.
+
+* Environment settings.
+
+* Dependency version.
+
+* Certificate validity.
+
+* Resource allocation limits.
+
+### Master TOCTOU investigation checklist
+
+Here is a compact checklist you can use when reviewing a website.
+
+Research checklist
+
+0 / 33 reviewed
+
+Authentication
+
+Session validity
+
+Token validity
+
+OTP status
+
+Login status
+
+Authorization
+
+Account ownership
+
+Resource ownership
+
+User roles
+
+Administrative permissions
+
+Financial
+
+Wallet balance
+
+Transaction status
+
+Withdrawal limits
+
+Payment confirmation
+
+Account
+
+Account active status
+
+KYC status
+
+Suspension status
+
+Account restrictions
+
+Files and data
+
+File identity
+
+File size
+
+File permissions
+
+Input length
+
+Data structure
+
+Business operations
+
+Product availability
+
+Reservation status
+
+Betting market status
+
+Promotion eligibility
+
+Database and APIs
+
+Record version
+
+Transaction uniqueness
+
+API key validity
+
+Webhook authenticity
+
+Time and configuration
+
+Token expiration
+
+Promotion expiration
+
+Feature flag status
+
+Configuration version
+
+Reset checklist
+
+### The most important thing to understand
+
+Friend, don't assume that every item on this list automatically has a TOCTOU vulnerability.
+
+For each checked condition, investigate this sequence:
+
+1\. CHECK
+
+What condition does the application verify?
+
+2\. CHANGE
+
+Which other operation can change that condition?
+
+3\. USE
+
+Does the application still rely on the original check?
+
+4\. IMPACT
+
+Does this produce a security or business-rule violation?
+
+My recommendation: Learn to identify these four stages in source code and API workflows. That is much more valuable than memorizing hundreds of endpoint names.

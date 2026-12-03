@@ -1,0 +1,55 @@
+Yes, friend, in principle, a system that has no ordinary IDOR vulnerability can still develop an IDOR vulnerability through a TOCTOU weakness.
+
+But let's make one distinction clear.
+
+### 1\. Imagine a system with correct IDOR protection
+
+A betting platform checks:
+
+* The authenticated user's identity.
+
+* The withdrawal record's ID.
+
+* Whether that withdrawal belongs to the authenticated user.
+
+Under normal conditions, User A cannot access User B's withdrawal.
+
+### 2\. Now introduce a TOCTOU weakness
+
+Suppose:
+
+* User A requests withdrawal record W100.
+
+* The server verifies that W100 belongs to User A.
+
+* Another authorized operation changes W100's ownership to User B.
+
+* The first operation continues using its earlier authorization decision.
+
+* User A accesses or modifies W100 despite no longer being its owner.
+
+Potential TOCTOU-assisted IDOR
+
+The authorization mechanism existed, but its decision became stale before the protected operation.
+
+### 3\. The important distinction
+
+| Situation                                         | Result                                            |
+| ------------------------------------------------- | ------------------------------------------------- |
+| No ownership check                                | Ordinary IDOR may occur.                          |
+| Ownership check, but stale decision is reused     | TOCTOU may create IDOR.                           |
+| Ownership check and use are properly synchronized | This particular TOCTOU-to-IDOR path is prevented. |
+
+### 4\. The deeper security principle
+
+This is why security testing should not only ask:
+
+"Does the application implement authorization?"
+
+It should also ask:
+
+"Does the authorization decision remain valid at the exact moment the application uses the resource?"
+
+That question connects TOCTOU to IDOR, privilege escalation, financial fraud and potentially other vulnerability classes.
+
+One final qualification: if the system is genuinely secure against IDOR under all relevant state changes and concurrent operations, TOCTOU cannot magically create IDOR. It must expose a weakness in those protections.

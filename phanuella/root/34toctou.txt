@@ -1,0 +1,69 @@
+Exactly, friend — most ordinary vulnerability scanners cannot reliably detect genuine TOCTOU vulnerabilities.
+
+But scanners can help identify conditions that may lead to them.
+
+### 1\. Why scanners struggle with TOCTOU
+
+A conventional scanner usually examines individual requests and responses.
+
+For example:
+
+* Scanner sends a request to check a withdrawal.
+
+* Server responds that withdrawal is allowed.
+
+* Scanner checks the response for known security weaknesses.
+
+But TOCTOU requires examining what happens between the check and the actual use.
+
+For example:
+
+Illustrative withdrawal scenario
+
+Endpoint A — Check
+
+Wallet balance = 50,000 FCFA.
+
+State changes during the gap
+
+Another operation
+
+Wallet balance becomes 10,000 FCFA.
+
+Endpoint B — Use
+
+Withdrawal attempts to use the earlier 50,000 FCFA verification.
+
+A scanner examining only Endpoint A or Endpoint B may never discover this problem.
+
+### 2\. Can different security tools detect TOCTOU?
+
+| Tool                          | TOCTOU detection capability                                  |
+| ----------------------------- | ------------------------------------------------------------ |
+| Burp Suite Scanner            | Limited; may identify supporting weaknesses.                 |
+| OWASP ZAP                     | Limited; not a reliable business-logic race detector.        |
+| Nmap                          | Cannot reliably detect application-level TOCTOU.             |
+| Nikto                         | Not designed for this.                                       |
+| Custom Python scripts         | Can test specific timing and state-change scenarios.         |
+| Source-code analysis          | Can identify check/use patterns and missing synchronization. |
+| Manual business-logic testing | Important for identifying real-world cases.                  |
+
+### 3\. What does a researcher actually need?
+
+You need three forms of investigation:
+
+* Source-code analysis: Find where the system checks a condition and where it later uses that condition.
+
+* Endpoint analysis: Understand which endpoints perform checks and which perform financial operations.
+
+* Controlled concurrency testing: Examine whether state changes between the check and use produce an inconsistent result.
+
+### 4\. Important distinction
+
+A scanner might discover a race condition, but that does not automatically mean it has discovered TOCTOU.
+
+Likewise, discovering two endpoints does not prove that a TOCTOU vulnerability exists.
+
+The real evidence is that a checked condition becomes stale before the system uses it, and the application fails to protect the operation against that change.
+
+One question: Do you want to learn how to identify TOCTOU manually using Burp Suite and Python, without relying on automated scanners?

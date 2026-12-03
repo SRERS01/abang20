@@ -1,0 +1,33 @@
+Yes, friend! 😄 TOCTOU requires careful thinking, logical reasoning, and a lot of attention to detail.
+
+But I would describe it as security reasoning, not simply a matter of being clever.
+
+A researcher must think through five questions:
+
+* What is being checked? For example, does the betting account have enough money?
+
+* When is it checked? Before the withdrawal is processed?
+
+* Can the condition change? Could another transaction reduce the balance?
+
+* What happens after the check? Does the withdrawal service rely on the earlier result?
+
+* Is the original check still valid when the operation is performed?
+
+### Think like a TOCTOU researcher
+
+Imagine:
+
+* Initial wallet balance: 50,000 FCFA.
+
+* Withdrawal A checks whether 40,000 FCFA is available.
+
+* Withdrawal B changes the wallet balance.
+
+* Withdrawal A proceeds using its earlier approval.
+
+Your job is not just to notice that two withdrawals happened. You must establish whether the second operation made the first check stale and whether the system failed to protect the financial invariant.
+
+The real skill in TOCTOU research is identifying the relationship between state, time, and operations.
+
+You are essentially asking: What did the system believe was true when it checked, and was that still true when it acted?

@@ -1,0 +1,32 @@
+Not everything, friend. Burp Suite and browser F12 overlap, but they have different purposes.
+
+### Comparison
+
+| Function                            | F12 DevTools | Burp Suite       |
+| ----------------------------------- | ------------ | ---------------- |
+| Inspect Fetch/XHR requests          |              |                  |
+| View request and response           | Yes          | Yes              |
+| View browser console errors         | Yes          | No               |
+| Inspect HTML and DOM                | Yes          | No               |
+| Debug JavaScript                    | Yes          | No               |
+| Inspect cookies and browser storage | Yes          | Partially        |
+| Modify HTTP requests                | Limited      | Yes              |
+| Replay HTTP requests                | Limited      | Yes              |
+| Test concurrent requests            | Limited      | Yes              |
+| Inspect network timing              | Yes          | Yes, differently |
+
+### The important distinction
+
+* F12 helps you understand what is happening inside the browser.
+
+* Burp Suite helps you understand and test HTTP communication between the browser and server.
+
+For your security research, I recommend learning both.
+
+For example, when investigating TOCTOU:
+
+* Use F12 to understand browser behaviour and JavaScript execution.
+
+* Use Burp to capture, replay, modify and coordinate HTTP requests.
+
+They complement each other; neither completely replaces the other.

@@ -1,0 +1,57 @@
+Exactly, friend. You've reached an important concept in software security.
+
+Completely eliminating every possible TOCTOU vulnerability across a complex system is difficult. This is especially true when an application involves multiple threads, microservices, databases, external payment providers and shared resources.
+
+But there is an important distinction:
+
+* Difficult to eliminate every possible TOCTOU vulnerability in an entire system.
+
+* Entirely possible to eliminate a particular TOCTOU vulnerability by correctly designing and protecting the relevant operation.
+
+### Why is it difficult?
+
+Consider a betting platform integrated with MTN Mobile Money.
+
+A withdrawal might involve:
+
+* Account verification.
+
+* KYC verification.
+
+* Wallet balance validation.
+
+* Withdrawal-limit validation.
+
+* Wallet reservation.
+
+* MTN payment processing.
+
+* Payment confirmation.
+
+* Wallet transaction finalization.
+
+Each stage can involve different resources, services and state changes.
+
+Protecting the wallet balance alone does not necessarily protect the account status, withdrawal limit, payment destination and transaction identity.
+
+### The deeper lesson
+
+A strong security engineer does not simply ask:
+
+"Does this system have locks?"
+
+They ask:
+
+* Which state is protected?
+
+* Which operations can modify that state?
+
+* Are all relevant operations coordinated?
+
+* Can stale information still be used?
+
+* Are the security invariants preserved throughout the workflow?
+
+The ultimate objective is not merely to reduce the time gap. It is to ensure that a check and its corresponding use cannot become inconsistent.
+
+That is one of the most important principles in concurrent and distributed-system security.

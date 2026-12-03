@@ -1,0 +1,23 @@
+Friend, the key question in TOCTOU research is:
+
+> Can the state or resource change after the system checks it but before the system uses it, causing the system to rely on an outdated check?
+
+To investigate that, ask yourself these 6 questions:
+
+* What is being checked? — What condition or resource does the system verify?
+
+* What is the original state? — What is its condition when checked?
+
+* What can change the state? — Which user, process, request, thread, or event can modify it?
+
+* When can it change? — Is there an opportunity for change between check and use?
+
+* What happens after the change? — Does the system still rely on the original check?
+
+* What is the impact? — Can this cause unauthorized access, financial loss, privilege escalation, or another security problem?
+
+The most important question to remember:
+
+"Can something change between CHECK and USE while the system still trusts the result of the earlier CHECK?"
+
+That is the central question guiding TOCTOU investigation.

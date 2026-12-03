@@ -1,0 +1,298 @@
+Friend, let's use the school gateman to understand 30 different TOCTOU scenarios.
+
+In every example, remember these three stages:
+
+* CHECK: The gateman verifies a condition.
+
+* TIME GAP: Something changes after verification.
+
+* USE: The gateman relies on the earlier verification to allow or deny entry.
+
+These are hypothetical examples designed to teach the TOCTOU principle.
+
+### 30 TOCTOU examples using a gateman
+
+### A. Student identity and eligibility
+
+1\. Student suspension
+
+* Check: Gateman verifies that Student A is not suspended.
+
+* Time gap: Administration suspends Student A.
+
+* Use: Gateman admits Student A using the earlier approval.
+
+2\. Student registration
+
+* Check: Gateman confirms Student B is registered.
+
+* Time gap: The school cancels Student B's registration.
+
+* Use: Gateman admits Student B based on the old registration check.
+
+3\. School fees
+
+* Check: Gateman confirms Student C has paid school fees.
+
+* Time gap: The payment is reversed.
+
+* Use: Gateman allows Student C to enter using the earlier payment verification.
+
+4\. Examination eligibility
+
+* Check: Gateman verifies that Student D is eligible for an examination.
+
+* Time gap: The examination department withdraws that eligibility.
+
+* Use: Gateman admits Student D based on the earlier approval.
+
+5\. Student identification
+
+* Check: Gateman verifies Student E's identity against the student database.
+
+* Time gap: The identity record is corrected and the student's ID is invalidated.
+
+* Use: Gateman relies on the previous identity verification.
+
+### B. Permission and authorization
+
+6\. Visitor permission
+
+* Check: Gateman confirms that Visitor A has permission to enter.
+
+* Time gap: The person who granted permission revokes it.
+
+* Use: Gateman admits Visitor A using the old approval.
+
+7\. Restricted-area access
+
+* Check: Gateman confirms that Student A can enter the laboratory.
+
+* Time gap: The school removes Student A's laboratory access permission.
+
+* Use: Gateman opens the laboratory entrance based on the old permission.
+
+8\. Staff authorization
+
+* Check: Gateman confirms that Teacher A is authorized to enter a restricted building.
+
+* Time gap: The teacher's access is revoked.
+
+* Use: Gateman allows entry based on the earlier authorization.
+
+9\. Event admission
+
+* Check: Gateman verifies that Student B is permitted to attend an event.
+
+* Time gap: The event organizer cancels Student B's invitation.
+
+* Use: Gateman admits Student B using the earlier approval.
+
+10\. Expelled student
+
+* Check: Gateman checks that Student C is an active student.
+
+* Time gap: The school officially expels Student C.
+
+* Use: Gateman relies on the old active-student result.
+
+### C. Tickets, passes and identification documents
+
+11\. Event ticket cancellation
+
+* Check: Gateman verifies that a ticket is valid.
+
+* Time gap: The ticket is cancelled.
+
+* Use: Gateman admits the holder using the previous validation.
+
+12\. Duplicate ticket
+
+* Check: Gateman verifies that Ticket 100 has not been used.
+
+* Time gap: Another gate scanner accepts Ticket 100.
+
+* Use: The first gateman admits the second holder based on the old unused status.
+
+13\. Expired visitor pass
+
+* Check: Gateman verifies that a visitor pass is valid.
+
+* Time gap: The pass expires.
+
+* Use: Gateman admits the visitor using the earlier validation.
+
+14\. Temporary access pass
+
+* Check: Gateman verifies that a temporary pass is active.
+
+* Time gap: Administration deactivates the pass.
+
+* Use: Gateman admits the holder based on the old active status.
+
+15\. Vehicle access permit
+
+* Check: Gateman verifies that a vehicle has a valid school parking permit.
+
+* Time gap: The permit is revoked.
+
+* Use: Gateman allows the vehicle into the school.
+
+### D. Physical resources and school property
+
+16\. Borrowed school key
+
+* Check: Gateman verifies that a teacher is authorized to use a particular key.
+
+* Time gap: The school revokes the teacher's authorization.
+
+* Use: Gateman hands over the key based on the earlier check.
+
+17\. Equipment authorization
+
+* Check: Gateman verifies that Student A is authorized to remove a school computer.
+
+* Time gap: The authorization is cancelled.
+
+* Use: Gateman releases the computer using the old approval.
+
+18\. Vehicle ownership
+
+* Check: Gateman verifies that a vehicle belongs to an authorized staff member.
+
+* Time gap: The vehicle's registration or authorized-user association is changed.
+
+* Use: Gateman allows it through based on the old association.
+
+19\. Storage-room access
+
+* Check: Gateman confirms that a staff member can access the storage room.
+
+* Time gap: The staff member's permission is withdrawn.
+
+* Use: Gateman opens the room using the earlier authorization.
+
+20\. School property removal
+
+* Check: Gateman verifies that a student has permission to take a school item outside.
+
+* Time gap: The school cancels that permission.
+
+* Use: Gateman releases the item based on the old approval.
+
+### E. Time-sensitive conditions
+
+21\. Late arrival
+
+* Check: Gateman verifies that a student arrived before the closing deadline.
+
+* Time gap: The permitted entry period expires before admission is completed.
+
+* Use: Gateman admits the student based on the earlier time check.
+
+22\. Visitor appointment
+
+* Check: Gateman verifies that a visitor has an appointment.
+
+* Time gap: The appointment is cancelled.
+
+* Use: Gateman admits the visitor using the earlier appointment verification.
+
+23\. Examination entry deadline
+
+* Check: Gateman confirms that an examination candidate is within the permitted entry period.
+
+* Time gap: The admission deadline passes.
+
+* Use: Gateman allows the candidate in using the earlier check.
+
+24\. Temporary school authorization
+
+* Check: Gateman verifies that a contractor's access authorization is still active.
+
+* Time gap: The authorization expires.
+
+* Use: Gateman admits the contractor using the old result.
+
+25\. Emergency access
+
+* Check: Gateman verifies that a person has emergency access permission.
+
+* Time gap: The emergency authorization is revoked.
+
+* Use: Gateman continues to allow entry based on the previous approval.
+
+### F. Concurrent operations and changing records
+
+26\. Two gatemen and one entry pass
+
+* Check: Gateman A checks that a student pass is unused.
+
+* Time gap: Gateman B accepts and marks the same pass as used.
+
+* Use: Gateman A also admits the student using the earlier unused result.
+
+27\. Two students competing for one visitor slot
+
+* Check: Gateman confirms that one visitor slot is available.
+
+* Time gap: Another visitor is assigned that slot.
+
+* Use: Gateman admits the first visitor using the old availability result.
+
+28\. Student's access category changes
+
+* Check: Gateman verifies that Student A belongs to the ordinary-access category.
+
+* Time gap: Administration changes Student A's category to restricted access.
+
+* Use: Gateman admits Student A using the old category.
+
+29\. School vehicle authorization
+
+* Check: Gateman verifies that a school bus is authorized to enter.
+
+* Time gap: The transport department withdraws the bus's authorization.
+
+* Use: Gateman allows the bus in using the earlier verification.
+
+30\. Student's disciplinary restriction
+
+* Check: Gateman verifies that Student B has no disciplinary restriction.
+
+* Time gap: The disciplinary office places a restriction on Student B.
+
+* Use: Gateman admits Student B based on the earlier check.
+
+### Comparison: What makes all 30 TOCTOU examples similar?
+
+| Stage    | Common principle                                |
+| -------- | ----------------------------------------------- |
+| Check    | Gateman verifies a condition.                   |
+| Time gap | The condition changes.                          |
+| Use      | Gateman relies on the earlier result.           |
+| Impact   | An unauthorized or invalid admission may occur. |
+
+### One very important distinction
+
+Some examples above are only TOCTOU if the gateman actually relies on the old verification.
+
+For example, if a ticket expires but the gateman checks it again immediately before admission, there is no stale-check vulnerability in that particular workflow.
+
+Also, not every change automatically creates a vulnerability: the changed condition must matter to the admission decision.
+
+### The five questions I want you to master
+
+Whenever you examine a website, ask yourself:
+
+* What exactly did the application check?
+
+* Which resource or condition was checked?
+
+* What other operation could change it?
+
+* Does the original operation still use the earlier result?
+
+* What happens if the earlier result is no longer valid?
+
+My key advice: Don't memorize these 30 examples. Learn to recognize the pattern. Once you understand the relationship between the check, the changing state and the later use, you can identify potential TOCTOU scenarios in websites, banking systems, betting platforms, operating systems and APIs.

@@ -1,0 +1,65 @@
+Yes, friend, but there is an important distinction: TOCTOU can contribute to vulnerabilities involving buffer overflows and underflows, but it does not automatically cause them.
+
+TOCTOU is a timing and state-consistency weakness. Buffer overflow and underflow are memory-safety weaknesses. They are different vulnerability classes, but they can interact.
+
+### 1\. TOCTOU leading to buffer overflow
+
+Imagine an application processing an uploaded file.
+
+* Check: The application checks that the file size is within an allowed limit.
+
+* Time gap: The file is replaced or modified.
+
+* Use: The application reads the new file using the old size validation.
+
+* Potential consequence: The application copies more data into a fixed-size buffer than it can hold.
+
+This could result in a buffer overflow if the implementation lacks appropriate bounds checks.
+
+### 2\. TOCTOU leading to buffer underflow
+
+Imagine an application checking the length of a data structure before processing it.
+
+* Check: It verifies that at least 10 bytes are available.
+
+* Time gap: Another operation changes the data or its reported length.
+
+* Use: The application processes data based on the old length.
+
+* Potential consequence: The application accesses memory before the valid buffer boundary.
+
+This could result in an out-of-bounds read or write, depending on the implementation.
+
+### 3\. Relationship between TOCTOU and other vulnerabilities
+
+| Vulnerability               | Can TOCTOU contribute?                         |
+| --------------------------- | ---------------------------------------------- |
+| Unauthorized access         | Yes                                            |
+| Authentication bypass       | Yes                                            |
+| Privilege escalation        | Yes                                            |
+| Financial fraud             | Yes                                            |
+| Arbitrary file access       | Yes                                            |
+| Remote code execution (RCE) | Yes                                            |
+| Buffer overflow             | Yes, in certain designs                        |
+| Buffer underflow            | Yes, in certain designs                        |
+| Information disclosure      | Yes                                            |
+| Denial of service           | Yes                                            |
+| Integer overflow            | Possible, through stale or inconsistent values |
+
+### 4\. The deeper principle
+
+Think of it this way:
+
+* TOCTOU: The system checks one state but uses another.
+
+* Buffer overflow: Data exceeds the allocated memory boundary.
+
+* Buffer underflow: An operation accesses memory outside the valid boundary at the lower end.
+
+* RCE: An attacker achieves execution of unintended code.
+
+TOCTOU can create the conditions that allow another vulnerability to occur.
+
+The important lesson: TOCTOU is not limited to banking, betting, deposits, withdrawals or authentication. It can affect operating systems, file handling, databases, web applications, and software written in languages such as C and C++.
+
+A security researcher investigates the underlying state change first, then determines what vulnerability or impact that change can produce.

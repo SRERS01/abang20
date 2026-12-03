@@ -1,0 +1,10 @@
+My most important advice for your security research
+Don't focus only on finding a vulnerability name.
+Train yourself to investigate five underlying questions:
+State: What information or resource does the system maintain?
+Time: When can that information change?
+Operations: Which actions read or modify it?
+Trust: What does the system trust, and why?
+Consistency: Does the system preserve its security rules across all operations?
+These five questions are particularly powerful for understanding TOCTOU, IDOR and business logic vulnerabilities.
+Remember: Difficult to eliminate completely does not mean impossible to prevent. A well-designed system can eliminate specific vulnerability paths and reduce the remaining risk through layered security, testing and monitoring.
