@@ -1,0 +1,43 @@
+I can see the problem. Your phone is connected, but you're trying to execute the Android storage path as a Linux command.
+
+We can fix this without ADB or complicated commands.
+
+### Let's transfer the photograph correctly
+
+### 1\. Open Ubuntu Files
+
+Press `Ctrl + E` or click the Files icon.
+
+### 2\. Open your phone
+
+On the left sidebar:
+
+`TECNO SPARK 20 → Internal shared storage → DCIM → Camera`
+
+### 3\. Copy your photograph
+
+Select the picture and press `Ctrl + C`.
+
+### 4\. Open BAKE's photo folder
+
+Open Terminal and run:
+
+```bash
+nautilus ~/BAKE_MOVIE/photos
+```
+
+Paste the picture using `Ctrl + V`.
+
+### 5\. Verify
+
+Run:
+
+```bash
+ls -lh ~/BAKE_MOVIE/photos
+```
+
+You should see the image filename.
+
+One important thing: Keep your phone unlocked while transferring, and make sure its USB connection is set to File Transfer (MTP).
+
+Send me the next screenshot. We'll continue from there.

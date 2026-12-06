@@ -1,0 +1,61 @@
+Excellent!
+
+Your Ubuntu already has FFmpeg 4.3.1. That's good enough to start assembling our cinematic movie.
+
+We won't install unnecessary software yet.
+
+### Step 1 – Create BAKE's production workspace
+
+Copy and run this entire command in Ubuntu:
+
+```bash
+mkdir -p ~/BAKE_MOVIE/{photos,images,scenes,audio,output}
+cd ~/BAKE_MOVIE
+```
+
+### Step 2 – Check video encoding support
+
+Run:
+
+```bash
+ffmpeg -encoders | grep -E 'libx264|aac'
+```
+
+We want to confirm that your FFmpeg supports:
+
+* H.264 video encoding.
+
+* AAC audio encoding.
+
+### Step 3 – Check the workspace
+
+Run:
+
+```bash
+ls -R ~/BAKE_MOVIE
+```
+
+You should see:
+
+```text
+BAKE_MOVIE/
+├── photos/
+├── images/
+├── scenes/
+├── audio/
+└── output/
+```
+
+Our production plan
+
+* `photos` – Your original photograph.
+
+* `images` – Cinematic scene images.
+
+* `scenes` – Individual video clips.
+
+* `audio` – Background music and sound effects.
+
+* `output` – Your finished BAKE MP4 movie.
+
+Send me the results of Step 2. Then we'll prepare your photograph and start creating the first cinematic scene.

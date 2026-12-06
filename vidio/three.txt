@@ -1,0 +1,43 @@
+I found the problem! Your photograph is successfully in Ubuntu. The issue is the filename's capitalization.
+
+Your terminal shows:
+
+`Pasted image.png`
+
+But you typed:
+
+`Pasted Image.png`
+
+Linux treats those as different filenames.
+
+### Step 1 – Open your photograph
+
+Copy this exact command:
+
+```bash
+xdg-open "$HOME/BAKE_MOVIE/photos/Pasted image.png"
+```
+
+### Step 2 – Check its format
+
+```bash
+file "$HOME/BAKE_MOVIE/photos/Pasted image.png"
+```
+
+### Step 3 – Rename it professionally
+
+Let's give it a proper name:
+
+```bash
+mv "$HOME/BAKE_MOVIE/photos/Pasted image.png" "$HOME/BAKE_MOVIE/photos/BAKE_original.png"
+```
+
+Then verify:
+
+```bash
+ls -lh ~/BAKE_MOVIE/photos/
+```
+
+Next milestone
+
+Once this works, we'll prepare `BAKE_original.png` as the reference for our cinematic scenes. We'll keep your original photograph untouched.
