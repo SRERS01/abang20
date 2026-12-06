@@ -1,0 +1,377 @@
+Worked for 39s
+
+Absolutely. Let's build BAKE: THE MAN BEHIND THE SCREEN from an empty project folder to a finished 30-minute MP4, using Ubuntu Terminal.
+
+I want to be clear about one important distinction: Ubuntu and FFmpeg can create the film's editing, camera effects, soundtrack, titles, dialogue tracks and final export. Your laptop cannot realistically generate 30 minutes of photorealistic AI actors and moving scenes by itself. The workflow below will therefore create a complete editable film from your portrait, generated scene footage where available, and original audio. It will also work without AI-generated footage, although those sections will look more like a cinematic motion-picture montage than live-action scenes.
+
+We'll use one production script rather than asking you to run dozens of unrelated commands.
+
+### Part 1 – Install everything
+
+Open Ubuntu Terminal and run:
+
+```bash
+sudo apt update
+sudo apt install -y ffmpeg vlc espeak-ng fonts-dejavu-core
+```
+
+Check that the programs work:
+
+```bash
+ffmpeg -version | head -1
+ffprobe -version | head -1
+espeak-ng --version
+vlc --version | head -1
+```
+
+### Part 2 – Create the movie folders
+
+```bash
+mkdir -p ~/BAKE_MOVIE/{photos,images,scenes,audio,output,scripts}
+cd ~/BAKE_MOVIE
+```
+
+Your original photograph should be here:
+
+```text
+~/BAKE_MOVIE/photos/BAKE_original.png
+```
+
+Check:
+
+```bash
+ls -lh ~/BAKE_MOVIE/photos/BAKE_original.png
+```
+
+If the file is missing, copy it into that folder before continuing.
+
+### Part 3 – Create the eight chapters
+
+The film will have eight chapters, each 3 minutes 45 seconds.
+
+| Chapter | Story                     | Duration |
+| ------- | ------------------------- | -------- |
+| 1       | The Arrival               | 3:45     |
+| 2       | The Secret Room           | 3:45     |
+| 3       | The Woman Who Noticed Him | 3:45     |
+| 4       | The Past Returns          | 3:45     |
+| 5       | The Digital Ghost         | 3:45     |
+| 6       | The Betrayal              | 3:45     |
+| 7       | The Final Mission         | 3:45     |
+| 8       | The Man Behind the Screen | 3:45     |
+| Total   |                           | 30:00    |
+
+Create the chapter narration files:
+
+```bash
+cd ~/BAKE_MOVIE
+
+cat > scripts/scene01.txt <<'EOF'
+The city never sleeps. Behind its lights, millions of secrets move through invisible networks. Most people never notice them. But one man notices everything. His name is Bake. He walks alone, speaks little, and trusts almost nobody. Tonight, something has changed. Someone knows he has returned. And someone is waiting for him.
+EOF
+
+cat > scripts/scene02.txt <<'EOF'
+Behind an ordinary door is a room that very few people know exists. This is where Bake works. Every screen tells a different story. Every signal leaves a trace. He has spent years understanding the digital world. But tonight, a message appears that changes everything. We know who you are. You should never have come back. Bake knows that this is not a joke.
+EOF
+
+cat > scripts/scene03.txt <<'EOF'
+Maya is a journalist who has spent weeks investigating a mysterious digital incident. She has seen the name Project Ghost, but she does not know who created it. Then she sees Bake. There is something about his silence that makes her curious. She approaches him, but he gives her no easy answers. Some people are difficult to understand. Bake is one of them.
+EOF
+
+cat > scripts/scene04.txt <<'EOF'
+The past has a way of returning. Daniel, Bake's old friend, calls with a warning. Project Ghost is active again. The system they thought they had destroyed has returned. Bake remembers the people involved. He remembers the mistakes. And he remembers Victor. But a new message appears on his screen. Your friend is lying. Suddenly, Bake does not know whom he can trust.
+EOF
+
+cat > scripts/scene05.txt <<'EOF'
+Project Ghost is more than a mysterious computer system. It is connected to a company collecting private information without permission. Bake begins to uncover the truth. Every discovery creates another question. Someone is watching his work. Someone knows his next move. Bake realizes that this investigation is no longer just about computers. Real people are in danger.
+EOF
+
+cat > scripts/scene06.txt <<'EOF'
+Maya brings Bake evidence that changes the investigation. A recording shows Daniel meeting Victor. Bake feels betrayed. But the truth is more complicated than it appears. Daniel has been forced into cooperation. The Shadow contacts Bake again. The message is short. You trusted the wrong person. The lights disappear. Bake and Maya must escape before they discover who is following them.
+EOF
+
+cat > scripts/scene07.txt <<'EOF'
+Bake finally understands what happened. Daniel was trying to protect his family. Victor believed he could hide the truth forever. Bake has a choice. He can walk away, or he can expose the evidence. Maya stands beside him. The final transmission is ready. Bake hesitates. He knows that once the truth becomes public, there is no going back. He presses the button.
+EOF
+
+cat > scripts/scene08.txt <<'EOF'
+The city wakes up. Victor's secrets are becoming public. Maya asks Bake what happens next. He tells her that he may disappear. She asks if she will see him again. He smiles but gives no promise. Bake walks away. His phone vibrates one final time. Project Ghost is not over. He stops and looks at the message. The screen goes black. Everyone knows his name. Nobody knows who he really is.
+EOF
+```
+
+These are temporary narration tracks for the first edit. They are not yet the complete character-to-character performances from the screenplay.
+
+### Part 4 – Create the background soundtrack
+
+If your previous soundtrack exists, keep it. Otherwise create a new suspense soundtrack:
+
+```bash
+cd ~/BAKE_MOVIE
+
+ffmpeg -y \
+-f lavfi -i "sine=frequency=55:sample_rate=44100:duration=60" \
+-f lavfi -i "sine=frequency=82:sample_rate=44100:duration=60" \
+-filter_complex \
+"[0:a]volume=0.12,lowpass=f=120[a];[1:a]volume=0.035,lowpass=f=180[b];[a][b]amix=inputs=2,afade=t=out:st=55:d=5" \
+-c:a aac -b:a 160k audio/BAKE_score.m4a
+```
+
+This creates a 60-second electronic suspense soundtrack.
+
+### Part 5 – Create the automatic movie builder
+
+This is the main script. It creates eight chapter videos, adds narration, adds music, applies slow cinematic camera movement and combines everything into one MP4.
+
+Copy the entire block:
+
+```bash
+cd ~/BAKE_MOVIE
+
+cat > scripts/build_movie.sh <<'EOF'
+#!/bin/bash
+set -e
+
+cd "$HOME/BAKE_MOVIE"
+
+PHOTO="photos/BAKE_original.png"
+MUSIC="audio/BAKE_score.m4a"
+FONT="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+BOLD="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+if [ ! -f "$PHOTO" ]; then
+    echo "ERROR: Original BAKE photo is missing."
+    exit 1
+fi
+
+if [ ! -f "$MUSIC" ]; then
+    echo "ERROR: Soundtrack is missing."
+    exit 1
+fi
+
+TITLES=(
+"THE ARRIVAL"
+"THE SECRET ROOM"
+"THE WOMAN WHO NOTICED HIM"
+"THE PAST RETURNS"
+"THE DIGITAL GHOST"
+"THE BETRAYAL"
+"THE FINAL MISSION"
+"THE MAN BEHIND THE SCREEN"
+)
+
+for i in $(seq -w 1 8); do
+    INDEX=$((10#$i))
+    TITLE="${TITLES[$((INDEX-1))]}"
+    NARRATION="scripts/scene${i}.txt"
+    VOICE="audio/voice${i}.wav"
+    VIDEO="scenes/chapter${i}.mp4"
+    TITLEFILE="scripts/title${i}.txt"
+
+    echo
+    echo "=================================="
+    echo "BUILDING CHAPTER $INDEX: $TITLE"
+    echo "=================================="
+
+    if [ ! -f "$NARRATION" ]; then
+        echo "Missing narration: $NARRATION"
+        exit 1
+    fi
+
+    printf "%s" "$TITLE" > "$TITLEFILE"
+
+    espeak-ng \
+        -v en-us \
+        -s 135 \
+        -p 40 \
+        -a 165 \
+        -f "$NARRATION" \
+        -w "$VOICE"
+
+    # Different slow zoom directions create some visual variation.
+    case "$INDEX" in
+        1) ZOOM="min(zoom+0.00007,1.12)" ;;
+        2) ZOOM="if(lte(zoom,1.12),zoom+0.00007,1.12)" ;;
+        3) ZOOM="min(zoom+0.00005,1.10)" ;;
+        4) ZOOM="min(zoom+0.00008,1.13)" ;;
+        5) ZOOM="min(zoom+0.00006,1.11)" ;;
+        6) ZOOM="min(zoom+0.00007,1.12)" ;;
+        7) ZOOM="min(zoom+0.00008,1.13)" ;;
+        8) ZOOM="min(zoom+0.00005,1.10)" ;;
+    esac
+
+    ffmpeg -y \
+        -loop 1 -framerate 24 -i "$PHOTO" \
+        -stream_loop -1 -i "$MUSIC" \
+        -i "$VOICE" \
+        -filter_complex "
+        [0:v]
+        scale=720:1280:force_original_aspect_ratio=increase,
+        crop=720:1280,
+        zoompan=z='$ZOOM':
+        x='iw/2-(iw/zoom/2)':
+        y='ih/2-(ih/zoom/2)':
+        d=1:s=720x1280:fps=24,
+        eq=contrast=1.12:brightness=-0.06:saturation=0.78,
+        vignette=PI/5,
+        drawtext=fontfile=$BOLD:
+        textfile=$TITLEFILE:
+        fontcolor=white:fontsize=36:
+        x=(w-text_w)/2:y=h*0.12:
+        shadowcolor=black:shadowx=2:shadowy=2:
+        enable='between(t,1,9)',
+        drawtext=fontfile=$BOLD:
+        text='BAKE':
+        fontcolor=white:fontsize=65:
+        x=(w-text_w)/2:y=h*0.78:
+        shadowcolor=black:shadowx=3:shadowy=3:
+        enable='between(t,10,18)',
+        fade=t=in:st=0:d=2,
+        fade=t=out:st=220:d=5,
+        format=yuv420p[v];
+
+        [1:a]volume=0.22[music];
+        [2:a]volume=1.35[voice];
+        [music][voice]amix=inputs=2:duration=first:dropout_transition=2,
+        afade=t=out:st=220:d=5[a]
+        " \
+        -map "[v]" -map "[a]" \
+        -t 225 \
+        -c:v libx264 -preset ultrafast -crf 27 \
+        -pix_fmt yuv420p \
+        -c:a aac -b:a 128k \
+        -movflags +faststart \
+        "$VIDEO"
+
+    echo "Chapter $INDEX completed."
+done
+
+echo
+echo "Combining all eight chapters..."
+
+cat > output/chapters.txt <<'LIST'
+file '../scenes/chapter01.mp4'
+file '../scenes/chapter02.mp4'
+file '../scenes/chapter03.mp4'
+file '../scenes/chapter04.mp4'
+file '../scenes/chapter05.mp4'
+file '../scenes/chapter06.mp4'
+file '../scenes/chapter07.mp4'
+file '../scenes/chapter08.mp4'
+LIST
+
+ffmpeg -y \
+-f concat -safe 0 \
+-i output/chapters.txt \
+-c copy \
+-movflags +faststart \
+output/BAKE_THE_MAN_BEHIND_THE_SCREEN.mp4
+
+echo
+echo "======================================"
+echo "MOVIE BUILD COMPLETE"
+echo "======================================"
+echo "output/BAKE_THE_MAN_BEHIND_THE_SCREEN.mp4"
+
+ffprobe -v error \
+-show_entries format=duration,size \
+-of default=noprint_wrappers=1 \
+output/BAKE_THE_MAN_BEHIND_THE_SCREEN.mp4
+EOF
+
+chmod +x scripts/build_movie.sh
+```
+
+### Part 6 – Build the film
+
+Run:
+
+```bash
+cd ~/BAKE_MOVIE
+./scripts/build_movie.sh
+```
+
+Important
+
+This first version uses your portrait throughout the chapters with slow camera movement and generated narration. It is a complete 30-minute animatic, not yet a realistic live-action film with Maya, Daniel, city actors and moving scenes. The final quality will improve when we replace the portrait-based sections with actual video footage.
+
+Your laptop may take quite some time to render all 30 minutes. Keep it connected to power and don't close the terminal while rendering.
+
+### Part 7 – Watch the movie
+
+When the script finishes:
+
+```bash
+vlc ~/BAKE_MOVIE/output/BAKE_THE_MAN_BEHIND_THE_SCREEN.mp4
+```
+
+Check the duration:
+
+```bash
+ffprobe -v error \
+-show_entries format=duration \
+-of default=noprint_wrappers=1:nokey=1 \
+~/BAKE_MOVIE/output/BAKE_THE_MAN_BEHIND_THE_SCREEN.mp4
+```
+
+The target is:
+
+```text
+1800 seconds
+```
+
+### Part 8 – Your final project structure
+
+```text
+BAKE_MOVIE/
+|
+├── photos/
+│   └── BAKE_original.png
+|
+├── audio/
+│   ├── BAKE_score.m4a
+│   ├── voice01.wav
+│   ├── voice02.wav
+│   └── ...
+|
+├── scripts/
+│   ├── scene01.txt
+│   ├── scene02.txt
+│   ├── ...
+│   └── build_movie.sh
+|
+├── scenes/
+│   ├── chapter01.mp4
+│   ├── chapter02.mp4
+│   └── ...
+|
+└── output/
+    └── BAKE_THE_MAN_BEHIND_THE_SCREEN.mp4
+```
+
+### The next stage: turn the animatic into a real movie
+
+We need to replace the repeated portrait shots with actual moving footage:
+
+![Cyberpunk 賽博龐克電影：《銀翼殺手》的仿生人](https://images.openai.com/static-rsc-4/JELe_0wZTraxSAKxQvPpHuS6KlwhPxOwugpFpaPIEwLWBIJLCg-tO_1hFke86unoMdzZIqqMgPI-MBtxq-yApGGDIB3EKOqzfMuQX1W7-A1xbXoWrUCQvgmKveQZFo8JnSwXKUGWV2ykl8xiGluTv28ByZ2oCfM93rNQuv7peHRK7HG0AVvslaBsdS2eJkLR?purpose=fullsize)
+
+Chapter 1: BAKE walking through the city
+
+![Computer hacker Images - Free Download on Magnific (formerly Freepik)](https://images.openai.com/static-rsc-4/Ef88m5jPKsll5_rVhc5XmxtRlRI2oLWvGfsXq-GbLqx4_xyxnNSiO389cyWfj-OJde2YPi6iWd-Ikf5XSxYT02lPASrPDONC2h6VyNTVuT1cPfnuNeuj97r6d7deyGlYOoFJZhUYL0_w1ZSS-jYdCdR-M7cp3dit7YnPsETW746si_4geoE5KWMWyTt3IHnt?purpose=fullsize)
+
+Chapter 2: The secret room
+
+![Kling 2.6 Pro – AI Text & Image to Video with Native Audio…](https://images.openai.com/static-rsc-4/8huqG9Pf1AgxyAMJ3vB-o0gCyJXvJfbo17T0ITapcSxQJBRhHHRu6xisIGzcm78DLmJUn9lXtfrqa493BGlMqgojeDn2y5EzQOcJjwO8NtbF0XKEXhpfm-NJO4RQ5JEDqSDb3FOKG3RAcEwKP3RtKGpXWWU9raqoLPR682cG9wdPU_AEQaSHh8__kco7uihf?purpose=fullsize)
+
+Chapter 3: Maya notices BAKE
+
+![Close-up portrait of hooded computer hacker monitoring source code on screen](https://images.openai.com/static-rsc-4/PndV5gdKPSenWWc_zmbmm70jbczvfxc8Hdcqm0IQpYDpNQJY0yJhlceSukrolSVLaOa0JRmIzkQ2TcdG_NNYibo22jGXLS2RY57ApKjqlnTcpzloOedM2VVd6IaL6yOvPuftCInk5PZ0Vq1wB1TnseRx8xx2PGwcnGsUsNDhrzaGoaWZYNslfWDGYI96TKf6?purpose=fullsize)
+
+Chapter 5: The digital ghost
+
+Do this first: Run Parts 1–6. Send me the output of:
+
+```bash
+ls -lh ~/BAKE_MOVIE/output/
+```
+
+Then we'll move to the next production stage: replacing the still-photo shots with real moving scenes while keeping BAKE's face consistent.
