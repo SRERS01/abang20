@@ -1,0 +1,37 @@
+Excellent! The important part is that FFmpeg successfully created your first video scene. I can see the encoding completed and the output is:
+
+`output/BAKE_scene1.mp4`
+
+The problem is not video creation. Ubuntu simply doesn't have a default application associated with MP4 files.
+
+### Step 1 — Install a video player
+
+Run:
+
+```bash
+sudo apt update
+sudo apt install vlc -y
+```
+
+### Step 2 — Play your video
+
+Run:
+
+```bash
+cd ~/BAKE_MOVIE
+vlc output/BAKE_scene1.mp4
+```
+
+### Step 3 — Tell me what you see
+
+Check these three things:
+
+* Does your portrait appear?
+
+* Does the picture slowly zoom in?
+
+* Does the word BAKE appear on the screen?
+
+Once we confirm the first scene works, we'll add the cinematic hacker effects, dramatic original soundtrack and transitions.
+
+We're building the complete BAKE movie, not just a slideshow.
