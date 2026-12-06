@@ -1,0 +1,48 @@
+Perfect! We've confirmed that your photograph is valid and readable by Ubuntu. Excellent progress.
+
+Your screenshot confirms:
+
+* PNG image.
+
+* Resolution: 4896 × 6520 pixels.
+
+* Color format: RGB.
+
+* Original photograph successfully transferred.
+
+### Step 1 – Give your photograph its production name
+
+Run this command:
+
+```bash
+mv "$HOME/BAKE_MOVIE/photos/Pasted image.png" "$HOME/BAKE_MOVIE/photos/BAKE_original.png"
+```
+
+### Step 2 – Prepare a cinematic working copy
+
+Run:
+
+```bash
+ffmpeg -i ~/BAKE_MOVIE/photos/BAKE_original.png \
+-vf "scale=1080:-2" \
+~/BAKE_MOVIE/photos/BAKE_reference.jpg
+```
+
+This preserves your original and creates a smaller working copy.
+
+### Step 3 – Verify
+
+```bash
+ls -lh ~/BAKE_MOVIE/photos/
+```
+
+You should see:
+
+```text
+BAKE_original.png
+BAKE_reference.jpg
+```
+
+Next: We'll create the first cinematic BAKE scene: walking through a futuristic city at night, wearing a black hoodie, with blue neon lighting.
+
+We'll keep your actual face as the identity reference.
