@@ -1,0 +1,265 @@
+To understand systems deeply, you must train yourself to see an application differently from an ordinary user.
+
+An ordinary user sees buttons, forms, balances, deposits and withdrawals.
+
+A systems researcher sees states, data, operations, rules, trust boundaries, timing and relationships.
+
+That difference is extremely important.
+
+I want you to develop the ability to look at an unfamiliar application and gradually reconstruct how it works, even when you don't have access to its source code.
+
+Let's build that ability step by step.
+
+### 1\. Learn to see an application as a system
+
+Imagine a mobile banking application.
+
+![Fintech App UI by Ofspace UX/UI on Dribbble](https://images.openai.com/static-rsc-4/QZGcN9MqmZy0kmqBdDYUNOgyozzQTJ2yTDXEcpkt3DLT_xURdM0DXZbLJc5P8fumkkm1aSXz6Bn2x6YxNdAP9Mxlzy3KOUa8DLuLbuABveMeJLQg0AqRaXUW1kbhhTvvfA_4bJnW7GJdgTdBHAxRgwPmK2mWDEnw6gTM7mP30aVrWh52RNPZV8Aku0l-tCGv?purpose=fullsize)
+
+Don't start by asking which vulnerability it has.
+
+Start by understanding these seven things:
+
+| Component  | Question to investigate            |
+| ---------- | ---------------------------------- |
+| State      | What is the current condition?     |
+| Data       | What information does it store?    |
+| Operations | What actions can users perform?    |
+| Rules      | What conditions must be satisfied? |
+| Trust      | Which components are trusted?      |
+| Time       | When do checks and changes happen? |
+| Result     | What is the final outcome?         |
+
+Your objective is to understand how these components work together.
+
+### 2\. Master the lifecycle of every operation
+
+Take a deposit as an example.
+
+### Deposit lifecycle
+
+* INITIATED
+
+    User requests a deposit.
+
+* PENDING
+
+    Application waits for payment confirmation.
+
+* VERIFICATION
+
+    Application checks the payment reference and amount.
+
+* CONFIRMED
+
+    Payment provider confirms the transaction.
+
+* CREDITED
+
+    User's account balance is updated.
+
+Your research question:
+
+What happens if the payment confirmation arrives twice, arrives late, or arrives after the transaction has been cancelled?
+
+This is where deeper understanding begins.
+
+You aren't merely looking at a deposit button. You're studying the entire lifecycle of a financial operation.
+
+### 3\. Learn how the components communicate
+
+A modern application is not one piece of software. It is a collection of interacting components.
+
+![What is software architecture? | IcePanel Academy](https://images.openai.com/static-rsc-4/7GNeYvUD6_ZAe2qW6CuCkBIA9Vv9IbIqZGRoWfGl9IixmZ-cABJXauc_MXAg6amYL7nl4zJGZXruCwF6frjpglG0PB8JKuPDi_lJa8hbKz6yA3YTpU9CCFxCng43QMIxfDB8t4CG0f8CesPXrRXHTR7hZqH4RrQUhn7kNiE8SlKgbwesGJ2BfL2WHW7AIoID?purpose=fullsize)
+
+For example:
+
+* Frontend: displays the deposit form.
+
+* API: receives the deposit request.
+
+* Backend: processes business logic.
+
+* Database: stores transaction state.
+
+* Payment provider: confirms the payment.
+
+* Authentication system: identifies the user.
+
+You must understand what information travels between these components.
+
+Ask yourself:
+
+* Which component creates the transaction?
+
+* Which component decides whether it is valid?
+
+* Which component changes the balance?
+
+* Which component has authority to confirm payment?
+
+* What happens if communication fails?
+
+This is systems thinking.
+
+### 4\. Learn to investigate rather than assume
+
+This is where your F12 DevTools and curl workflow becomes valuable.
+
+![How to Generate a Unique Filename for Uploaded Files | by Ashley | Medium](https://images.openai.com/static-rsc-4/-qgIjq59FzY5ddl4Bs85tPtZ6QI_834WCyjCQN4ScNJYnXhw9eN9ZZL4J-7QimtY6eIR93oJhSP8p5jz6idMrHOvWQByVRAobE8qQQcpqya1bhb45kiT9pfnulvi-Zp2rVe6HEjK1PMy9b_iyHXmHd2-K3k7pikCVSldzHvpX8D3DOoK1sqezYDfe90JnwLq?purpose=fullsize)
+
+When studying an application you are authorized to test:
+
+Using F12:
+
+* Network: observe HTTP requests.
+
+* Payload: understand submitted information.
+
+* Response: examine server responses.
+
+* Initiator: identify what triggered a request.
+
+* Timing: understand request sequencing.
+
+* Application: inspect cookies and storage.
+
+Using curl:
+
+Reproduce requests in your local lab or within the program's authorized scope.
+
+Your goal is to understand what the application actually does, not what you assume it does.
+
+### 5\. Develop the ability to recognize hidden weaknesses
+
+For every operation, investigate five dimensions:
+
+| Dimension     | Example question                                  |
+| ------------- | ------------------------------------------------- |
+| Validation    | Is the amount validated by the server?            |
+| Authorization | Can another user access this transaction?         |
+| State         | Can a completed transaction become pending again? |
+| Timing        | Can two requests overlap?                         |
+| Consistency   | Can the database and payment provider disagree?   |
+
+These questions lead you toward different vulnerability classes:
+
+* Broken access control and IDOR.
+
+* Business logic vulnerabilities.
+
+* TOCTOU vulnerabilities.
+
+* Race conditions.
+
+* Authentication weaknesses.
+
+* Inconsistent transaction processing.
+
+### 6\. Follow a 30-day learning programme
+
+I would organize your learning in four stages.
+
+Week 1
+
+Understand application architecture
+
+Learn frontend, backend, APIs, databases, authentication and HTTP.
+
+Goal: Explain how an application works from beginning to end.
+
+Week 2
+
+Understand application states
+
+Study state transitions, validation, authorization, transactions and business rules.
+
+Goal: Reconstruct the lifecycle of important operations.
+
+Week 3
+
+Understand time and concurrency
+
+Study TOCTOU, race conditions, duplicate requests, idempotency and database transactions.
+
+Goal: Understand how operations interact under different timing conditions.
+
+Week 4
+
+Independent security research
+
+Investigate an authorized application, form hypotheses, test them and document evidence.
+
+Goal: Find and explain a real weakness rather than simply run a scanner.
+
+### 7\. Build your personal research notebook
+
+For every application you investigate, document:
+
+* What the application does.
+
+* Its important components.
+
+* Its states and transitions.
+
+* Its operations and endpoints.
+
+* Its security checks.
+
+* Its assumptions.
+
+* Its possible failure conditions.
+
+* Your observations and evidence.
+
+Over time, you will build the ability to understand unfamiliar systems much faster.
+
+### 8\. The most important mental transformation
+
+I want you to practise three levels of thinking:
+
+LEVEL 1
+
+Observation
+
+I see that the application allows a user to withdraw money.
+
+LEVEL 2
+
+Understanding
+
+I understand how the withdrawal request is validated, authorized and processed.
+
+LEVEL 3
+
+Independent reasoning
+
+I can identify conditions under which individually valid operations might produce an invalid final state.
+
+That third level is what I want you to develop.
+
+### Let's start with one practical decision.
+
+I recommend that we use a financial application as our learning environment because it gives us meaningful examples of state, money, operations, validation and concurrency.
+
+Which system should we deeply investigate first?
+
+Banking application (deposit and withdrawal)
+
+Betting application (stake and payout)
+
+Cryptocurrency exchange (trading and transfers)
+
+E-commerce application (orders and payments)
+
+How should we approach it?
+
+Understand the entire architecture first
+
+Trace one operation from beginning to end
+
+Investigate its security assumptions and weaknesses
+
+Start my systems research training
+
+My objective is to help you become a researcher who can enter an unfamiliar application, understand its internal logic, develop original hypotheses and independently establish whether a security weakness exists.
