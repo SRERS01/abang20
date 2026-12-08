@@ -1,0 +1,158 @@
+### Complete guide to the main F12 components
+
+F12 is commonly called Chrome Developer Tools (DevTools). It contains panels, and each panel investigates a different part of a web application.
+
+Here are the main components you should learn.
+
+### 1\. Main panels
+
+![Chrome DevTools: что это, как открыть и работать с инструментами разработчика](https://images.openai.com/static-rsc-4/3bbsKGebkJvFODHOjiXPRH7Seq6nchWt4YqQ3n0rfA-ezaZStfAJ-zlhOkggcRjcjDVUSyylwPjgmCrB6Eq2okDq2NozW6IIg_MI3R8F0TC1APq9wupw4HAwxdGM1A7YosWRPEFlq_JBFn9p9MRGNKAK9KjSdF-LU1mM3ycn6_ASMvlmVZXy0irZ1D-lSOJJ?purpose=fullsize)
+
+| Component      | What it does                                 | Security research application                            |
+| -------------- | -------------------------------------------- | -------------------------------------------------------- |
+| 1. Elements    | Inspects HTML and CSS                        | DOM inspection, XSS investigation                        |
+| 2. Console     | Executes JavaScript and displays errors      | DOM behaviour, JavaScript investigation                  |
+| 3. Sources     | Displays JavaScript and other source files   | Find validation and business logic                       |
+| 4. Network     | Shows HTTP requests and responses            | API, IDOR, authentication, race-condition investigation  |
+| 5. Performance | Records execution and loading activity       | Timing and performance investigation                     |
+| 6. Memory      | Examines browser memory                      | Memory leaks and application behaviour                   |
+| 7. Application | Examines browser storage and service workers | Cookies, tokens, session and storage investigation       |
+| 8. Security    | Examines HTTPS and certificate information   | Transport-security configuration                         |
+| 9. Lighthouse  | Audits website quality                       | Security-related best practices and configuration issues |
+| 10. Recorder   | Records and replays user interactions        | Reproduce application workflows                          |
+
+These are the principal panels, although the exact tabs can vary by Chrome version. Chrome for Developers +1
+
+### 2\. Other important tools inside F12
+
+![Mobilgeräte mit dem Gerätemodus simulieren  |  Chrome DevTools  |  Chrome for Developers](https://images.openai.com/static-rsc-4/LdfSY01G1oPSB-0lZUb0URMPoaM3OmH5jg68Fjoxa3ryErfNcXPl3FQ4xnpSir9mlZthDUGHw_eoKiWy4EC-Cn-RyHR0Y8Pi9KaO-TKggsJZE0ul7B1hnnA8SWSygIp1ntmDjzsRxAm9IU4jGnIAfD-1ciPfMftyt7hm4q_1iUUNVGFx8UV4koUkPbKTbDzJ?purpose=fullsize)
+
+11\. Device Toolbar
+
+Simulates mobile screen sizes and responsive layouts.
+
+![Namaste 🙏 JavaScript is a YouTube playlist by Akshay Saini. These are the notes I've made when I was learning JavaScript from Scratch using the playlist. · GitHub](https://images.openai.com/static-rsc-4/CmN4eFNncPR-2iW5H1WCPNmWb6bM_YQw-kQ1DQv_qK4hAJKkXwCdLkT74m7EzaixQjsd_ffFT__5UmWeO9qJYhAqXSBzyHtxk8aKYaqVwXJB0dPAfwCCu3pLRfSqNaNO-vsOOCi2B0-Ype_9dIyLjhqHfFWJSGdwRu1YFXprieAd0LSa8v5fRQU7FlM79IN1?purpose=fullsize)
+
+12\. Event Listeners
+
+Shows JavaScript events attached to page elements, such as clicks and form submissions.
+
+![Issues: Find and fix problems  |  Chrome DevTools  |  Chrome for Developers](https://images.openai.com/static-rsc-4/NsZqBUXMSLFWpE_7cjWuSRfDZVJ9RQisOEKTQCdWNVN591CqHHkEnTmzcwBIEn7zWUddep5Djz_-tEvXjZseq52mjG0ruF5_oZPNDwAfwXQi1U6LRynQFl6HybTvUjSX8RQf6D_7702_jAZ8XF_bICI7BrKOUBbcd4mTP0Mroi-awKdN6Pyjl3uzMzlr8V6Q?purpose=fullsize)
+
+13\. Issues
+
+Identifies browser-reported problems, such as cookie and other compatibility issues.
+
+![Master Chrome DevTools for Frontend Development](https://images.openai.com/static-rsc-4/0e1eiCwGBnRSnrQdR1vkusU2VdU2rb9o_V2QIm8bK8eMVgSExCIE_GrhlfZgyU1kurVE1Xn3X6dpyC2njbaoYh0k7FoU626MSEkX6wIXEVX7GYRmLzV29Yg2ckzkygmJkDtOr_Une4rx0CKhrH0mzZiUDH7qp7rvnA6bNN0vN21hhZ2AVF0_gjXTG1TQA5tY?purpose=fullsize)
+
+14\. Rendering
+
+Helps investigate rendering behaviour, layout shifts and visual debugging.
+
+![Sensors for the web  |  Capabilities  |  Chrome for Developers](https://images.openai.com/static-rsc-4/PapYDmy76F7j0rn-e4ctMcCPHNZpe20qW1ntHlotp0cod8URCeE6Nn-A3CdhnGvk-XFWJTG_MOA1DeixgM_QlnEg3-mwgZ9S-ybBxuQiUsce1SGUUBX16J7xW_FIdHJvyGHBLLmfwetu51K9nsKXtFhGWNLiPopfcZRwkxSz6CZIKa1pcnPbvKwD8oE_nxJp?purpose=fullsize)
+
+15\. Sensors
+
+Simulates certain device conditions, including location and orientation.
+
+Other available tools include Animations, Media, Autofill and WebAuthn.
+
+### 3\. Which components should you master first?
+
+For vulnerability research, I recommend this learning order:
+
+### Your F12 learning priorities
+
+* Network
+
+    Understand every request, response, endpoint and status code.
+
+    First priority
+
+* Sources
+
+    Understand how application JavaScript executes and where checks happen.
+
+    First priority
+
+* Console
+
+    Investigate JavaScript behaviour and errors.
+
+* Elements
+
+    Understand the DOM, forms, inputs and event handlers.
+
+* Application
+
+    Understand cookies, storage and session state.
+
+* Performance
+
+    Investigate timing and overlapping operations.
+
+* Memory, Security, Lighthouse and Recorder
+
+    Learn these after mastering the first six.
+
+### 4\. How the components work together
+
+Imagine investigating a withdrawal operation:
+
+![How to Use Chrome DevTools – Simple Strategies for Smarter Web Development](https://images.openai.com/static-rsc-4/COVi7mDbAdioQ0a4RsGB30v5xLcErZl-VRZYtFkaDeuUhRnK1vnEWglqgOz1DA0i3ZhIbFZ_kicryqv6Cgcg8c2vhONHfbapbdK4QhoyICdFG5ziAUPIcC-5AhSmxDPrgJZ3-9XT_u_4vUPoPEX82bFey9eiiZzYRqD12xQnLazre83R6Ey1seCd8WbDmyIz?purpose=fullsize)
+
+| Investigation question                 | F12 component         |
+| -------------------------------------- | --------------------- |
+| What does the withdrawal form contain? | Elements              |
+| What JavaScript handles submission?    | Sources               |
+| What happens when I click Withdraw?    | Console               |
+| Which API receives the request?        | Network               |
+| Where is the session stored?           | Application           |
+| When do two operations overlap?        | Network + Performance |
+| How can I reproduce the workflow?      | Recorder              |
+
+This is especially useful when investigating your main learning subject: STATE → OPERATION → CHECK → TIME → CONCURRENCY → RESULT.
+
+### 5\. Test your knowledge
+
+F12 knowledge check
+
+0/4 answered
+
+1. Which panel shows API requests and responses?
+
+Elements
+
+Network
+
+Memory
+
+2. Which panel helps you follow JavaScript execution?
+
+Sources
+
+Security
+
+Application
+
+3. Which panel lets you inspect cookies and local storage?
+
+Performance
+
+Application
+
+Recorder
+
+4. Which panel helps you investigate DOM structure?
+
+Elements
+
+Memory
+
+Lighthouse
+
+Check my answers
+
+Official learning resource: [Chrome DevTools documentation by Google](https://developer.chrome.com/docs/devtools?utm_source=chatgpt.com).
+
+My recommendation: master Network, Sources, Console, Elements and Application before spending much time on scanners. Those five help you understand how the application actually works.
