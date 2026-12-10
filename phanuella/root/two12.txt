@@ -1,0 +1,60 @@
+Excellent. We have two useful findings from your collection.
+
+### 1\. Collection metadata report
+
+Images processed
+
+Complete
+
+### 59
+
+ExifTool read all 59 image files and generated the CSV report.
+
+GPS latitude metadata
+
+Not found
+
+No image met the GPS latitude condition.
+
+This means ExifTool found no GPS latitude metadata in those 59 files. It does not prove that the photographs have no other location clues.
+
+### 2\. Inspect the collection's timestamps
+
+Let's look for patterns in when the images were captured.
+
+Run:
+
+bash
+column -s, -t ~/TECNO_FORENSICS/metadata/photo_metadata.csv | head -15
+
+
+Then extract all original capture timestamps:
+
+bash
+exiftool -r -DateTimeOriginal \
+-s3 ~/TECNO_FORENSICS/photos/DCIM/Camera
+
+
+### 3\. A forensic lesson
+
+There are three different concepts to keep separate:
+
+* EXIF capture time: What the camera recorded.
+
+* Filesystem modification time: What the filesystem reports about the file.
+
+* Acquisition time: When you copied the file to Ubuntu.
+
+These timestamps answer different questions. Never assume they are interchangeable.
+
+### 4\. Preserve your analysis report
+
+Your report is at:
+
+text
+~/TECNO_FORENSICS/metadata/photo_metadata.csv
+
+
+Keep it separate from the original photographs.
+
+Next, share the first 15 CSV lines. We can look for timestamp patterns, missing metadata and inconsistencies across the collection.

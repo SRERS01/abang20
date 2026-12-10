@@ -1,0 +1,44 @@
+Good. Your phone reports:
+
+text
+sys.oem_unlock_allowed = 1
+
+
+OEM unlocking permitted by Android
+
+This is encouraging, but there is an important distinction:
+
+* 1 means Android reports that OEM unlocking is allowed.
+
+* ro.boot.flash.locked = 1 means your bootloader is still locked.
+
+* It does not guarantee that the bootloader will successfully unlock.
+
+### Current TECNO KJ5 status
+
+| Check              | Result  |
+| ------------------ | ------- |
+| Android            | 13      |
+| Active slot        | B       |
+| Bootloader         | Locked  |
+| Verified Boot      | Green   |
+| OEM unlock allowed | Yes     |
+| init_boot          | Present |
+| vendor_boot        | Present |
+| vbmeta             | Present |
+
+### Next step
+
+Before downloading or patching any image, I need one more piece of information.
+
+Open Magisk on your phone and check its home screen.
+
+What does Ramdisk say?
+
+* Yes
+
+* No
+
+You can also send me a screenshot.
+
+This helps determine the correct Magisk installation route. Don't unlock or flash anything yet.

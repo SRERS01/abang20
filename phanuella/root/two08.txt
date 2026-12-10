@@ -1,0 +1,131 @@
+This is an important result. We now understand why your Ubuntu laptop can see the phone's partitions but cannot directly copy their raw contents.
+
+Your TECNO KJ5 has Android file-based encryption (FBE), and ADB is operating with restricted shell privileges.
+
+Let's examine what that means.
+
+### 1\. Your current access level
+
+ADB connected
+
+Your output:
+
+text
+uid=2000(shell)
+context=u:r:shell:s0
+
+
+This means:
+
+* You are connected through ADB.
+
+* You have Android's shell-level permissions.
+
+* You are not root.
+
+* You cannot automatically read protected block devices.
+
+The permissions confirm this:
+
+text
+brw------- 1 root root ... mmcblk0p51
+
+
+Only root has the ordinary filesystem permissions to access that block device.
+
+### 2\. Your encryption configuration
+
+Encryption status
+
+Enabled
+
+| Property            | Value            |
+| ------------------- | ---------------- |
+| Crypto state        | encrypted        |
+| Crypto type         | file             |
+| Filename encryption | aes-256-cts      |
+| Data filesystem     | F2FS             |
+| Mounted device      | /dev/block/dm-58 |
+
+The distinction is important:
+
+FBE (File-Based Encryption) allows Android to encrypt files using different keys and access policies.
+
+Your mounted /data is already presented through a device-mapper device. Android manages the necessary encryption keys.
+
+A raw partition image would not automatically reveal the original files.
+
+### 3\. How information moves from your phone to Ubuntu
+
+TECNO KJ5
+
+Encrypted internal storage
+
+Android encryption layer
+
+FBE keys and access controls
+
+ADB shell
+
+UID 2000 — restricted permissions
+
+Ubuntu Latitude 3380
+
+Acquisition and analysis
+
+### 4\. Next: perform a safe file acquisition
+
+Before attempting raw partition acquisition, let's test access to ordinary user files.
+
+Exit the Android shell if you are still inside:
+
+bash
+exit
+
+
+Create an acquisition directory on Ubuntu:
+
+bash
+mkdir -p ~/TECNO_FORENSICS/{photos,metadata,logs}
+
+
+Check accessible shared storage:
+
+bash
+adb shell ls -lah /sdcard/
+
+
+Then inspect the DCIM directory:
+
+bash
+adb shell ls -lah /sdcard/DCIM/
+
+
+If you can see your photographs, transfer them:
+
+bash
+adb pull /sdcard/DCIM/ ~/TECNO_FORENSICS/photos/
+
+
+Calculate hashes:
+
+bash
+find ~/TECNO_FORENSICS/photos -type f -exec sha256sum {} \; \
+> ~/TECNO_FORENSICS/logs/photos_sha256.txt
+
+
+This acquires accessible photographs without attempting to bypass Android's security controls.
+
+### 5\. What I want us to understand
+
+There are three different acquisition methods:
+
+| Method                 | What it obtains                                            |
+| ---------------------- | ---------------------------------------------------------- |
+| Logical acquisition    | Files accessible through Android interfaces                |
+| Filesystem acquisition | Filesystem contents, subject to permissions and encryption |
+| Physical acquisition   | Raw storage data, generally requiring privileged access    |
+
+We have established the first steps of logical acquisition and identified the restrictions affecting physical acquisition.
+
+Run the two ls commands first. I want to see what your phone exposes to Ubuntu before we proceed.

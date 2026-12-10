@@ -1,0 +1,50 @@
+Excellent. Your first logical acquisition has been completed and verified successfully.
+
+### 1\. Acquisition results
+
+Files copied
+
+59 verified
+
+### 59 / 59
+
+| Check              | Result  |
+| ------------------ | ------- |
+| Files copied       | 59      |
+| Total folder size  | 198 MB  |
+| SHA-256 entries    | 59      |
+| Hash verification  | All OK  |
+| Acquisition record | Created |
+
+Every OK means the copied file's current SHA-256 hash matches the hash recorded in your manifest. This confirms that your copies have not changed since that manifest was created.
+
+Important forensic distinction: This is a successful logical acquisition of /sdcard/DCIM/, not a full physical image of the phone. The hashes also do not independently prove that the source files were unchanged before copying.
+
+### 2\. Next: examine image metadata
+
+Let's inspect the JPEG metadata without modifying the acquired files. This can reveal timestamps, camera information, image dimensions and, where present, GPS metadata.
+
+First, check whether ExifTool is installed:
+
+bash
+exiftool -ver
+
+
+If Ubuntu says the command is not found, install it:
+
+bash
+sudo apt update
+sudo apt install libimage-exiftool-perl
+
+
+Then examine one image:
+
+bash
+exiftool ~/TECNO_FORENSICS/photos/DCIM/Camera/IMG_20261125_155212_742.jpg
+
+
+### 3\. Preserve your evidence
+
+Do not edit, rotate, rename or recompress the acquired originals. Keep your hash manifest and acquisition record.
+
+Run the ExifTool version command and share its output. We'll proceed step by step, just as an investigator would document an acquisition.

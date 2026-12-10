@@ -1,0 +1,84 @@
+Your metadata report is looking consistent so far. We can already identify some useful patterns.
+
+### 1\. Initial findings
+
+From the output you shared:
+
+* All displayed images identify the camera as TECNO KJ5.
+
+* The displayed images have matching DateTimeOriginal and CreateDate values.
+
+* Most displayed images have a resolution of 3048 × 4064.
+
+* At least one image uses landscape orientation dimensions: 4064 × 3048.
+
+* The filenames contain date-and-time-like sequences that broadly agree with their EXIF capture times.
+
+There are also clusters worth investigating. For example, several photographs were captured on 28 November around 17:30–17:33, and others on 25 November around 13:39–15:52.
+
+These patterns may indicate groups of photographs taken during the same sessions. They do not, by themselves, establish where the photographs were taken or who took them.
+
+### 2\. Build a chronological timeline
+
+Let's sort all 59 photographs by their embedded capture time.
+
+Run:
+
+bash
+exiftool -r -T \
+-FileName \
+-DateTimeOriginal \
+-CreateDate \
+~/TECNO_FORENSICS/photos/DCIM/Camera \
+> ~/TECNO_FORENSICS/metadata/photo_timeline.tsv
+
+
+Sort the timeline:
+
+bash
+(head -n 1 ~/TECNO_FORENSICS/metadata/photo_timeline.tsv
+tail -n +2 ~/TECNO_FORENSICS/metadata/photo_timeline.tsv | sort -t "$(printf '\t')" -k2,2)
+
+
+### 3\. Check for identical photographs
+
+Two different filenames can contain exactly the same image data. Let's check using SHA-256:
+
+bash
+sha256sum ~/TECNO_FORENSICS/photos/DCIM/Camera/* \
+| sort \
+> ~/TECNO_FORENSICS/metadata/image_hashes_sorted.txt
+
+
+Find duplicate hashes:
+
+bash
+awk '
+{
+  files[$1] = files[$1] "\n  " $2
+  count[$1]++
+}
+END {
+  for (hash in count)
+    if (count[hash] > 1)
+      print "Identical hash:", hash, files[hash]
+}' ~/TECNO_FORENSICS/metadata/image_hashes_sorted.txt
+
+
+If nothing is printed, no exact duplicate file contents were detected.
+
+### 4\. What we're learning
+
+This is an important forensic workflow:
+
+* Acquire — Copy evidence from the phone.
+
+* Preserve — Record SHA-256 hashes.
+
+* Extract — Read EXIF metadata.
+
+* Correlate — Compare filenames, timestamps and camera details.
+
+* Validate — Check for duplicates and inconsistencies.
+
+Run the timeline and duplicate checks and share the results. We'll investigate any anomalies rather than assume they indicate wrongdoing.

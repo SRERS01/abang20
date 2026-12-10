@@ -1,0 +1,121 @@
+Excellent work. Your first successful acquisition from the TECNO KJ5 to Ubuntu is complete.
+
+You have transferred 59 files from the phone's DCIM directory, totaling 207,056,744 bytes (approximately 197.4 MiB).
+
+This is a real acquisition workflow, not just partition inspection.
+
+### 1\. What you have accomplished
+
+Acquisition report
+
+Successful
+
+### 59
+
+Files transferred
+
+### 197.4 MiB
+
+Data acquired
+
+### 30.3 MB/s
+
+Transfer speed
+
+### SHA-256
+
+Hash manifest created
+
+Ubuntu destination
+
+~/TECNO_FORENSICS/photos/
+
+Hash manifest
+
+~/TECNO_FORENSICS/logs/photos_sha256.txt
+
+### 2\. Next: verify the acquisition
+
+Run these commands on Ubuntu.
+
+Count the transferred files:
+
+bash
+find ~/TECNO_FORENSICS/photos -type f | wc -l
+
+
+Check the total size:
+
+bash
+du -sh ~/TECNO_FORENSICS/photos
+
+
+Count the SHA-256 records:
+
+bash
+wc -l ~/TECNO_FORENSICS/logs/photos_sha256.txt
+
+
+Verify the hashes:
+
+bash
+cd ~/TECNO_FORENSICS/photos
+sha256sum -c ../logs/photos_sha256.txt
+
+
+You should see OK for each file.
+
+### 3\. Create an acquisition record
+
+Let's preserve the device and acquisition details.
+
+Run:
+
+bash
+{
+  echo "Device: TECNO KJ5"
+  echo "Product: kj5_h6931"
+  echo "Acquisition method: ADB pull"
+  echo "Source: /sdcard/DCIM/"
+  echo "Destination: ~/TECNO_FORENSICS/photos/"
+  echo "Date: $(date -Is)"
+  echo "ADB version:"
+  adb version | head -1
+  echo "Transferred files:"
+  find ~/TECNO_FORENSICS/photos -type f | wc -l
+  echo "Total size:"
+  du -sh ~/TECNO_FORENSICS/photos
+} > ~/TECNO_FORENSICS/metadata/acquisition_record.txt
+
+
+One forensic distinction: these hashes establish the integrity of your Ubuntu copies from this point onward. They do not independently prove that the files were unchanged before acquisition.
+
+### 4\. Where we go next
+
+Your forensic learning roadmap
+
+* Logical acquisition
+
+    First acquisition completed
+
+    Transfer accessible files through ADB.
+
+* Metadata examination
+
+    Examine image timestamps, EXIF information, file types and directory structures.
+
+* Application data
+
+    Understand Android app sandboxes, permissions and accessible application artifacts.
+
+* Filesystem and encryption
+
+    Understand F2FS, device mapper, FBE and Android encryption keys.
+
+* Integrity and reporting
+
+    Preserve hashes, acquisition logs and chain-of-custody records.
+
+My recommendation: Let's examine the metadata of the 59 acquired photographs next. This will teach you how to extract and interpret digital evidence using Ubuntu, rather than simply copying files.
+
+Run the four verification commands first and share their output.

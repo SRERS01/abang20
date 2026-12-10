@@ -1,0 +1,53 @@
+You're right. That's what we originally set out to do: extract the actual partition images directly from your TECNO KJ5 to Ubuntu, rather than download firmware from the internet.
+
+Let's return to that objective.
+
+### Why we haven't extracted them yet
+
+Your phone exposes these partitions:
+
+* boot_b → /dev/block/mmcblk0p42
+
+* init_boot_b → /dev/block/mmcblk0p44
+
+* vendor_boot_b → /dev/block/mmcblk0p43
+
+But ADB runs as uid=2000(shell), while those block devices are readable only by root.
+
+Therefore, ordinary ADB cannot read their contents.
+
+### Our next step: investigate direct extraction options
+
+First, let's check whether your phone has a supported recovery or bootloader interface.
+
+On Ubuntu, run:
+
+bash
+adb reboot bootloader
+
+
+Wait for the phone to enter bootloader mode, then run:
+
+bash
+fastboot devices
+
+
+Then:
+
+bash
+fastboot getvar current-slot
+
+
+And:
+
+bash
+fastboot getvar unlocked
+
+
+These are inspection commands; they don't flash or erase anything.
+
+Do not execute fastboot flashing unlock or fastboot oem unlock.
+
+Send me the output.
+
+Our objective remains to get the original boot.img, init_boot.img and vendor_boot.img from your actual phone onto Ubuntu, without relying on a downloaded firmware package.

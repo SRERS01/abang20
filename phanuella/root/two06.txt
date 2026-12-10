@@ -1,0 +1,125 @@
+Excellent. This output gives us a detailed picture of your TECNO KJ5 (Spark 20) bootloader and partition layout.
+
+We have successfully identified the phone directly from Ubuntu. We can now move toward extracting information from the phone without guessing its partition structure.
+
+### 1\. What we have discovered
+
+Device identified
+
+| Property            | Result    |
+| ------------------- | --------- |
+| Product             | kj5_h6931 |
+| Platform            | MediaTek  |
+| Bootloader          | kj5_h6931 |
+| Current slot        | b         |
+| Slot count          | 2 (A/B)   |
+| Bootloader unlocked | No        |
+| Secure boot         | Yes       |
+| Warranty flag       | Yes       |
+| Battery             | 4229 mV   |
+| Userdata            | ext4      |
+| Super partition     | Present   |
+
+### 2\. Understanding your partition structure
+
+Your phone uses an A/B partition arrangement.
+
+Boot-critical partitions
+
+boot_a / boot_b
+
+init_boot_a / init_boot_b
+
+vendor_boot_a / vendor_boot_b
+
+vbmeta_a / vbmeta_b
+
+dtbo_a / dtbo_b
+
+lk_a / lk_b
+
+Other important partitions
+
+* super — dynamic Android system partitions.
+
+* userdata — user data.
+
+* metadata — encryption and metadata.
+
+* persist — device-specific persistent configuration.
+
+* nvram and nvdata — modem and device configuration data.
+
+### 3\. Our next objective: inspect the phone directly from Ubuntu
+
+I recommend that we first retrieve the partition information through Android's ADB interface rather than flashing or modifying anything.
+
+Step 1 — Return to Android
+
+bash
+fastboot reboot
+
+
+Wait for the phone to boot completely.
+
+Step 2 — Check ADB connection
+
+bash
+adb devices
+
+
+Step 3 — Identify block devices
+
+bash
+adb shell
+
+
+Then execute:
+
+bash
+ls -l /dev/block/by-name/
+
+
+If that directory doesn't exist, try:
+
+bash
+ls -l /dev/block/platform/*/by-name/
+
+
+Step 4 — Inspect storage information
+
+bash
+cat /proc/partitions
+
+
+And:
+
+bash
+df -h
+
+
+### 4\. Important security observation
+
+Your bootloader reports:
+
+* unlocked: no
+
+* secure: yes
+
+This means the bootloader is locked and secure boot is enabled.
+
+Do not run fastboot flashing unlock, erase partitions, or flash modified images yet. Unlocking can wipe user data, and flashing an incompatible image can make the phone unbootable.
+
+### What we are trying to achieve
+
+* Identify the phone's actual partition layout.
+
+* Read accessible storage information directly from Ubuntu.
+
+* Determine which partitions are readable without root.
+
+* Explore a safe backup and forensic acquisition workflow.
+
+Run adb reboot first, then adb shell ls -l /dev/block/by-name/ and send me the output.
+
+We will work from the actual phone, not a guessed firmware layout.

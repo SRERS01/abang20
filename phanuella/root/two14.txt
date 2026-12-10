@@ -1,0 +1,198 @@
+When rooting your TECNO KJ5 (Android 13, MediaTek, slot B) directly from Ubuntu, Fastboot is used to inspect the bootloader, unlock it, and flash or boot a modified boot image.
+
+We should do this carefully because flashing the wrong image can make your phone fail to boot.
+
+From your previous terminal results, we already know:
+
+| Property            | Your phone      |
+| ------------------- | --------------- |
+| Model               | TECNO KJ5       |
+| Android             | 13              |
+| Architecture        | ARM64           |
+| Chipset             | MediaTek MT6768 |
+| Current slot        | B               |
+| Bootloader unlocked | No              |
+| Verified Boot       | Green           |
+| OEM unlock allowed  | 1               |
+
+Your bootloader is still locked. We must not flash a patched image yet.
+
+### 1\. Fastboot inspection commands
+
+Connect your phone to Ubuntu and enter Fastboot mode.
+
+Run these commands one at a time:
+
+bash
+fastboot devices
+
+
+Check bootloader status:
+
+bash
+fastboot getvar unlocked
+fastboot getvar current-slot
+fastboot getvar product
+fastboot getvar secure
+
+
+Inspect the partition layout:
+
+bash
+fastboot getvar all
+
+
+Save the output:
+
+bash
+fastboot getvar all 2>&1 | tee ~/KJ5_fastboot_info.txt
+
+
+You have already identified these important partitions:
+
+| Partition   | Slot A        | Slot B        |
+| ----------- | ------------- | ------------- |
+| boot        | boot_a        | boot_b        |
+| init_boot   | init_boot_a   | init_boot_b   |
+| vendor_boot | vendor_boot_a | vendor_boot_b |
+| vbmeta      | vbmeta_a      | vbmeta_b      |
+| super       | Shared        | Shared        |
+
+Your active slot is B.
+
+### 2\. Unlock the bootloader
+
+First, understand the consequence: unlocking normally erases your phone's user data.
+
+If you have backed up your important files and are ready:
+
+bash
+fastboot flashing unlock
+
+
+Look at your phone's screen. If an unlock confirmation appears, use the volume and power buttons to confirm.
+
+Then:
+
+bash
+fastboot reboot bootloader
+
+
+Check:
+
+bash
+fastboot getvar unlocked
+
+
+We want to see:
+
+text
+unlocked: yes
+
+
+Do not proceed if unlocking fails.
+
+### 3\. Prepare the correct boot image
+
+Your exact firmware build is:
+
+text
+KJ5-H6931ABCDEFGHI-T-OP-241009V1507
+
+
+We need the matching stock firmware and must identify whether Magisk should patch:
+
+* boot.img
+
+* init_boot.img
+
+Your phone has both boot_b and init_boot_b partitions. Their existence alone does not establish which image Magisk must patch.
+
+The procedure is:
+
+* Obtain the exact matching stock firmware.
+
+* Extract the correct image.
+
+* Transfer it to your phone.
+
+* Patch it using the official Magisk application.
+
+* Transfer the patched image back to Ubuntu.
+
+### 4\. Flash the patched image
+
+Only after identifying the correct image, use the corresponding command.
+
+If Magisk confirms init_boot.img is the target:
+
+bash
+fastboot flash init_boot_b magisk_patched.img
+
+
+If Magisk confirms boot.img is the target:
+
+bash
+fastboot flash boot_b magisk_patched.img
+
+
+Do not run both commands. Do not flash vbmeta, super, or vendor_boot unnecessarily.
+
+### 5\. Reboot and verify root
+
+bash
+fastboot reboot
+
+
+After Android starts:
+
+* Open Magisk.
+
+* Check whether installation is detected.
+
+* Open Termux or Ubuntu ADB shell.
+
+Verify:
+
+bash
+adb shell
+su
+id
+
+
+Successful root access should return something containing:
+
+text
+uid=0(root)
+
+
+### Our current progress
+
+Device identification
+
+Complete
+
+Partition identification
+
+Complete
+
+Bootloader unlocking
+
+Pending
+
+Stock boot image extraction
+
+Pending
+
+Magisk patching
+
+Pending
+
+Root verification
+
+Pending
+
+Our next step: Before unlocking or flashing anything, let's obtain the exact stock firmware and extract the correct image.
+
+I want us to root this TECNO KJ5 using its own firmware, not a boot image downloaded for another device.
+👺👺👺

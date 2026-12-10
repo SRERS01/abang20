@@ -1,0 +1,92 @@
+Good. You've now moved from simply copying files to examining digital evidence.
+
+Your ExifTool output contains useful metadata from the JPEG.
+
+### 1\. What this image tells us
+
+| Metadata            | Finding                     | Meaning                       |
+| ------------------- | --------------------------- | ----------------------------- |
+| Camera manufacturer | TECNO                       | Recorded camera manufacturer  |
+| Camera model        | TECNO KJ5                   | Device model recorded in EXIF |
+| Camera software     | MediaTek Camera Application | Camera software recorded      |
+| Original date       | 25 Nov 2026, 15:52:12       | Recorded capture time         |
+| Time zone           | +01:00                      | Recorded UTC offset           |
+| Resolution          | 3048 × 4064                 | Image dimensions              |
+| Image size          | 12.4 MP                     | Approximate pixel count       |
+| Exposure            | 1/33 sec                    | Shutter exposure              |
+| Aperture            | f/1.6                       | Lens aperture                 |
+| ISO                 | 383                         | Sensor sensitivity setting    |
+| Flash               | Off                         | Flash did not fire            |
+
+### 2\. An important forensic distinction
+
+Notice these timestamps:
+
+* Date/Time Original: 25 November 2026.
+
+* File Modification Date/Time: 10 December 2026.
+
+They are not necessarily contradictory.
+
+The first is embedded image metadata indicating the camera's recorded capture time. The second is the Ubuntu file's modification time after acquisition.
+
+Do not treat EXIF timestamps as absolute proof of when a photograph was taken. They can be changed, and device clocks can be incorrect.
+
+Also, this output does not show GPS coordinates. That means this particular metadata report provides no usable GPS location.
+
+### 3\. Next: examine all 59 photographs together
+
+Rather than inspecting every image individually, let's generate a metadata report for the entire collection.
+
+Run this on Ubuntu:
+
+bash
+exiftool -r -csv \
+-FileName \
+-DateTimeOriginal \
+-CreateDate \
+-Make \
+-Model \
+-ImageWidth \
+-ImageHeight \
+-GPSLatitude \
+-GPSLongitude \
+-GPSAltitude \
+~/TECNO_FORENSICS/photos/DCIM/Camera \
+> ~/TECNO_FORENSICS/metadata/photo_metadata.csv
+
+
+This creates a CSV report without modifying the original photographs.
+
+Now check the report:
+
+bash
+head -5 ~/TECNO_FORENSICS/metadata/photo_metadata.csv
+
+
+Check how many images have GPS coordinates:
+
+bash
+exiftool -r -if '$GPSLatitude' -p '$FileName' \
+~/TECNO_FORENSICS/photos/DCIM/Camera
+
+
+If this prints filenames, those images contain GPS latitude metadata. Treat any coordinates as private.
+
+### 4\. What we're investigating
+
+We are building an evidence picture from several independent sources:
+
+* File integrity: SHA-256 hashes.
+
+* Image metadata: EXIF timestamps and camera details.
+
+* Filesystem metadata: Ubuntu file timestamps.
+
+* Location evidence: GPS metadata, if present.
+
+* Consistency: Whether timestamps and other metadata agree across photographs.
+
+One important rule: preserve the original acquisition and its original hash manifest. Store analysis reports separately in metadata/.
+
+Run the CSV command and share the first five lines. We'll examine the metadata patterns across your collection next.

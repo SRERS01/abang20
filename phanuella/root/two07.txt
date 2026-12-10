@@ -1,0 +1,128 @@
+Excellent. We have now moved from bootloader inspection to the actual Android block-device map.
+
+Your Ubuntu laptop has successfully identified the phone's physical storage layout through ADB.
+
+There are three important discoveries here.
+
+### 1\. The phone's partition map is accessible
+
+Your output confirms that Android exposes named partitions through:
+
+/dev/block/by-name/
+
+Some important mappings:
+
+| Partition | Block device |
+| --------- | ------------ |
+| boot_a    | mmcblk0p28   |
+| boot_b    | mmcblk0p42   |
+| super     | mmcblk0p47   |
+| userdata  | mmcblk0p51   |
+| nvram     | mmcblk0p34   |
+| metadata  | mmcblk0p14   |
+| vbmeta_a  | mmcblk0p7    |
+| vbmeta_b  | mmcblk0p10   |
+
+This is a MediaTek device with an A/B partition layout and dynamic system partitions.
+
+### 2\. Understanding the storage output
+
+Your userdata partition
+
+### 107 GB
+
+Reported mounted data filesystem
+
+Used: 38 GB
+
+Available: 69 GB
+
+Approximately 36% used.
+
+The / and /system-related filesystems showing 100% usage is normal for many Android read-only system images. It does not mean your phone storage is full.
+
+Also, cat /proc/partitions returning permission denied means this Android build restricts access to that kernel interface for the shell user.
+
+### 3\. What we have not established yet
+
+Seeing a partition's name and device path does not mean we can read its contents.
+
+Your current ADB shell is not root. We need to distinguish:
+
+* Partition discovery.
+
+* Permission to read the block device.
+
+* Ability to acquire a consistent forensic image.
+
+* Ability to decrypt and interpret user data.
+
+These are four different things.
+
+### 4\. Next experiment: test actual read permissions
+
+Stay in your Ubuntu terminal and run:
+
+Command 1 — Identify your shell privileges
+
+bash
+adb shell id
+
+
+Command 2 — Inspect the userdata block device
+
+bash
+adb shell ls -l /dev/block/mmcblk0p51
+
+
+Command 3 — Inspect the active system data device
+
+bash
+adb shell ls -l /dev/block/dm-58
+
+
+Command 4 — Check Android encryption
+
+bash
+adb shell getprop ro.crypto.state
+adb shell getprop ro.crypto.type
+adb shell getprop ro.crypto.volume.filenames_mode
+
+
+Command 5 — Check mounted data
+
+bash
+adb shell mount | grep ' /data '
+
+
+### 5\. Our forensic acquisition plan
+
+* Identify
+
+    Establish physical partitions and logical devices.
+
+    Completed
+
+* Check permissions
+
+    Determine which devices ADB can access.
+
+    Next
+
+* Acquire
+
+    Transfer accessible files or authorized forensic images to Ubuntu.
+
+* Verify
+
+    Calculate SHA-256 hashes and preserve acquisition records.
+
+* Analyze
+
+    Examine filesystem structures, metadata and accessible artifacts.
+
+Important: Android userdata is normally encrypted. A raw copy of userdata is not automatically a readable copy of your photos, messages or application data. We should also avoid modifying protected partitions such as nvram, otp, seccfg and preloader.
+
+Send me the five command outputs above.
+
+Our next goal is to establish exactly what Ubuntu can read directly from your phone without unlocking the bootloader or damaging its existing data.

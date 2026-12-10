@@ -1,0 +1,86 @@
+Excellent. We now have the exact firmware fingerprint of your TECNO Spark 20.
+
+### 1\. Confirmed security and firmware status
+
+Bootloader
+
+Locked
+
+Verified Boot
+
+Green
+
+VBMeta device state
+
+Locked
+
+Firmware fingerprint
+
+text
+TECNO/KJ5-OP/TECNO-KJ5:13/TP1A.220624.014/241009V1507:user/release-keys
+
+
+| Detail      | Value        |
+| ----------- | ------------ |
+| Model       | TECNO KJ5    |
+| Android     | 13           |
+| Build       | 241009V1507  |
+| Build type  | User         |
+| Signing     | Release keys |
+| Active slot | B            |
+
+This confirms that the phone is currently running a locked, verified-boot configuration.
+
+Important: Unlocking the bootloader normally triggers a factory reset. Back up your data before considering that step.
+
+### 2\. I found a matching firmware build
+
+Your exact build appears in a TECNO KJ5 firmware archive:
+
+![Tecno Spark 20 8/128Gb Magic Skin Blue (KJ5n)](https://images.openai.com/static-rsc-4/IDsukz8rar5QVmoJ_EVgWJbrv4szCwLiXPhBzhZZmjEzOU43GzO1S_GfDTE_yAFqoWovNMJ9npdWRVuadTRtT_x_Fqm_ibDBIBYC-EhEFsudqbjTCn7u6Gw8_qsSOtws3i39DgSERzf-YL0CJMOO1baD2b1FAaE8rRRU931WoqOumxShe2tWh09YWLsE71PZ?purpose=fullsize)
+
+KJ5-H6931ABCDEFGHI-T-OP-241009V1507
+
+Exact build identifier match
+
+Listed firmware archive · 6.60 GB
+
+[View matching firmware listing](https://support.halabtech.com/index.php?a=downloads&b=file&id=901664&utm_source=chatgpt.com)
+
+The listing is from a third-party firmware archive, not an official TECNO download. support.halabtech.com +1
+
+This is a promising lead, but we still need to verify the archive's integrity and contents before using it.
+
+### 3\. Which image should Magisk patch?
+
+One important correction: having an init_boot partition does not automatically prove that it is the correct Magisk target.
+
+The official Magisk instructions say to identify where the boot ramdisk resides. It could be boot, init_boot, or vendor_boot. GitHub +1
+
+You can inspect this without rooting:
+
+* Download Magisk from the [official Magisk GitHub releases](https://github.com/topjohnwu/Magisk/releases/latest?utm_source=chatgpt.com).
+
+* Install and open the app.
+
+* Find the Ramdisk status in the Magisk home screen.
+
+* Tell me whether it says Yes or No.
+
+### 4\. One more safe check on Ubuntu
+
+Run:
+
+bash
+adb shell getprop sys.oem_unlock_allowed
+
+
+This checks whether Android reports that OEM unlocking is permitted. It does not unlock the bootloader.
+
+Please send me two things:
+
+* The Magisk Ramdisk status.
+
+* The output of sys.oem_unlock_allowed.
+
+Then we can determine the correct image to obtain and prepare without risking your phone. We won't flash anything until we have verified the exact image and recovery plan.
