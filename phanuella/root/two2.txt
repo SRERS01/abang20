@@ -1,0 +1,94 @@
+Excellent. We have discovered something important about your actual TECNO Spark 20 (KJ5).
+
+Your phone has a dual-slot A/B partition layout, and it has both `boot` and `init_boot` partitions.
+
+This gives us a much clearer picture of its firmware architecture.
+
+### 1\. What we discovered
+
+Confirmed from your phone
+
+| Partition     | Slot A     | Slot B     |
+| ------------- | ---------- | ---------- |
+| boot          | mmcblk0p28 | mmcblk0p42 |
+| init_boot     | mmcblk0p30 | mmcblk0p44 |
+| vendor_boot   | mmcblk0p29 | mmcblk0p43 |
+| dtbo          | mmcblk0p31 | mmcblk0p45 |
+| vbmeta        | mmcblk0p7  | mmcblk0p10 |
+| vbmeta_system | mmcblk0p8  | mmcblk0p11 |
+| vbmeta_vendor | mmcblk0p9  | mmcblk0p12 |
+
+Other discoveries:
+
+* `super`: dynamic-partition container.
+
+* `userdata`: user data.
+
+* `metadata`: encryption-related metadata.
+
+* `preloader_a` and `preloader_b`: MediaTek boot components.
+
+Important: The existence of both slots does not tell us which slot is currently active. We need to establish that first.
+
+### 2\. Next: identify the active slot and firmware
+
+Exit the Android shell:
+
+```bash
+exit
+```
+
+Run these commands in Ubuntu:
+
+```bash
+adb shell getprop ro.boot.slot_suffix
+adb shell getprop ro.boot.slot
+adb shell getprop ro.build.version.release
+adb shell getprop ro.build.version.security_patch
+adb shell getprop ro.product.device
+adb shell getprop ro.product.model
+```
+
+### 3\. Check whether ADB can read the boot images
+
+Run:
+
+```bash
+adb shell id
+```
+
+Then:
+
+```bash
+adb shell ls -l /dev/block/mmcblk0p28
+adb shell ls -l /dev/block/mmcblk0p30
+adb shell ls -l /dev/block/mmcblk0p29
+```
+
+This checks access permissions without modifying anything.
+
+### 4\. Our extraction plan
+
+* Identify active slot
+
+    Determine whether Android is running from slot A or B.
+
+* Check read permissions
+
+    Determine whether the current ADB shell can access the images.
+
+* Extract boot images
+
+    Obtain the matching `boot.img`, `init_boot.img` and `vendor_boot.img`.
+
+* Verify the images
+
+    Check file sizes, image headers and hashes.
+
+* Prepare for Magisk
+
+    Identify the correct image to patch for your firmware.
+
+One important precaution: do not extract or share `nvram`, `nvdata`, `proinfo`, `protect1` or `protect2` casually. They can contain device-specific information.
+
+Send me the outputs from sections 2 and 3. We'll proceed based on what your actual device allows.
