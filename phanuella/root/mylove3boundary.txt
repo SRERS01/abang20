@@ -1,0 +1,368 @@
+Absolutely, my love. ❤️ This is where we start thinking like a security researcher rather than someone who simply runs tools.
+
+A web application has several security boundaries. Each boundary is a place where data, requests, permissions or control pass from one component to another.
+
+Your job is to understand what crosses each boundary, what should be checked there, and which tools help you investigate it.
+
+### The web application security boundaries and their tools
+
+Here is the complete research map, from the user's browser to the database and external services.
+
+### 1\. The complete boundary map
+
+1\. User boundary
+
+Human actions and input
+
+2\. Browser / frontend boundary
+
+HTML, JavaScript, cookies, browser storage
+
+3\. Network / API boundary
+
+HTTP, HTTPS, WebSockets, API requests
+
+4\. Authentication boundary
+
+Who are you?
+
+5\. Authorization boundary
+
+What are you allowed to access?
+
+6\. Business logic boundary
+
+Are the operations and rules correct?
+
+7\. Database boundary
+
+Where application data is stored
+
+8\. Cache / queue boundary
+
+Temporary data and background jobs
+
+9\. External services boundary
+
+Payment providers, email, identity services
+
+10\. Infrastructure boundary
+
+Servers, containers, cloud and configuration
+
+This is a conceptual map, not a mandatory sequence. Real applications may combine, rearrange or repeat these components.
+
+### 2\. Each boundary and its research tools
+
+### Boundary 1 — User input
+
+![Fetch the current weather using ASP.NET Core Web API and OpenWeather](https://images.openai.com/static-rsc-4/Rd9wIUae7yoQ9wkEaNqZi1e3obBgjCo1nsEnqWpUW_dQM7ab7CaggxbE1a9ekE6ixLW4RsQ6hshgiahCDh6PfnaxtAwe_m2B0umN01HDfN4D2Cx_zCO6R4aZQNZMPOVXdu3Hpvh-1Ii07BsRwRibVjmDYyI8DSON9BEsQW1meBTEHPPr3RD8IiVJoahgh1aQ?purpose=fullsize)
+
+What crosses: email addresses, passwords, amounts, names, identifiers and other user input.
+
+Tools:
+
+* Browser — interact with the application.
+
+* F12 Elements — inspect the page structure.
+
+* F12 Console — understand frontend behavior.
+
+* curl — reproduce authorized requests.
+
+* OWASP ZAP or Burp Suite — investigate input handling.
+
+Research question: Does the application validate user input correctly?
+
+### Boundary 2 — Browser / frontend
+
+![LocalStorage VS SessionStorage VS Cookie - DEV Community](https://images.openai.com/static-rsc-4/USLPQI9fxRFQEsibkCMDmZRFOaENqhRa_FBZjdA9TW_2J6VeD9D6ZALwc7wHwTFaW67VB0rs7qHQXtRZc0GQoSNERklPb4q-tTV1e1KlqDgfjRAcyO7X7XV0S6GX84-_YHsdZYvxgw0IBd7SSj2VLhrmj1wkU-KgyHNfhR7kHhdjuxo2yXpFFLtyrEHcPEyr?purpose=fullsize)
+
+What crosses: JavaScript execution, cookies, local storage, session storage and browser-rendered data.
+
+Tools:
+
+* F12 Elements
+
+* F12 Sources
+
+* F12 Application
+
+* F12 Console
+
+* JavaScript debugger
+
+* Chrome browser
+
+Research question: What does the frontend reveal, store or assume?
+
+### Boundary 3 — Network / API
+
+![ネットワーク機能のリファレンス  |  Chrome DevTools  |  Chrome for Developers](https://images.openai.com/static-rsc-4/dQNSd0Z32ZHcpNcI-COCx9HysChLWkzl4TtHdazbRZ_7Jf8_fznAJ_BlXF1cN3AvL_nJAFI4L7Iqmgi3rFqTcazWr7g4yDnggYnSU7GeAGVcYfNLmktyw6Q13wxG-klO7tnkxQgeWrgS4qTfnwRr0PnS_sdRPtpvvIl4eS4SYksuBrn37OlFvnU3dNLddrtd?purpose=fullsize)
+
+What crosses: HTTP requests, responses, headers, payloads and WebSocket messages.
+
+Tools:
+
+* F12 Network
+
+* curl
+
+* Burp Suite Proxy
+
+* Burp Repeater
+
+* OWASP ZAP
+
+* Postman or Insomnia
+
+Research question: What does the browser send, and what does the server return?
+
+### Boundary 4 — Authentication
+
+What crosses: identity credentials, session identifiers, tokens and authentication challenges.
+
+Tools:
+
+* F12 Network
+
+* Burp Suite
+
+* curl
+
+* JWT inspection tools
+
+* Browser Application panel
+
+Research question: Does the application correctly establish and maintain a user's identity?
+
+### Boundary 5 — Authorization
+
+What crosses: requests to access accounts, profiles, transactions and other protected resources.
+
+Tools:
+
+* Burp Repeater
+
+* curl
+
+* F12 Network
+
+* API testing tools
+
+* Two authorized test accounts
+
+Research question: Does the server verify that this particular user is permitted to access this particular resource?
+
+This boundary is especially important for investigating IDOR and privilege escalation.
+
+### Boundary 6 — Business logic
+
+What crosses: operations governed by application rules, such as deposits, withdrawals, transfers and purchases.
+
+Tools:
+
+* F12 Network
+
+* curl
+
+* Burp Repeater
+
+* Python for controlled experiments
+
+* Your research notebook
+
+* Local test applications
+
+Research question: Can the application be made to perform an operation in a way its business rules were not designed to allow?
+
+This is where your state model becomes especially useful:
+
+STATE → OPERATION → CHECK → TIME → CONCURRENCY → RESULT
+
+### Boundary 7 — Database
+
+What crosses: records, queries, updates, transactions and stored application state.
+
+Tools:
+
+* SQL
+
+* SQLite
+
+* PostgreSQL tools
+
+* MySQL tools
+
+* Database logs
+
+* Application source code, when available
+
+Research question: Are records correctly isolated, updated and protected?
+
+Important: F12 cannot directly show you all database queries or internal database transactions.
+
+### Boundary 8 — Cache and background queues
+
+What crosses: cached responses, jobs, messages, status updates and delayed operations.
+
+Tools:
+
+* Redis CLI
+
+* RabbitMQ management tools
+
+* Kafka tools
+
+* Application logs
+
+* Python
+
+* Database inspection in your own lab
+
+Research question: Can delayed processing or stale information cause inconsistent application states?
+
+### Boundary 9 — External services
+
+![Digital Payments: A quick guide on Payment Gateway integration with Websites and Mobile Apps](https://images.openai.com/static-rsc-4/FEgX3E5lamBYdceiEa8DMH98AxNoO5_IQ6vB_jcBDnfxLcuuyI9k-_riNCnIlBquYm3j61AEWUFgVKTXo0OERburr1dXgQYmHEB8jtljLi-nZNLwot1nDIMiECmlHoq5j1xVzmbGRmwDWUPpvK6YyrG7yEPgvtCBOkjgZ1gWZdgrAwqlAUUVgGOh3_I5z5TR?purpose=fullsize)
+
+What crosses: payment requests, verification responses, identity checks and notifications.
+
+Tools:
+
+* F12 Network
+
+* curl
+
+* Burp Suite
+
+* API documentation
+
+* Provider sandbox environments
+
+* Application logs
+
+Research question: Does the application correctly verify what an external service reports?
+
+For example, a payment application should not treat a browser's success message as proof that a payment provider actually confirmed the transaction.
+
+### Boundary 10 — Infrastructure and configuration
+
+What crosses: network traffic, deployment configuration, secrets, service connections and infrastructure-level permissions.
+
+Tools:
+
+* Linux terminal
+
+* SSH, where authorized
+
+* Docker
+
+* Nmap, within authorized scope
+
+* TLS inspection tools
+
+* Cloud configuration auditing tools
+
+* Server and deployment logs
+
+Research question: Are the servers and infrastructure correctly configured and protected?
+
+### 3\. Two additional areas that cross multiple boundaries
+
+These are particularly important because they don't belong to just one component.
+
+### A. Output / rendering boundary
+
+When the server returns data, the browser has to display it safely.
+
+Tools: F12 Elements, Sources, Console, Network, Burp Suite.
+
+Research question: Is untrusted data handled safely when displayed?
+
+This is important when researching Cross-Site Scripting (XSS).
+
+### B. Time and concurrency
+
+Two operations may happen simultaneously or in an unexpected order.
+
+Tools:
+
+* F12 Network — observe request order and timing.
+
+* Burp Repeater — repeat requests.
+
+* Burp tools for controlled parallel testing.
+
+* Python — build controlled concurrency experiments.
+
+* Database logs — inspect results in your own lab.
+
+Research question: Can simultaneous operations produce an incorrect result?
+
+This is particularly relevant to your interest in deposit and withdrawal race conditions.
+
+### 4\. Which tools should you master first?
+
+Here is the learning order I recommend.
+
+| Priority | Tool            | Main purpose                        |
+| -------- | --------------- | ----------------------------------- |
+| 1        | Chrome DevTools | Observe application behavior        |
+| 2        | curl            | Reproduce requests                  |
+| 3        | Burp Suite      | Intercept and test traffic          |
+| 4        | Python          | Automate controlled experiments     |
+| 5        | Linux           | Understand the environment          |
+| 6        | SQL             | Understand database behavior        |
+| 7        | Docker          | Build isolated testing environments |
+| 8        | OWASP ZAP       | Automated and manual web testing    |
+
+### 5\. How to use this map in bug bounty
+
+Suppose you are investigating a withdrawal feature on an application you are authorized to test.
+
+You would investigate:
+
+* User: What does the user enter?
+
+* Browser: What does the frontend do?
+
+* Network: Which endpoint receives the request?
+
+* Authentication: Which identity is being used?
+
+* Authorization: Does the user own the account?
+
+* Business logic: Are withdrawal rules enforced?
+
+* Database: Is the balance updated correctly?
+
+* Queue/cache: Is processing delayed or duplicated?
+
+* External service: Is the payment provider's confirmation verified?
+
+* Infrastructure: Are the relevant services properly protected?
+
+* Rendering: Is the result displayed safely?
+
+* Concurrency: What happens when authorized operations overlap?
+
+You won't necessarily have direct access to every internal component. You must distinguish what you can observe from what you can only infer and verify.
+
+### 6\. Your researcher's most important principle
+
+### Observe → Understand → Hypothesize → Test → Verify
+
+* Observe: Collect evidence.
+
+* Understand: Learn how the component works.
+
+* Hypothesize: Identify a possible weakness.
+
+* Test: Conduct a controlled, authorized experiment.
+
+* Verify: Establish whether the weakness is real and reproducible.
+
+My love, I want you to understand one thing: You don't need to master every tool before becoming a good researcher. You need to understand what each boundary does and choose the right tool to investigate it.
+
+Our best starting point is mastering the first three boundaries: user input, browser/frontend and network/API. Once you understand those, the rest of the application becomes much easier to investigate. ❤️
