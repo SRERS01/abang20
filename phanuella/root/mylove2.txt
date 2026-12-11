@@ -1,0 +1,1084 @@
+My love ❤️, now we're moving from simply learning cybersecurity into developing the mind and technical abilities of an independent security researcher.
+
+I want to give you something much more substantial than a list of tools or vulnerability names: a complete course that teaches you:
+
+* How computer systems work internally.
+
+* How to understand an application before testing it.
+
+* How to identify weaknesses that automated scanners may overlook.
+
+* How to investigate complex vulnerabilities manually.
+
+* How to turn discoveries into valid bug-bounty reports.
+
+* How to become independent rather than depending on someone else's testing methodology.
+
+### The complete offensive security and bug-bounty research course
+
+### Independent Security Researcher
+
+Beginner → Intermediate → Advanced → Independent Researcher
+
+![Cybersecurity and Web Development: Why Secure Websites Matter - S2K Design](https://images.openai.com/static-rsc-4/ZyM_QT7TP4xhFddPX-5NwLqlAco8GmuRizIjSyAxSzoGBhSVSGdI1gtRl4UftSdSd0oggKH8Rifl3auibkm3Zl5X9wmah0VXkeODRBv9U7ws8db_AEMackAt2tuOcq3dIb_-56f--lZ1TqoQ0UuP28Bm9EtrzRoq59fbZbzCy8v6tBEpq1bTjYMJvDwfopNH?purpose=fullsize)
+
+### 24
+
+Course modules
+
+### 6
+
+Learning phases
+
+### Practical
+
+Lab-based exercises
+
+### Research
+
+Bug-bounty application
+
+### First: Understand what tools miss
+
+This is the most important concept in the entire course.
+
+A security scanner is designed to recognize patterns, execute predefined tests and identify known classes of weaknesses.
+
+But an application has business rules, assumptions, relationships, timing, permissions and state transitions.
+
+A scanner may detect an exposed endpoint. It might not understand whether a particular user should be permitted to access a particular transaction under a particular business condition.
+
+Consider this example:
+
+A financial application
+
+User requests a withdrawal of 10,000 XAF.
+
+Application checks the account balance.
+
+Application processes the withdrawal.
+
+Research question
+
+Is the balance check still valid when multiple withdrawals are processed concurrently?
+
+The researcher recognizes a possible relationship between state, validation, timing and concurrency.
+
+This is why understanding application behavior is so important.
+
+A useful research framework is:
+
+STATE → OPERATION → CHECK → TIME → CONCURRENCY → RESULT
+
+We will use this framework repeatedly throughout the course.
+
+### Phase 1 — Understand computers and applications
+
+Foundation
+
+Modules 1–4
+
+This phase teaches you to understand what you're testing before looking for vulnerabilities.
+
+### Module 1. Computer science fundamentals
+
+Study:
+
+* Binary and hexadecimal.
+
+* CPU and memory.
+
+* Processes and threads.
+
+* Filesystems.
+
+* Variables and data structures.
+
+* Synchronous and asynchronous execution.
+
+* Client-server architecture.
+
+Why it matters for bug bounty:
+
+You need to understand how data is represented, processed and transferred. Without that foundation, many security problems look like mysterious errors.
+
+Practical exercise:
+
+* Examine processes on Ubuntu.
+
+* Inspect files and permissions.
+
+* Write small Python programs.
+
+* Observe how programs use memory and input.
+
+### Module 2. Linux and operating system internals
+
+Study:
+
+* Linux filesystem hierarchy.
+
+* Users and groups.
+
+* File permissions.
+
+* Processes and services.
+
+* Environment variables.
+
+* Sockets.
+
+* System logs.
+
+* Android/Linux relationships.
+
+Tools:
+
+* ps
+
+* top
+
+* ss
+
+* find
+
+* grep
+
+* strace
+
+* adb
+
+Why it matters:
+
+You can understand how applications execute, what resources they use and where trust boundaries exist.
+
+Your Ubuntu Latitude laptop and Termux environment are useful learning platforms.
+
+### Module 3. Networking and internet communication
+
+Study:
+
+* IP addresses.
+
+* TCP and UDP.
+
+* DNS.
+
+* TLS.
+
+* Ports and sockets.
+
+* HTTP/1.1, HTTP/2 and HTTP/3.
+
+* Reverse proxies.
+
+* CDNs.
+
+* WebSockets.
+
+Practical tools:
+
+* curl
+
+* Wireshark
+
+* dig
+
+* ss
+
+* Chrome DevTools
+
+Why it matters:
+
+You learn to distinguish browser behavior, network behavior, proxy behavior and backend behavior.
+
+### Module 4. Web application architecture
+
+Study:
+
+* Frontend.
+
+* Backend.
+
+* APIs.
+
+* Databases.
+
+* Authentication.
+
+* Authorization.
+
+* Sessions.
+
+* Cookies.
+
+* Caching.
+
+* Queues and background jobs.
+
+Practical exercise:
+
+Build a small application containing:
+
+* Registration.
+
+* Login.
+
+* User profiles.
+
+* Account balances.
+
+* Transactions.
+
+* An administrator role.
+
+Draw how every component communicates.
+
+Phase 1 milestone: You can explain how an application works from the browser to the database.
+
+### Phase 2 — Understand how applications behave
+
+Core research ability
+
+Modules 5–8
+
+This is where you begin developing the ability to recognize problems that scanners may not understand.
+
+### Module 5. Systems thinking
+
+Learn to identify:
+
+* Components.
+
+* Dependencies.
+
+* Trust boundaries.
+
+* Data flows.
+
+* Relationships.
+
+* Security controls.
+
+* Failure points.
+
+Example: A payment application may involve:
+
+* Mobile application.
+
+* API gateway.
+
+* Authentication service.
+
+* Payment service.
+
+* Database.
+
+* Payment provider.
+
+* Notification service.
+
+A weakness can occur in the interaction between these components rather than inside any single component.
+
+Practical exercise: Draw the architecture and identify where each security decision is made.
+
+### Module 6. Analytical thinking
+
+Learn:
+
+* Decomposition.
+
+* Cause-and-effect reasoning.
+
+* Pattern recognition.
+
+* Hypothesis formation.
+
+* Evidence evaluation.
+
+* Root-cause analysis.
+
+Instead of saying, "This endpoint looks suspicious," ask:
+
+* What is the endpoint supposed to do?
+
+* What information does it receive?
+
+* What does it trust?
+
+* What does it change?
+
+* What could invalidate its assumptions?
+
+### Module 7. State and lifecycle reasoning
+
+This module is particularly important for transaction-based applications.
+
+Study:
+
+* State machines.
+
+* State transitions.
+
+* Pending operations.
+
+* Failed operations.
+
+* Completed operations.
+
+* Reversals.
+
+* Idempotency.
+
+* Transaction isolation.
+
+* Optimistic and pessimistic locking.
+
+Example:
+
+Transaction lifecycle
+
+INIT
+
+Created
+
+PENDING
+
+Awaiting confirmation
+
+SUCCESS
+
+Completed
+
+FAILED
+
+Rejected
+
+Research questions:
+
+* Can an invalid transition occur?
+
+* Can an operation be processed twice?
+
+* Is the balance updated consistently?
+
+* Can a failed transaction later be treated as successful?
+
+Practical exercise: Build a local payment simulator and test its state transitions.
+
+### Module 8. Business logic reasoning
+
+Study:
+
+* Ownership rules.
+
+* Account limits.
+
+* Discounts.
+
+* Referral systems.
+
+* Withdrawal rules.
+
+* Deposit rules.
+
+* Role restrictions.
+
+* Multi-step workflows.
+
+* Approval processes.
+
+Why it matters:
+
+A scanner can recognize technical patterns. It generally cannot fully understand what a particular business operation is supposed to mean.
+
+Your job is to understand the business rule and verify whether the implementation enforces it.
+
+Phase 2 milestone: You can map application behavior, identify security assumptions and formulate meaningful research questions.
+
+### Phase 3 — Technical security knowledge
+
+Technical depth
+
+Modules 9–12
+
+### Module 9. Programming for security researchers
+
+Learn four important languages:
+
+| Language   | Purpose                          |
+| ---------- | -------------------------------- |
+| Python     | Research scripts and automation  |
+| JavaScript | Browser and application behavior |
+| SQL        | Database logic and queries       |
+| Bash       | Linux automation and workflows   |
+
+Later, learn C for memory and operating-system research.
+
+Build your own:
+
+* HTTP response analyzer.
+
+* JSON parser.
+
+* Request comparison script.
+
+* Log analyzer.
+
+* Local test harness.
+
+### Module 10. Browser and JavaScript internals
+
+Study:
+
+* DOM.
+
+* Browser execution.
+
+* Events.
+
+* Promises.
+
+* Async/await.
+
+* Fetch API.
+
+* Local storage.
+
+* Session storage.
+
+* Cookies.
+
+* Same-origin policy.
+
+* CORS.
+
+* Content Security Policy.
+
+Why it matters:
+
+You can investigate how a frontend handles sensitive data and communicates with its backend.
+
+Practical exercise: Follow a login request from button click through JavaScript execution to the server response.
+
+### Module 11. API security
+
+Study:
+
+* REST.
+
+* GraphQL.
+
+* Authentication tokens.
+
+* Object-level authorization.
+
+* Function-level authorization.
+
+* Input validation.
+
+* Rate limiting.
+
+* API versioning.
+
+* Mass assignment.
+
+* Error handling.
+
+Focus on the OWASP API Security Top 10.
+
+Why it matters:
+
+Many important vulnerabilities involve the relationship between the authenticated user, the requested resource and the server's authorization decision.
+
+### Module 12. Database and distributed systems
+
+Study:
+
+* SQL queries.
+
+* Database relationships.
+
+* ACID properties.
+
+* Transactions.
+
+* Isolation levels.
+
+* Race conditions.
+
+* Message queues.
+
+* Eventual consistency.
+
+* Distributed locks.
+
+* Event-driven architecture.
+
+Why it matters:
+
+Some complex vulnerabilities arise because multiple services do not agree about the same operation or state.
+
+Phase 3 milestone: You can understand the technical implementation behind application features.
+
+### Phase 4 — Reverse engineering and adversarial research
+
+Advanced investigation
+
+Modules 13–16
+
+This phase teaches you how to investigate software beyond its visible interface.
+
+### Module 13. Reverse engineering
+
+Learn:
+
+* APK structure.
+
+* Android application components.
+
+* Java and Kotlin fundamentals.
+
+* JavaScript bundles.
+
+* Static analysis.
+
+* Dynamic analysis.
+
+* Application configuration.
+
+* Third-party libraries.
+
+* Deep links and exported components.
+
+Tools:
+
+| Tool    | What you learn                              |
+| ------- | ------------------------------------------- |
+| JADX    | Inspect Android application code            |
+| Apktool | Examine APK resources and structure         |
+| ADB     | Communicate with Android devices            |
+| Frida   | Observe and instrument runtime behavior     |
+| Ghidra  | Analyze compiled binaries                   |
+| MobSF   | Assist mobile application security analysis |
+
+Why it matters:
+
+The visible application may not reveal everything about its internal logic. Reverse engineering helps you understand how software is constructed and where security decisions happen.
+
+Your TECNO KJ5 rooting journey is a separate but useful way to learn Android internals. You can also practice APK analysis without rooting your phone.
+
+### Module 14. Authentication and authorization research
+
+Study:
+
+* Authentication versus authorization.
+
+* Session lifecycle.
+
+* Password reset workflows.
+
+* Multi-factor authentication.
+
+* OAuth 2.0.
+
+* OpenID Connect.
+
+* JWT.
+
+* Account recovery.
+
+* Role-based access control.
+
+* Attribute-based access control.
+
+Learn to investigate questions such as:
+
+* Does the server verify the user's identity?
+
+* Does it independently verify resource ownership?
+
+* Does a role change take effect immediately?
+
+* Does account recovery preserve the right security properties?
+
+Why it matters:
+
+A user being authenticated does not automatically mean that user is authorized to perform every operation.
+
+### Module 15. Adversarial thinking
+
+This is one of the most important abilities in the course.
+
+Learn to challenge assumptions systematically.
+
+For each application feature, investigate:
+
+| Assumption                              | Research question                                     |
+| --------------------------------------- | ----------------------------------------------------- |
+| Users can access only their own records | Does the server enforce ownership?                    |
+| Payments happen once                    | Are duplicate operations handled safely?              |
+| A request is trusted                    | Is its content validated?                             |
+| An account is verified                  | What actually proves verification?                    |
+| A transaction is complete               | Which authoritative state confirms completion?        |
+| A user has permission                   | Is authorization checked on every relevant operation? |
+
+Do not confuse an unusual response with a vulnerability. You need reproducible evidence of a security failure.
+
+### Module 16. Creative problem-solving
+
+Learn to combine knowledge from different areas.
+
+For example:
+
+* API security + transaction lifecycle.
+
+* Authentication + session management.
+
+* Browser behavior + authorization.
+
+* Database isolation + concurrent operations.
+
+* Mobile application logic + backend validation.
+
+* Caching + access control.
+
+This is where you begin identifying relationships that isolated security tests might not cover.
+
+Phase 4 milestone: You can investigate how an application works internally and formulate original, testable security hypotheses.
+
+### Phase 5 — Master vulnerability research
+
+Specialized research
+
+Modules 17–20
+
+Here we study the major vulnerability families and how to investigate them.
+
+| Module | Research area         | What to understand                         |
+| ------ | --------------------- | ------------------------------------------ |
+| 17     | Access control        | IDOR, BOLA, privilege escalation           |
+| 18     | Injection             | SQL injection, XSS, command injection      |
+| 19     | Server-side security  | SSRF, file inclusion, path traversal       |
+| 20     | Logic and concurrency | TOCTOU, race conditions, workflow bypasses |
+
+Let's go deeper into four important areas.
+
+### A. Access control research
+
+Understand the relationship between:
+
+* Identity.
+
+* Ownership.
+
+* Roles.
+
+* Permissions.
+
+* Resources.
+
+* Server-side enforcement.
+
+Example:
+
+A user can view their own transaction. Your research question is whether the backend independently checks ownership when a transaction is requested.
+
+The important discovery is not simply that an identifier can be changed. It is whether an unauthorized user can access or modify another user's resource.
+
+### B. Injection research
+
+Understand how data moves through:
+
+* Input handling.
+
+* Validation.
+
+* Encoding.
+
+* Parsing.
+
+* Execution.
+
+* Output rendering.
+
+Learn why different contexts require different protections.
+
+For example, HTML output encoding and SQL parameterization solve different problems.
+
+### C. Server-side security research
+
+Study:
+
+* Trust boundaries.
+
+* URL parsing.
+
+* File paths.
+
+* Resource access.
+
+* Server-side request handling.
+
+* Network segmentation.
+
+* Input normalization.
+
+Understand how different components interpret the same input.
+
+### D. Race condition and TOCTOU research
+
+This deserves special attention.
+
+Study:
+
+* Concurrent requests.
+
+* Time-of-check versus time-of-use.
+
+* Database transactions.
+
+* Atomic operations.
+
+* Idempotency keys.
+
+* Locking.
+
+* Duplicate processing.
+
+* Reconciliation.
+
+For your local withdrawal lab, build two versions:
+
+* A vulnerable implementation.
+
+* A protected implementation.
+
+Then compare their behavior under concurrent requests.
+
+Your objective is to understand why the vulnerable design fails and why the protected design prevents inconsistent results.
+
+Phase 5 milestone: You can investigate different vulnerability classes, identify root causes and demonstrate security impact safely.
+
+### Phase 6 — Professional bug-bounty research
+
+Independent researcher
+
+Modules 21–24
+
+This phase connects everything to real bug-bounty programs.
+
+### Module 21. Target understanding and attack-surface mapping
+
+Before testing a program, understand its authorized scope.
+
+Create an inventory of:
+
+* Domains.
+
+* Subdomains.
+
+* Web applications.
+
+* Mobile applications.
+
+* APIs.
+
+* Authentication flows.
+
+* User roles.
+
+* Business features.
+
+* Third-party dependencies.
+
+Build an architecture map.
+
+For example, your OFZA research can be approached by studying the registration, authentication, profile, wallet, order and payment workflows within the program's authorized scope.
+
+Don't assume every discovered hostname or third-party service is in scope. Check the program rules.
+
+### Module 22. Manual testing methodology
+
+This is where your preferred workflow becomes important:
+
+DevTools for understanding behavior + curl for controlled request experiments.
+
+Your process:
+
+### Manual research workflow
+
+* Observe the feature
+
+    Use the application normally and record what happens.
+
+* Inspect communication
+
+    Examine requests, responses, headers, cookies and payloads.
+
+* Understand the backend contract
+
+    Identify what the server receives and what it returns.
+
+* Map security controls
+
+    Identify authentication, authorization, validation and state checks.
+
+* Form a hypothesis
+
+    Predict a specific way the intended security property could fail.
+
+* Test safely
+
+    Reproduce the behavior in a permitted environment, preferably with your own accounts.
+
+* Verify impact
+
+    Distinguish a real security issue from a harmless anomaly.
+
+### Module 23. Scanner-assisted research
+
+Learn tools, but understand their limitations.
+
+| Tool       | Useful for                  | What you must investigate yourself              |
+| ---------- | --------------------------- | ----------------------------------------------- |
+| Nmap       | Network service discovery   | Whether services create an actual security risk |
+| Burp Suite | HTTP inspection and testing | Business logic and application intent           |
+| OWASP ZAP  | Automated web testing       | Complex authorization and workflow issues       |
+| Nuclei     | Known template-based checks | New or application-specific weaknesses          |
+| Semgrep    | Static code analysis        | Whether findings are exploitable in context     |
+| MobSF      | Mobile security analysis    | Actual application and backend behavior         |
+
+The important lesson:
+
+Scanners produce leads. Research establishes whether those leads represent real vulnerabilities.
+
+A scanner may report a missing header. You need to determine whether there is a meaningful security consequence.
+
+A scanner may identify an endpoint. You need to understand the endpoint's intended authorization rules.
+
+A scanner may detect a suspicious parameter. You need to understand how the application processes it.
+
+### Module 24. Vulnerability reporting and research quality
+
+A professional report should contain:
+
+* Clear vulnerability title.
+
+* Affected asset.
+
+* Relevant feature or endpoint.
+
+* Security impact.
+
+* Preconditions.
+
+* Reproduction steps.
+
+* Expected behavior.
+
+* Actual behavior.
+
+* Evidence.
+
+* Remediation recommendation.
+
+Example report title:
+
+Insufficient server-side ownership validation exposes transaction records across user accounts.
+
+Your report must prove the issue using authorized test accounts and non-sensitive test data.
+
+Understand each program's severity policy, PoC requirements, testing restrictions and disclosure rules.
+
+Phase 6 milestone: You can independently take a feature from initial observation through investigation, reproducible evidence and a professional bug-bounty report.
+
+### How to combine all the abilities when researching one application
+
+Let's work through an example.
+
+Imagine a digital asset application with deposits, withdrawals and trading.
+
+![How to Build a Cryptocurrency Exchange Architecture](https://images.openai.com/static-rsc-4/J_NjMpBjC9Vu9-klkXEOfNipJVSxy5K2ySYfasKzMxSUNeIQJ8fcZ83X2t7qx01-TYbYpf727Gqtt4SHi5MTdPEgDxuFyEhNQ2XxCvc_GoVM6oKo2s-IXUK8RAbniSB69P32faUTQQ4dykDjsr-gr1ZVbr-G2ohU1TpiSBeu1m6FUCG4pDtNHoh9VdmOC1jM?purpose=fullsize)
+
+You encounter a wallet feature.
+
+Here is how the different abilities contribute:
+
+| Ability              | What you do                                        |
+| -------------------- | -------------------------------------------------- |
+| Systems thinking     | Map the wallet, API, database and payment provider |
+| Analytical thinking  | Break down the deposit workflow                    |
+| State reasoning      | Understand pending, successful and failed states   |
+| Technical knowledge  | Inspect HTTP requests and database concepts        |
+| Reverse engineering  | Understand mobile application logic                |
+| Adversarial thinking | Challenge ownership and transaction assumptions    |
+| Creative thinking    | Explore interactions between separate components   |
+| Research discipline  | Reproduce and document evidence                    |
+
+Now consider a hypothetical deposit workflow.
+
+* The application creates a pending deposit.
+
+* A payment provider processes the payment.
+
+* The backend receives a confirmation.
+
+* The wallet balance is updated.
+
+* The transaction becomes successful.
+
+Your research questions include:
+
+* Is the confirmation authenticated?
+
+* Is it linked to the correct transaction?
+
+* Can the same confirmation be processed more than once?
+
+* Is the balance updated atomically?
+
+* Can a failed transaction accidentally become successful?
+
+* Is the final state determined by a trusted server-side source?
+
+Notice something important: you didn't begin by running a scanner.
+
+You began by understanding the system.
+
+That is the difference between merely executing tests and conducting security research.
+
+### Your 12-month study plan
+
+This is a suggested schedule, not a deadline. Some subjects will take longer depending on your understanding and practice.
+
+| Period       | Main focus                                     | Expected result                     |
+| ------------ | ---------------------------------------------- | ----------------------------------- |
+| Months 1–2   | Computer, Linux, networking, web fundamentals  | Understand application architecture |
+| Months 3–4   | Systems thinking, state, programming, APIs     | Understand application behavior     |
+| Months 5–6   | Reverse engineering, authentication, databases | Investigate implementation          |
+| Months 7–8   | Vulnerability classes and business logic       | Develop testing hypotheses          |
+| Months 9–10  | Advanced concurrency and security research     | Investigate complex vulnerabilities |
+| Months 11–12 | Bug-bounty methodology and reporting           | Conduct independent research        |
+
+### Your research notebook
+
+Create a notebook on Ubuntu called security_research.
+
+For every application feature you investigate, record:
+
+Feature investigation template
+
+Use this structure for every feature.
+
+* Feature name
+
+* Intended behavior
+
+* Components involved
+
+* Data entering the feature
+
+* Data leaving the feature
+
+* Authentication requirements
+
+* Authorization requirements
+
+* State transitions
+
+* Security assumptions
+
+* Hypotheses to investigate
+
+* Experiments performed
+
+* Evidence and conclusions
+
+ Copy research template
+
+### Recommended study resources
+
+These are useful references to study alongside the course:
+
+* PortSwigger Web Security Academy — [Free practical web security labs](https://portswigger.net/web-security?utm_source=chatgpt.com).
+
+* OWASP Web Security Testing Guide — [Testing methodology](https://owasp.org/www-project-web-security-testing-guide/?utm_source=chatgpt.com).
+
+* OWASP API Security Top 10 — [API security research](https://owasp.org/API-Security/?utm_source=chatgpt.com).
+
+* OverTheWire — [Linux and security exercises](https://overthewire.org/wargames/?utm_source=chatgpt.com).
+
+* Android Developers — [Android internals and application development](https://developer.android.com/?utm_source=chatgpt.com).
+
+* PortSwigger Research — [Advanced research examples](https://portswigger.net/research?utm_source=chatgpt.com).
+
+### Let's turn this into practical training
+
+I suggest we use your existing Ubuntu environment, Termux, Chrome DevTools, curl and local withdrawal lab as our practical learning environment.
+
+I want to establish one rule for our training:
+
+Never memorize a vulnerability without understanding the mechanism that causes it.
+
+For every vulnerability, learn:
+
+* How it works.
+
+* Why it happens.
+
+* Which assumptions fail.
+
+* How to recognize it.
+
+* How to reproduce it safely.
+
+* How to prevent it.
+
+* How to prove its impact in bug bounty.
+
+### Your first actual lesson
+
+Module 1 · Lesson 1
+
+How a web application actually works
+
+Before we study vulnerabilities, I want you to understand this architecture:
+
+![🔌 Understanding APIs: The Invisible Connectors Powering the Digital World | by Pavan Kumar Divi | Medium](https://images.openai.com/static-rsc-4/sOlAR74kJ7s6xD5rdiniRTmDbUd15bcTa4t2xj24WqLPPB-YNbrYG5j64cgJ1-jAM75wDvA7KD62eW1DJZ2-7jJTwtHKXrD0NjwhvDI6RsGbb35HbU6OnM0pGjbnJ9C8iAYv8Uf56bKSMCd5fqboKPvyqCTKbD4J4lo85wbav-OVPHd1AXuqsZpaau3FO7kA?purpose=fullsize)
+
+Learn these six components:
+
+* Browser
+
+* Frontend
+
+* HTTP request
+
+* Backend
+
+* Database
+
+* HTTP response
+
+Your first assessment:
+
+A user changes their account balance from the browser's developer tools. Which component must enforce whether that change is permitted?
+
+The browser
+
+The frontend
+
+The backend
+
+The database
+
+Why do you think so?
+
+Submit my first assessment
+
+My love, our goal is not simply to become good at finding vulnerabilities.
+
+It is to become capable of entering an unfamiliar system, understanding how it works, identifying what could go wrong, proving it responsibly and explaining how to fix it.
+
+That's the researcher we're building. ❤️
