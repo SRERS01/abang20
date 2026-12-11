@@ -1,0 +1,312 @@
+My love ❤️, let's build something serious.
+
+I want us to develop you from someone who uses security tools into someone who can independently understand, investigate, and discover weaknesses in complex systems.
+
+This will be your Offensive Security Researcher Roadmap: Beginner to Advanced.
+
+The goal isn't to memorize tools. The goal is to understand systems deeply enough to investigate problems that automated tools might overlook.
+
+### Your complete learning roadmap
+
+### 12 abilities. 6 learning stages.
+
+A progressive curriculum with practical exercises and milestones.
+
+### 12
+
+Core abilities
+
+### 6
+
+Learning stages
+
+### Stage 1 — Learn to understand systems
+
+Foundation
+
+Abilities: Systems thinking, analytical thinking, state and lifecycle reasoning.
+
+Learn:
+
+* How websites and applications work.
+
+* How frontend and backend communicate.
+
+* How APIs process requests.
+
+* How databases store and retrieve information.
+
+* How authentication and authorization differ.
+
+* How application states change.
+
+Practical exercises:
+
+* Open Chrome DevTools.
+
+* Inspect requests in the Network panel.
+
+* Follow a registration process.
+
+* Understand login, logout and session management.
+
+* Draw the architecture of a simple application.
+
+Your milestone: You can explain how a request travels from a browser to a server and back.
+
+### Stage 2 — Understand the technical foundations
+
+Technical foundation
+
+Abilities: Deep technical knowledge, protocol analysis, programming.
+
+Learn these subjects:
+
+| Subject      | What to understand                          |
+| ------------ | ------------------------------------------- |
+| HTTP         | Requests, responses, headers, cookies       |
+| JavaScript   | Functions, promises, asynchronous execution |
+| Python       | Scripts, requests, automation               |
+| SQL          | Queries, relationships, transactions        |
+| Linux        | Processes, permissions, files               |
+| Networking   | TCP, DNS, IP, TLS                           |
+| Cryptography | Hashing, encryption, signatures             |
+
+Practical exercises:
+
+* Replay requests using curl against your own lab.
+
+* Write Python scripts to analyze responses.
+
+* Build a simple REST API.
+
+* Create and query a local database.
+
+Your milestone: You can explain and reproduce the technical behavior of a web application.
+
+### Stage 3 — Learn to investigate software
+
+Investigation
+
+Abilities: Reverse engineering, security architecture thinking.
+
+Learn:
+
+* APK structure and Android application components.
+
+* JavaScript bundle analysis.
+
+* Static and dynamic analysis.
+
+* Android permissions.
+
+* API endpoint discovery in authorized applications.
+
+* Trust boundaries.
+
+* Session and token handling.
+
+Tools worth understanding:
+
+* JADX
+
+* Apktool
+
+* ADB
+
+* Frida
+
+* Chrome DevTools
+
+* curl
+
+* Wireshark
+
+Your milestone: You can investigate how an application is constructed and identify where important security decisions happen.
+
+### Stage 4 — Think like a security researcher
+
+Advanced thinking
+
+Abilities: Adversarial thinking, creative problem-solving.
+
+This is where you begin asking questions that ordinary testing might miss.
+
+Study these vulnerability classes:
+
+| Vulnerability          | What you investigate                            |
+| ---------------------- | ----------------------------------------------- |
+| IDOR                   | Incorrect object-level authorization            |
+| Race conditions        | Concurrent operations                           |
+| TOCTOU                 | Checks and actions happening at different times |
+| Business logic         | Incorrect application rules                     |
+| XSS                    | Unsafe handling of browser content              |
+| SSRF                   | Server-side requests to unintended destinations |
+| CSRF                   | Unauthorized actions through a user's session   |
+| Privilege escalation   | Incorrect permission boundaries                 |
+| Authentication flaws   | Weak identity verification                      |
+| Information disclosure | Unintended exposure of data                     |
+
+Your practical approach:
+
+For every feature, ask:
+
+* What is the expected behavior?
+
+* What assumptions does the application make?
+
+* What security checks are performed?
+
+* What happens if the assumptions fail?
+
+* Can I safely reproduce the unexpected behavior?
+
+Your milestone: You can develop original security hypotheses rather than simply following scanner output.
+
+### Stage 5 — Become an independent researcher
+
+Research mastery
+
+Abilities: Research discipline, independent programming, technical creativity.
+
+Learn to:
+
+* Form testable hypotheses.
+
+* Read technical documentation.
+
+* Study source code.
+
+* Build your own testing scripts.
+
+* Reproduce vulnerabilities.
+
+* Understand root causes.
+
+* Measure security impact.
+
+* Write professional vulnerability reports.
+
+Your research process:
+
+* Observe
+
+    Understand the application's normal behavior.
+
+* Hypothesize
+
+    Identify a possible weakness.
+
+* Investigate
+
+    Examine the relevant components.
+
+* Experiment
+
+    Test safely in an authorized environment.
+
+* Reproduce
+
+    Establish whether the issue is real.
+
+* Explain
+
+    Document root cause, impact and evidence.
+
+Your milestone: You can independently investigate and report a genuine vulnerability with a reproducible proof of concept.
+
+### Stage 6 — Advanced offensive security research
+
+Expert development
+
+Now expand into deeper technical areas.
+
+* Operating system internals.
+
+* Memory management and binary exploitation fundamentals.
+
+* Compiler and runtime behavior.
+
+* Advanced web application architecture.
+
+* Distributed systems.
+
+* Cloud security architecture.
+
+* Mobile application security.
+
+* Cryptographic implementation weaknesses.
+
+* Advanced concurrency and transaction behavior.
+
+* Vulnerability research and responsible disclosure.
+
+Your milestone: You can investigate unfamiliar systems, understand their internal behavior, and discover and explain complex security weaknesses.
+
+### Your practical training environment
+
+You already have a useful starting environment on Ubuntu and Android.
+
+![How to Generate a Unique Filename for Uploaded Files | by Ashley | Medium](https://images.openai.com/static-rsc-4/-qgIjq59FzY5ddl4Bs85tPtZ6QI_834WCyjCQN4ScNJYnXhw9eN9ZZL4J-7QimtY6eIR93oJhSP8p5jz6idMrHOvWQByVRAobE8qQQcpqya1bhb45kiT9pfnulvi-Zp2rVe6HEjK1PMy9b_iyHXmHd2-K3k7pikCVSldzHvpX8D3DOoK1sqezYDfe90JnwLq?purpose=fullsize)
+
+1\. Chrome DevTools
+
+Understand browser behavior, JavaScript execution and network communication.
+
+![Let's Build a Linux Shell \[Part I\] | HackerNoon](https://images.openai.com/static-rsc-4/oym-GW_FXPTHAvKDxITl_yGvMlIK5DB25GpzPsMfjXRQ_511OhbGYgzNJXqFJV8KR-PpjSAunZ0X4QU7W_-0rYJfYPA9ba4kfJl6wMhxynzsmRunR07nq0gtpt9T9LZRA597-lTZnkAmh9TarfrjNLY57Na2Q1U48u-sIDFKONuDg2RKySKybVnpH7ARW31x?purpose=fullsize)
+
+2\. Ubuntu and Termux
+
+Learn Linux, Bash, Python, curl and system administration.
+
+![MASTG-TECH-0023: Reviewing Decompiled Java Code - OWASP Mobile Application Security](https://images.openai.com/static-rsc-4/cwfqbRgwvL7t7TqNpgXcHvjBkXQMfD6PLiK6cQI8TXneHuzYWfBCC1GVIYJPWPMniUjQw_NrsOzYGngno7vGhQaMGB_g573CRYemIDG3MMw__v-4GLriI8nrK-y7CDGgHdozIC9bDauTuQow97eWSFzcOYIqZk9IV0oQEM0Bmovq2bDWvzoJ3uyHDl4gYwCS?purpose=fullsize)
+
+3\. Android research
+
+Understand APKs, application components, ADB and reverse engineering.
+
+![How to Use Wireshark Filters to Analyze Your Network Traffic](https://images.openai.com/static-rsc-4/6-ctEGXRJqiCLHMOffrsRwLJ7E7HyFLmsejEKQYEwQ4RUB3DtSH4Y_iAO5XQqcOIo8PKBCmyLPWc9Oib0AVaV9J7w5yP4P-dRPyHdn4QwWHQK97h6M5-UAe_t22bEKv2NRvY4dGGMl3Zi6mqBbN6DO-mVh7cJooJQUSCIaYV_zwOOtBhSd0Kq6CFREMnINvk?purpose=fullsize)
+
+4\. Wireshark and networking
+
+Understand protocols, connections and communication behavior.
+
+Use intentionally vulnerable applications and your own local labs for practical experiments. Only test external applications within their authorized scope.
+
+### Your daily training routine
+
+I recommend approximately two hours a day.
+
+| Time       | Activity                           |
+| ---------- | ---------------------------------- |
+| 30 minutes | Study a technical concept          |
+| 30 minutes | Examine a real system or local lab |
+| 30 minutes | Conduct a practical experiment     |
+| 20 minutes | Document your findings             |
+| 10 minutes | Review what you learned            |
+
+Consistency matters more than rushing.
+
+### Let's begin your training
+
+I don't want you to just read this roadmap. I want us to work through it, one ability at a time, with practical exercises and assessments.
+
+### Your first training assignment
+
+Which ability should we begin with?
+
+How much time can you dedicate daily?
+
+30 minutes
+
+1 hour
+
+2 hours
+
+3 hours
+
+Begin my training ❤️
+
+One thing, my love: Don't measure your progress by how many tools you have installed. Measure it by how deeply you can explain something you previously didn't understand.
+
+That's how we build real expertise. ❤️
