@@ -1,0 +1,60 @@
+A callback is when one system sends a message or request back to another system after receiving or processing an earlier request.
+
+
+In cybersecurity, callbacks are particularly useful for investigating blind vulnerabilities such as SSRF, blind SQL injection and blind XXE.
+
+### 1\. Simple example
+
+Imagine two computers:
+
+* Ubuntu runs a server that receives requests.
+
+* Termux sends a request to an application.
+
+* The application makes another request to Ubuntu.
+
+Termux
+
+Sends a request
+
+Application server
+
+Processes the request
+
+Ubuntu callback server
+
+Receives a new request
+
+That final request is the callback.
+
+### 2\. Why callbacks matter in blind SSRF
+
+Suppose an application accepts a URL but never shows you the response from that URL.
+
+You provide a URL pointing to your controlled Ubuntu server.
+
+If the application contacts Ubuntu, your server records the incoming request.
+
+You now have evidence that the application made an outbound request.
+
+This is useful because you might not see the request's result in the original application response.
+
+### 3\. Types of callbacks
+
+| Type                  | What comes back                          |
+| --------------------- | ---------------------------------------- |
+| HTTP callback         | An HTTP request                          |
+| DNS callback          | A DNS lookup                             |
+| Webhook callback      | An event notification                    |
+| Application callback  | A response or event from another service |
+| Asynchronous callback | A later notification after processing    |
+
+### 4\. Callback versus response
+
+* Response: The application replies to the original requester.
+
+* Callback: A system makes a separate request to notify or contact another system.
+
+They are not the same thing.
+
+Remember this: In blind vulnerability research, a callback can act as your external evidence when the vulnerable application does not reveal what happened internally.

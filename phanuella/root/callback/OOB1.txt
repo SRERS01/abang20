@@ -1,0 +1,47 @@
+Yes, my love. ❤️ OOB (Out-of-Band) is closely related to callbacks, but they are not exactly the same thing.
+
+### What is OOB?
+
+OOB means Out-of-Band.
+
+It describes communication that happens through a separate channel rather than the normal request-and-response channel.
+
+### Example: OOB SSRF
+
+Termux
+
+Sends an HTTP request
+
+Target application
+
+Makes an outbound request
+
+Ubuntu callback server
+
+Records the separate interaction
+
+OOB interaction observed
+
+### The difference
+
+| Term         | Meaning                                                       |
+| ------------ | ------------------------------------------------------------- |
+| Callback     | A system contacts another system or invokes a function        |
+| OOB          | Communication occurs outside the original interaction channel |
+| OOB callback | A callback delivered through a separate channel               |
+
+### OOB testing examples
+
+* OOB DNS interactions.
+
+* OOB HTTP interactions.
+
+* OOB HTTPS interactions.
+
+* OOB TCP interactions.
+
+Remember this:
+
+A callback describes the interaction. OOB describes the communication channel.
+
+That's why OOB callbacks are so useful when investigating blind SSRF, blind XXE and certain blind injection vulnerabilities

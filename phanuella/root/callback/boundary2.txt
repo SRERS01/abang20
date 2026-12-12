@@ -1,0 +1,577 @@
+Absolutely, my love ❤️. Let's use a betting website as our practical security-research example.
+
+A betting platform is especially interesting because it combines authentication, wallets, financial transactions, odds, bet placement, settlement and concurrency.
+
+I'll give you a structured testing reference using curl. Use a staging environment or an explicitly authorized bug-bounty target, your own test accounts and test funds. Don't submit real wagers, manipulate real balances or deliberately trigger withdrawals on production systems.
+
+### 1\. Discover the betting website's API
+
+First, use F12 → Network → Fetch/XHR and WS.
+
+Look for operations such as:
+
+* Login and registration
+
+* Account and profile
+
+* Wallet and balance
+
+* Deposit and withdrawal
+
+* Betting markets and odds
+
+* Place bet
+
+* Bet history
+
+* Cash-out
+
+* Settlement
+
+* Bonuses and promotions
+
+Once you identify an actual endpoint, reproduce its legitimate request.
+
+For the examples below, assume:
+
+bash
+BASE="https://staging.example.com"
+TOKEN="YOUR_TEST_TOKEN"
+
+
+These are illustrative paths, not confirmed endpoints for any particular betting platform.
+
+### 2\. Betting security boundaries and curl tests
+
+### Boundary 1 — Network and connectivity
+
+Question: Can the application server be reached?
+
+bash
+curl -v "$BASE/"
+
+
+Check connection errors, redirects, protocol negotiation and response codes.
+
+### Boundary 2 — TLS and certificates
+
+Question: Does the server present a valid certificate?
+
+bash
+curl -v "$BASE/"
+
+
+Inspect certificate information.
+
+Test a specified trusted certificate:
+
+bash
+curl --cacert ca.crt "$BASE/"
+
+
+Avoid using -k as a substitute for certificate verification.
+
+### Boundary 3 — HTTP methods
+
+Question: Does the endpoint use and enforce the intended HTTP method?
+
+bash
+curl -i -X OPTIONS "$BASE/api/v1/wallet"
+
+
+Test the documented read operation:
+
+bash
+curl -i "$BASE/api/v1/wallet"
+
+
+Do not assume that a method advertised by OPTIONS is actually authorized.
+
+### Boundary 4 — Input validation
+
+Question: Does the server validate the data submitted by the user?
+
+bash
+curl -i "$BASE/api/v1/bets/validate" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  --json '{"stake":10,"market_id":"TEST_MARKET"}'
+
+
+In your lab, compare:
+
+* Valid stake
+
+* Missing stake
+
+* Wrong data type
+
+* Zero stake
+
+* Negative stake
+
+* Excessively large stake
+
+* Unknown market ID
+
+Observe whether the server validates each value.
+
+### Boundary 5 — Encoding and parsing
+
+Question: Does the server interpret submitted values consistently?
+
+bash
+curl -i -G "$BASE/api/v1/markets" \
+  --data-urlencode "search=test market"
+
+
+Test JSON parsing:
+
+bash
+curl -i "$BASE/api/v1/bets/validate" \
+  -H "Content-Type: application/json" \
+  --json '{"stake":10}'
+
+
+Compare URL-encoded and JSON representations where the application supports both.
+
+### Boundary 6 — Authentication
+
+Question: Does the server require a valid authenticated identity?
+
+bash
+curl -i "$BASE/api/v1/profile"
+
+
+With your test token:
+
+bash
+curl -i "$BASE/api/v1/profile" \
+  -H "Authorization: Bearer $TOKEN"
+
+
+Compare unauthenticated and authenticated responses.
+
+### Boundary 7 — Session management
+
+Question: Are sessions maintained and expired correctly?
+
+Save cookies:
+
+bash
+curl -i -c cookies.txt "$BASE/api/v1/login"
+
+
+Reuse cookies:
+
+bash
+curl -i -b cookies.txt "$BASE/api/v1/profile"
+
+
+Test expiry and logout using your own test session.
+
+### Boundary 8 — Authorization and ownership
+
+Question: Can an authenticated account access only its permitted resources?
+
+bash
+curl -i "$BASE/api/v1/bets/MY_TEST_BET_ID" \
+  -H "Authorization: Bearer $TOKEN"
+
+
+Investigate ownership enforcement with resources belonging to your own test accounts.
+
+### Boundary 9 — Wallet and balance
+
+Question: Does the server calculate and maintain the correct wallet balance?
+
+bash
+curl -i "$BASE/api/v1/wallet" \
+  -H "Authorization: Bearer $TOKEN"
+
+
+Check:
+
+* Available balance
+
+* Locked balance
+
+* Pending balance
+
+* Currency
+
+* Transaction history
+
+Compare the balance with the transaction records.
+
+### Boundary 10 — Deposit
+
+Question: Does the platform verify that a deposit has actually been confirmed by its payment provider?
+
+bash
+curl -i "$BASE/api/v1/deposits" \
+  -H "Authorization: Bearer $TOKEN"
+
+
+Investigate the status of your own test deposits.
+
+Important: a browser-submitted success value should not be sufficient to credit a wallet. The platform must verify the trusted payment-provider confirmation.
+
+### Boundary 11 — Withdrawal
+
+Question: Does the server enforce withdrawal rules?
+
+bash
+curl -i "$BASE/api/v1/withdrawals" \
+  -H "Authorization: Bearer $TOKEN"
+
+
+Inspect your own withdrawal history.
+
+Check the server-side enforcement of:
+
+* Available balance
+
+* Account ownership
+
+* Withdrawal limits
+
+* Verification requirements
+
+* Pending withdrawal state
+
+* Duplicate transaction prevention
+
+Do not create actual withdrawals during production testing unless the program explicitly authorizes that activity.
+
+### Boundary 12 — Bet placement
+
+Question: Does the server independently validate a bet before accepting it?
+
+In a controlled test environment:
+
+bash
+curl -i "$BASE/api/v1/bets/validate" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  --json '{
+    "market_id":"TEST_MARKET",
+    "selection_id":"TEST_SELECTION",
+    "stake":10
+  }'
+
+
+Inspect whether the server checks the market, selection, stake, account and betting eligibility.
+
+### Boundary 13 — Odds integrity
+
+Question: Does the server use authoritative odds rather than blindly trusting client-submitted odds?
+
+bash
+curl -i "$BASE/api/v1/markets/TEST_MARKET" \
+  -H "Authorization: Bearer $TOKEN"
+
+
+Compare the odds displayed by the application with the authoritative market response.
+
+Investigate whether the server validates the odds again when accepting a bet.
+
+### Boundary 14 — Betting limits
+
+Question: Does the server enforce minimum and maximum stake rules?
+
+bash
+curl -i "$BASE/api/v1/bets/limits" \
+  -H "Authorization: Bearer $TOKEN"
+
+
+Compare documented limits with server-side validation in your test environment.
+
+### Boundary 15 — Idempotency
+
+Question: Can an operation be accidentally processed more than once?
+
+Inspect whether the application uses an idempotency key.
+
+Example using a test endpoint:
+
+bash
+curl -i -X POST "$BASE/api/v1/test/transactions" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Idempotency-Key: research-test-001" \
+  -H "Content-Type: application/json" \
+  --json '{"amount":10}'
+
+
+Repeat only against a dedicated idempotency test endpoint. Check whether the same operation is processed once or duplicated.
+
+### Boundary 16 — TOCTOU and concurrency
+
+Particularly important for betting research
+
+Question: Can two operations act on the same resource using outdated state?
+
+Start by inspecting the account:
+
+bash
+curl -i "$BASE/api/v1/wallet" \
+  -H "Authorization: Bearer $TOKEN"
+
+
+Then inspect the bet history:
+
+bash
+curl -i "$BASE/api/v1/bets" \
+  -H "Authorization: Bearer $TOKEN"
+
+
+Your investigation should establish:
+
+* Initial balance.
+
+* Initial bet state.
+
+* Operation being performed.
+
+* Security and business checks.
+
+* Whether the state changes atomically.
+
+* Final balance and transaction records.
+
+Don't send uncontrolled parallel financial operations against a live betting platform.
+
+### Boundary 17 — Settlement
+
+Question: Does the platform settle bets according to the authoritative event result?
+
+bash
+curl -i "$BASE/api/v1/bets/MY_TEST_BET_ID" \
+  -H "Authorization: Bearer $TOKEN"
+
+
+Inspect the bet state:
+
+* Pending
+
+* Won
+
+* Lost
+
+* Void
+
+* Settled
+
+Compare the displayed result with the authoritative settlement record in your authorized test environment.
+
+### Boundary 18 — Cash-out
+
+Question: Does the server validate cash-out eligibility and the current offer?
+
+bash
+curl -i "$BASE/api/v1/bets/MY_TEST_BET_ID" \
+  -H "Authorization: Bearer $TOKEN"
+
+
+Inspect whether the bet is eligible for cash-out and whether the server checks the current offer and bet state before processing it.
+
+### Boundary 19 — Bonus and promotion
+
+Question: Are bonuses awarded according to the actual promotion rules?
+
+bash
+curl -i "$BASE/api/v1/bonuses" \
+  -H "Authorization: Bearer $TOKEN"
+
+
+Check eligibility, expiry, wagering requirements and duplicate rewards.
+
+### Boundary 20 — Rate limiting
+
+Question: Does the application control excessive requests?
+
+bash
+curl -i "$BASE/api/v1/markets"
+
+
+Inspect response headers for:
+
+* HTTP 429
+
+* Retry-After
+
+* Rate-limit information
+
+Use a small, controlled number of requests.
+
+### Boundary 21 — CORS
+
+Question: What cross-origin access policy does the server advertise?
+
+bash
+curl -i "$BASE/api/v1/profile" \
+  -H "Origin: https://example.org"
+
+
+Inspect:
+
+* Access-Control-Allow-Origin
+
+* Access-Control-Allow-Credentials
+
+* Access-Control-Allow-Methods
+
+CORS headers alone do not establish an exploitable vulnerability.
+
+### Boundary 22 — CSRF
+
+Question: Are state-changing browser requests protected against cross-site request forgery?
+
+Inspect the application's legitimate request:
+
+bash
+curl -i "$BASE/api/v1/profile" \
+  -b cookies.txt
+
+
+Then examine the application's CSRF token and cookie requirements. A GET request cannot establish whether a state-changing operation is CSRF-protected.
+
+### Boundary 23 — WebSocket
+
+Question: Does the server authorize real-time connections and messages?
+
+First discover the WebSocket URL through F12 → Network → WS.
+
+Inspect the handshake and frames. Curl can help with supported WebSocket operations, but use a dedicated WebSocket client for interactive message testing.
+
+### Boundary 24 — Error handling
+
+Question: Does the application expose sensitive implementation details?
+
+bash
+curl -i "$BASE/api/v1/nonexistent-test-resource"
+
+
+Inspect errors for stack traces, internal paths, database details and exposed secrets.
+
+### Boundary 25 — Caching
+
+Question: Could private wallet or account information be improperly cached?
+
+bash
+curl -i "$BASE/api/v1/wallet" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Cache-Control: no-cache"
+
+
+Inspect Cache-Control, Vary and other response headers. A request asking for fresh data does not prove that intermediary caches are safe.
+
+### 3\. The most important betting workflow
+
+Your research should follow the lifecycle of a single operation.
+
+### Betting transaction lifecycle
+
+* Identity
+
+    Who is making the request?
+
+* Authorization
+
+    Does this user have permission?
+
+* Validation
+
+    Is the stake and selection valid?
+
+* Market state
+
+    Are the odds and market still valid?
+
+* Balance check
+
+    Is sufficient money available?
+
+* Concurrency control
+
+    Can another operation change the same state?
+
+* Transaction
+
+    Is the balance update and bet creation atomic?
+
+* Result
+
+    Does the final wallet balance match the transaction ledger?
+
+### 4\. Your practical testing checklist
+
+Betting security research progress
+
+### 0/23
+
+Network and HTTP
+
+TLS and certificates
+
+Input validation
+
+Encoding and parsing
+
+Authentication
+
+Session management
+
+Authorization and ownership
+
+Wallet and balance
+
+Deposit verification
+
+Withdrawal controls
+
+Bet placement
+
+Odds integrity
+
+Betting limits
+
+Idempotency
+
+TOCTOU and concurrency
+
+Settlement
+
+Cash-out
+
+Bonuses and promotions
+
+Rate limiting
+
+CORS and CSRF
+
+WebSocket authorization
+
+Error handling
+
+Cache isolation
+
+Reset checklist
+
+### 5\. One final distinction about curl
+
+Curl can reproduce HTTP requests, but it cannot independently prove every security property.
+
+| Tool                     | Main responsibility                 |
+| ------------------------ | ----------------------------------- |
+| F12                      | Discover browser communication      |
+| curl                     | Reproduce HTTP requests             |
+| WebSocket client         | Interactive real-time testing       |
+| JavaScript inspection    | Understand client-side behavior     |
+| ADB / JADX               | Investigate Android applications    |
+| Database and server logs | Verify internal state and execution |
+| Wireshark                | Inspect network traffic             |
+
+My recommendation: Start with wallet, bet placement, odds integrity, idempotency and concurrency. Those are especially important business-logic boundaries in betting platforms.
+
+The next useful exercise is to take one real, authorized betting request from F12 and build its complete curl reproduction, including its headers, cookies, body and expected response.

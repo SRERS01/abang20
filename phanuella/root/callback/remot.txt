@@ -1,0 +1,57 @@
+f you mean two devices communicating remotely over the internet, my love ❤️, several protocols can make that possible.
+
+### 1\. Protocols for remote device communication
+
+| Protocol           | Purpose                           | Example use                         |
+| ------------------ | --------------------------------- | ----------------------------------- |
+| SSH                | Secure remote terminal access     | Ubuntu controlling Termux           |
+| TCP                | Reliable data transport           | Client-server communication         |
+| UDP                | Fast connectionless communication | Real-time data                      |
+| HTTP/HTTPS         | Web requests and responses        | curl communicating with an API      |
+| WebSocket (WS/WSS) | Persistent two-way communication  | Live messages                       |
+| MQTT               | Lightweight messaging             | IoT devices                         |
+| SFTP               | Secure file transfer              | Transferring files                  |
+| WireGuard          | Encrypted network tunnel          | Connecting remote devices privately |
+| QUIC               | Modern transport protocol         | HTTP/3 communication                |
+
+### 2\. Which should you use?
+
+SSH
+
+Remote commands and administration
+
+Best for your current setup
+
+WireGuard
+
+Private networking between devices over the internet
+
+WebSocket
+
+Continuous two-way communication
+
+HTTPS
+
+Ordinary secure application requests
+
+### 3\. How the communication works
+
+Ubuntu — Latitude 3380
+
+Internet + encrypted connection
+
+Termux — TECNO KJ5
+
+One important detail: SSH normally needs a reachable SSH server. Across different networks, NAT and firewalls can prevent direct connections. A VPN such as WireGuard or a trusted relay can solve that.
+
+### 4\. One question
+
+When you say remotely, which setup do you mean?
+
+* A: Ubuntu and Termux connected while both use the same Wi-Fi.
+
+* B: Ubuntu at home and Termux using mobile data somewhere else.
+
+* C: Both devices in different countries, communicating over the internet.
+
+I can show you the appropriate connection architecture and commands.

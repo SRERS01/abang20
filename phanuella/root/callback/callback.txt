@@ -1,0 +1,166 @@
+Absolutely. ❤️ There are several callback mechanisms used in applications, APIs, network services and security testing.
+
+For your bug-bounty research, the most useful distinction is between callbacks that send network traffic and callbacks that notify an application internally.
+
+There isn't one finite list of every callback implementation, but here's a practical taxonomy and how to verify each safely using Ubuntu and Termux.
+
+### 1\. Network-based callbacks
+
+These are particularly useful for blind vulnerability research.
+
+![Understanding FortiDDoS DNS attack mitigation | FortiDDoS-F 6.2.0 | Fortinet Document Library](https://images.openai.com/static-rsc-4/DPm9YrdonUaYMhlo7BQv9dPqRy7kiF5KECleqKyuxBvMCXtNWeHSRQ7gDXv7vB1AT9gPCcrYlhXMxfwJHSh9-MjyL-sS35xsgekuTuofVnJNO2Eu0wUimXQYm2iK6eLPkRYVuB8FAUmEPYHXDTxnzcfSnpcJx4NMcNwixI5atGNEGvD9dzRwcHqysAv7GhG3?purpose=fullsize)
+
+1\. DNS callback
+
+A system performs a DNS lookup for a domain you control.
+
+Verify: Inspect DNS query logs on your own DNS server. A unique test hostname helps correlate the lookup with your test.
+
+![开发人员的指南：使用 Webhook 进行集成_ios 安卓 轻应用 webhook-CSDN博客](https://images.openai.com/static-rsc-4/6iLFDc-8_Zo6qqEhwxE6H7WPTCOfrJbPq4USDRFKbZ6gBfjRddB9p2o1o_kQCcAp_pxI8VDQPGThX9JU3azcIf-lDHkNtIQeZ5JSt4GGbEeSs2QWxSO0Wzl4mgWlB6rQFH4ZQKD7sFeL05B3nqNJeXz4ZcXv5_dUzDnPnVDeH-QuJb3Qj3_zvDE2y2f6DIpr?purpose=fullsize)
+
+2\. HTTP callback
+
+A server sends an HTTP request to your listener.
+
+Verify: Record the request method, path, timestamp and source address in your Ubuntu HTTP server logs.
+
+![🌐 Application Layer Protocols. Application Layer Protocols — The… | by Harshit Singh | Medium](https://images.openai.com/static-rsc-4/Hg0PloS2W04EVn3IRjbaIZQjrl-yOj_XJtnzVw-XHIqBRE_-XDF8JEUXNMF_JybeSujQD100z7t-A2ZREn9Ulx6HVlDuLG9anc51ySWjbp0hlj_RNgQmbcYAOxX-O8-excjWNR8Cb57yLQ_ujbPcejNZg3S98QOiVDixaHZW8xWrMpyoeVazx3Zc5Bbi2Qev?purpose=fullsize)
+
+3\. HTTPS callback
+
+An HTTP callback protected by TLS.
+
+Verify: Inspect your controlled HTTPS server's access logs and TLS connection logs.
+
+![System Design Notes: OSI Model. OSI (Open Systems Interconnection)… | by Ambidextrous | Medium](https://images.openai.com/static-rsc-4/XuM1bic3Ny7Zra2m5zCIbyD8aK5OVhEA6GgIis-2bJEhaPR2t_9OAqQxQ8lEM3EDd3S5gHY0g-gB8L8U_sE6iLIDbT_T7ePbrXeJo2zU9lOsSNkUFwBYlt5nrcAro5N-nzkimn9EU0xM4rWmLm2xQxowbiaByffHRGwaphdWY71RZpz1kFqi72-WtdahxfDN?purpose=fullsize)
+
+4\. TCP callback
+
+A system establishes a TCP connection to a listener.
+
+Verify: Inspect accepted connections using ss or a controlled TCP listener.
+
+![Course Module 2. Java Core - Lecture: ﻿UDP socket](https://images.openai.com/static-rsc-4/_60h8Lqp2BWSI72h1JM_hLEfoBR-s7Ye363Xj53hz-aSNZpK2xDX2QXAZOk5Jh8idNW6RF2uHvza3by3lwgCVrzBBFnHui3BXEFdlRDqkylhXnW1BdX81iwdUK2bYgmc2GWp05fTluaOFZ5LSv_LtGLAoDOm7wL0uw5hM8OofhwAjWMA1w2o1Re446ZwwdMS?purpose=fullsize)
+
+5\. UDP callback
+
+A system sends a datagram to a listening endpoint.
+
+Verify: Capture datagrams on your own machine using tcpdump or a UDP listener.
+
+### 2\. Application and real-time callbacks
+
+| Callback type            | What happens                                    | How to verify                                             |
+| ------------------------ | ----------------------------------------------- | --------------------------------------------------------- |
+| Webhook                  | External service sends an event                 | Inspect incoming HTTP request and signature               |
+| WebSocket                | Persistent two-way messages                     | Inspect frames in F12 → Network → WS                      |
+| gRPC callback            | RPC service invokes another operation           | Inspect authorized service logs                           |
+| MQTT message callback    | Broker delivers a published message             | Inspect subscribed topic messages                         |
+| Server-Sent Events (SSE) | Server streams events to client                 | Inspect the event stream                                  |
+| Long-polling callback    | Server responds when an event becomes available | Compare request and response lifecycle                    |
+| Push notification        | Service delivers a notification                 | Inspect your test device's notification and provider logs |
+| Message-queue callback   | Consumer receives an event                      | Inspect queue and consumer logs                           |
+
+OWASP's webhook guidance explains how to verify event authenticity, duplicate delivery, replay protection and callback URL security. OWASP Cheat Sheet Series +1
+
+### 3\. Other callback mechanisms
+
+These are important too, although they are not necessarily independent network protocols.
+
+| Callback                   | Purpose                                           | Verification                                       |
+| -------------------------- | ------------------------------------------------- | -------------------------------------------------- |
+| OAuth redirect callback    | Returns an authorization result to an application | Inspect redirect URI and state validation          |
+| Payment callback           | Notifies a merchant about a payment event         | Inspect signature and transaction-state validation |
+| Identity-provider callback | Returns authentication information                | Verify issuer, audience and state                  |
+| Database callback          | Notifies application code of database events      | Inspect application event logs                     |
+| File-system callback       | Notifies an application about file changes        | Inspect controlled file-event logs                 |
+| JavaScript callback        | Executes a function after another operation       | Inspect browser console and execution flow         |
+| Asynchronous job callback  | Reports completion of background work             | Inspect job ID and completion events               |
+
+### 4\. How to verify them with Ubuntu and Termux
+
+Here is the practical tool mapping.
+
+| Callback   | Ubuntu tools         | Termux tools             |
+| ---------- | -------------------- | ------------------------ |
+| DNS        | dig, DNS logs        | dig                      |
+| HTTP/HTTPS | Python, Nginx, curl  | curl                     |
+| TCP        | nc, ss, tcpdump      | nc, curl                 |
+| UDP        | nc, tcpdump          | nc                       |
+| WebSocket  | WebSocket client     | WebSocket client         |
+| MQTT       | MQTT broker/client   | MQTT client              |
+| gRPC       | grpcurl              | grpcurl, where available |
+| Webhook    | HTTP server and logs | curl                     |
+
+### 5\. Example: verify an HTTP callback
+
+On Ubuntu, start your controlled listener:
+
+bash
+mkdir -p ~/callback-lab
+cd ~/callback-lab
+
+python3 -m http.server 9000
+
+
+On Termux:
+
+bash
+curl -i http://UBUNTU_IP:9000/
+
+
+Ubuntu should record the incoming request.
+
+This verifies an HTTP callback between your devices. It does not establish a vulnerability in a separate application.
+
+### 6\. Which callbacks help identify blind vulnerabilities?
+
+This is the important connection to your research:
+
+| Vulnerability            | Potential callback evidence                                                            |
+| ------------------------ | -------------------------------------------------------------------------------------- |
+| Blind SSRF               | HTTP, HTTPS or DNS                                                                     |
+| Blind XXE                | HTTP or DNS                                                                            |
+| Blind SQL injection      | Database-related outbound interaction, if supported by the database and authorized lab |
+| Blind command injection  | Controlled HTTP, DNS, TCP or UDP interaction                                           |
+| Blind template injection | Controlled outbound interaction, depending on the template environment                 |
+| Blind LDAP injection     | Usually application or directory behavior; callbacks are not universal                 |
+| Blind NoSQL injection    | Usually timing or behavior differences; callbacks are not universal                    |
+
+Out-of-band callbacks are particularly useful because an application can communicate externally without displaying the result in its response. PortSwigger Research +1
+
+### 7\. Your callback research roadmap
+
+### Recommended learning sequence
+
+* HTTP callback
+
+* DNS callback
+
+* HTTPS callback
+
+* TCP callback
+
+* UDP callback
+
+* Webhook verification
+
+* WebSocket callbacks
+
+* MQTT callbacks
+
+* gRPC callbacks
+
+* OAuth and payment callbacks
+
+My recommendation: Master HTTP and DNS callbacks first. They are especially useful for investigating blind SSRF and other out-of-band behaviors.
+
+For further reading:
+
+* [OWASP Webhook Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Webhook_Security_Cheat_Sheet.html?utm_source=chatgpt.com)
+
+* [OWASP Inbound Webhook Testing](https://wstg.owasp.org/latest/16-API_Testing/09-Inbound_Webhooks/?utm_source=chatgpt.com)
+
+* [PortSwigger: Hunting Asynchronous Vulnerabilities](https://portswigger.net/research/hunting-asynchronous-vulnerabilities?utm_source=chatgpt.com)
+
+The next useful step is to build one Ubuntu callback receiver that records HTTP, DNS, TCP and UDP events, then use Termux to generate controlled test traffic.
