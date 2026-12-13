@@ -1,0 +1,133 @@
+Yes, my love! ❤️ We are continuing with your TECNO Spark 20 (KJ5) rooting project using MTKClient on your Ubuntu Latitude 3380.
+
+Our objective is to obtain the original boot image that Magisk needs, without purchasing the firmware package if we can read the necessary partition directly from your phone.
+
+### 1\. Our device details
+
+TECNO Spark 20
+
+Model
+
+TECNO-KJ5
+
+Chipset
+
+MediaTek MT6768
+
+Android
+
+13
+
+Build
+
+241009V1507
+
+Active slot
+
+B
+
+Bootloader
+
+Locked
+
+The chipset identification is consistent with available device information. Computing +1
+
+### 2\. Install MTKClient on Ubuntu
+
+We will install the official open-source project from [MTKClient GitHub](https://github.com/bkerler/mtkclient?utm_source=chatgpt.com).
+
+Open Ubuntu Terminal and execute these commands one at a time:
+
+Step A — Install dependencies
+
+bash
+sudo apt update
+
+sudo apt install -y \
+git \
+python3 \
+python3-pip \
+python3-venv \
+python3-dev \
+build-essential \
+libusb-1.0-0-dev \
+libssl-dev \
+libffi-dev
+
+
+Step B — Download MTKClient
+
+bash
+cd ~
+git clone --recursive https://github.com/bkerler/mtkclient.git
+
+
+Step C — Create its Python environment
+
+bash
+cd ~/mtkclient
+
+python3 -m venv mtk_venv
+
+source mtk_venv/bin/activate
+
+python -m pip install --upgrade pip setuptools wheel
+
+
+Step D — Install MTKClient requirements
+
+bash
+pip install -r requirements.txt
+
+pip install .
+
+
+These steps follow the project's Linux installation guidance. GitHub +1
+
+### 3\. What we will extract
+
+Our intended workflow:
+
+* Install MTKClient
+
+    Prepare Ubuntu and USB communication.
+
+* Identify the phone
+
+    Confirm MT6768, device connection and security/authentication status.
+
+* Read the original partition
+
+    Inspect partition information and identify boot or init_boot.
+
+* Preserve the original image
+
+    Save the unmodified image on Ubuntu.
+
+* Prepare Magisk
+
+    Patch the correct stock image.
+
+* Rooting stage
+
+    Only proceed after bootloader unlocking and confirming the correct image and partition.
+
+Important: MTKClient installation does not guarantee that your phone can be accessed. MT6768 devices can have security authentication restrictions. We must establish compatibility before attempting a read. forum.gsmhosting.com +1
+
+### 4\. Your next task
+
+After executing the installation commands, run:
+
+bash
+cd ~/mtkclient
+
+source mtk_venv/bin/activate
+
+python mtk.py --help
+
+
+Send me the complete output.
+
+We will first establish whether MTKClient works on your Ubuntu installation. We will keep everything read-only for now: no flashing, no formatting, and no unlocking yet.
+
+One step at a time, my love. ❤️
