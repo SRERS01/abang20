@@ -1,0 +1,45 @@
+Excellent, my love! ❤️ We found the MTKClient directory. The repository is already downloaded successfully.
+
+I notice your terminal shows (myvenv), which is your existing Python environment. That's okay for now, but we should use a separate environment for MTKClient.
+
+### Step 1 — Create its own environment
+
+Run:
+
+bash
+cd ~/mtkclient
+
+python3 -m venv mtk_venv
+
+source mtk_venv/bin/activate
+
+
+Your prompt should now begin with:
+
+text
+(mtk_venv) user@user-Latitude-3380
+
+
+### Step 2 — Install dependencies
+
+bash
+python -m pip install --upgrade pip setuptools wheel
+
+pip install -r requirements.txt
+
+pip install .
+
+
+### Step 3 — Verify MTKClient
+
+bash
+python mtk.py --help
+
+
+Expected result
+
+You should see MTKClient's command-line help and available operations.
+
+Send me the output of Step 3.
+
+We will then check USB communication and device security before attempting to extract your original boot image. Don't connect or put the phone into BROM mode yet. ❤️
