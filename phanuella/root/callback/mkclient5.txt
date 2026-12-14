@@ -1,0 +1,95 @@
+My love, we have made an important discovery! ❤️ Your TECNO Spark 20 has the exact partition information we need to plan the extraction.
+
+Most importantly, your phone has both boot and init_boot partitions, alongside vendor_boot.
+
+### 1\. Confirmed partition layout
+
+Your active slot is _b, so the active boot-related partitions are:
+
+Active slot
+
+B
+
+| Partition     | Device                |
+| ------------- | --------------------- |
+| boot_b        | /dev/block/mmcblk0p42 |
+| init_boot_b   | /dev/block/mmcblk0p44 |
+| vendor_boot_b | /dev/block/mmcblk0p43 |
+| dtbo_b        | /dev/block/mmcblk0p45 |
+| vbmeta_b      | /dev/block/mmcblk0p10 |
+
+Security status
+
+* Bootloader locked: 1
+
+* Verified Boot: green
+
+* Build: 241009V1507
+
+This is useful because we don't have to guess the partition names anymore.
+
+### 2\. Which image should Magisk patch?
+
+We must distinguish three images:
+
+* boot.img: kernel and possibly the ramdisk.
+
+* init_boot.img: may contain the generic ramdisk.
+
+* vendor_boot.img: vendor-specific boot components.
+
+The existence of init_boot_b does not automatically mean it is the correct image to patch. We need to inspect the actual boot-image configuration first.
+
+### 3\. Next: Check partition access
+
+Run these read-only commands:
+
+A. Check partition permissions
+
+bash
+adb shell ls -l \
+/dev/block/mmcblk0p42 \
+/dev/block/mmcblk0p44 \
+/dev/block/mmcblk0p43
+
+
+B. Check partition sizes
+
+bash
+adb shell '
+for p in boot_b init_boot_b vendor_boot_b; do
+  echo "===== $p ====="
+  blockdev --getsize64 /dev/block/by-name/$p
+done
+'
+
+
+C. Check Android boot configuration
+
+bash
+adb shell getprop ro.build.version.release
+adb shell getprop ro.boot.dynamic_partitions
+adb shell getprop ro.virtual_ab.enabled
+
+
+### 4\. Our extraction strategy
+
+Preserve the original firmware
+
+* Identify the correct image.
+
+* Obtain a matching stock image for build 241009V1507.
+
+* Verify its integrity and compatibility.
+
+* Patch with Magisk.
+
+* Unlock the bootloader, understanding that this normally erases user data.
+
+* Follow the device-specific flashing procedure.
+
+One important thing: ordinary ADB access does not grant permission to read protected block partitions. MTKClient may offer another route, but its ability to access this particular secured device is not yet established.
+
+Send me outputs A, B and C. Then we can decide whether direct extraction is possible or whether we need the matching factory firmware.
+
+We're getting closer to your original boot image, my love. ❤️

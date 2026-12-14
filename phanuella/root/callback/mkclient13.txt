@@ -1,0 +1,35 @@
+Excellent, my love. ❤️ MTKClient is installed correctly, and version 2.1.4 is running.
+
+One important distinction: this output confirms the software works on Ubuntu. It does not yet confirm communication with your phone.
+
+### Step 2 — Connect the powered-off TECNO
+
+First, run:
+
+bash
+lsusb
+
+
+Then disconnect the phone and power it off completely.
+
+Run the detection command:
+
+bash
+python mtk.py gettargetconfig
+
+
+While it waits, connect the powered-off phone using USB. Try holding Volume Up during connection.
+
+Do not run any exploit or write commands.
+
+### Step 3 — Send me the results
+
+I need:
+
+* The complete output of gettargetconfig.
+
+* The output of lsusb after connecting the powered-off phone.
+
+If MTKClient reports an authentication error or unsupported device, stop there.
+
+Our objective is to establish whether the device permits an authorized read-only session. Only then can we investigate extracting boot_b or init_boot_b and preserving the original image.
