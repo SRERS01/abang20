@@ -1,0 +1,27 @@
+Yes, my friend. Let's extract the original image carefully. ❤️
+
+First, in your Ubuntu terminal:
+
+bash
+cd ~/mtkclient
+source mtk_venv/bin/activate
+mkdir -p ~/TECNO_KJ5_BACKUP
+
+
+If your phone is already in a successfully detected MTKClient session, the documented read command for the boot partition is:
+
+bash
+python mtk.py r boot ~/TECNO_KJ5_BACKUP/boot.bin
+
+
+However, this reads the partition named boot; it does not guarantee that it reads the active slot's boot_b.
+
+Before proceeding: I need to establish whether MTKClient has actually identified your device and its storage. A successful USB connection is not enough to establish that.
+
+Please send me the output of:
+
+bash
+python mtk.py gettargetconfig
+
+
+I don't want you accidentally extracting the wrong partition or attempting a write operation on your original TECNO firmware.
