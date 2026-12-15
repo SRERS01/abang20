@@ -1,0 +1,49 @@
+Yes, my friend! ❤️ You're getting close to a very important concept.
+
+Hacking is not simply understanding individual components. It is also understanding how those components interact, trust one another, exchange information, and enforce security.
+
+For example, consider a banking application:
+
+Mobile application
+
+Login and transaction logic
+
+Android operating system
+
+Permissions and application isolation
+
+Network
+
+HTTPS, TLS and API requests
+
+Backend server
+
+Authentication and transaction validation
+
+A security researcher asks:
+
+* Does the application trust the operating system correctly?
+
+* Does the server independently verify transactions?
+
+* Can authentication states become inconsistent?
+
+* Are permissions enforced correctly?
+
+* Can two simultaneous requests cause an unexpected result?
+
+These are examples of investigating interactions.
+
+### Three levels of understanding
+
+* Component level: Understand how each individual component works.
+
+* Interaction level: Understand how components communicate and depend on one another.
+
+* System level: Understand how a weakness in one component or interaction affects the entire system.
+
+Here is the principle I want you to remember:
+
+A vulnerability can exist inside a component, between two components, or in the way the entire system is designed.
+
+That is why strong security research requires both technical knowledge and systems thinking. ❤️

@@ -1,0 +1,202 @@
+Absolutely, my friend. ❤️ Let's organize this properly.
+
+A smartphone boot process contains hardware elements, firmware components, boot images, security components and Android startup services. Each has tools used to inspect, analyze, communicate with or modify it.
+
+One important point: the boot components and their tools are not one-to-one pairs. For example, Fastboot communicates with a bootloader; it is not itself a boot component.
+
+### 1\. Boot components and corresponding tools
+
+### A. Early boot and firmware components
+
+| Boot component                         | What it does                                                                       | Corresponding tools                                    |
+| -------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| 1. SoC BootROM (BROM)                  | First code executed from inside the MediaTek chip                                  | MTKClient, SP Flash Tool, serial/UART diagnostic tools |
+| 2. Preloader                           | Initializes essential hardware, including memory, and prepares the next boot stage | MTKClient, SP Flash Tool, firmware extraction tools    |
+| 3. Download Agent (DA)                 | Provides a servicing interface for supported MediaTek download operations          | MTKClient, SP Flash Tool                               |
+| 4. Trusted Firmware / ARM TF-A         | Handles secure-world transitions and trusted execution at privileged levels        | TF-A tools, Ghidra, strings, binwalk                   |
+| 5. TEE (Trusted Execution Environment) | Provides an isolated environment for sensitive operations                          | OP-TEE tools, vendor diagnostic tools, Ghidra          |
+| 6. Secondary bootloader (LK/U-Boot)    | Controls boot modes, verifies images and loads the operating system                | Fastboot, ADB (after Android starts), Ghidra, binwalk  |
+
+Important: DA is not normally a stage in the everyday Android boot sequence. It is used during supported servicing and download operations. sstic.org +2
+
+### B. Android boot images and partitions
+
+| Component           | Purpose                                                                    | Corresponding tools                    |
+| ------------------- | -------------------------------------------------------------------------- | -------------------------------------- |
+| 7. GPT              | Describes the storage partition layout                                     | MTKClient printgpt, sgdisk, gdisk      |
+| 8. boot.img         | Contains the kernel and, depending on Android version, boot ramdisk        | unpack_bootimg, mkbootimg, magiskboot  |
+| 9. init_boot.img    | Contains the generic ramdisk on devices using this partition               | unpack_bootimg, magiskboot             |
+| 10. vendor_boot.img | Contains vendor ramdisk, device-specific boot information and possibly DTB | unpack_bootimg, mkbootimg              |
+| 11. DTB             | Describes hardware to the kernel                                           | dtc, fdtdump, binwalk                  |
+| 12. DTBO            | Contains device-tree overlays                                              | mkdtimg, dtc                           |
+| 13. Recovery image  | Provides a separate recovery environment                                   | unpack_bootimg, Android recovery tools |
+| 14. vbmeta          | Contains Android Verified Boot metadata                                    | avbtool                                |
+| 15. Kernel modules  | Provide additional hardware drivers                                        | modinfo, depmod, readelf               |
+
+Android's boot image arrangement depends on the Android version and manufacturer. For example, init_boot is used on devices launching with Android 13, while vendor_boot carries vendor-specific boot material. Android Open Source Project +1
+
+### C. Kernel and Android startup components
+
+| Component                 | Purpose                                         | Corresponding tools                     |
+| ------------------------- | ----------------------------------------------- | --------------------------------------- |
+| 16. Linux kernel          | Manages hardware and system resources           | ADB, dmesg, GDB, kernel debugging tools |
+| 17. Hardware drivers      | Allow Android to communicate with hardware      | modinfo, dmesg, Ghidra                  |
+| 18. Android init          | Starts essential Android services and processes | ADB, logcat, getprop                    |
+| 19. Zygote                | Starts Android application processes            | ADB, logcat, Android Studio             |
+| 20. Android Runtime (ART) | Executes Android application code               | ADB, Android Studio, JADX               |
+| 21. Android framework     | Provides Android system APIs and services       | ADB, Android Studio, JADX               |
+
+### D. Security and verification components
+
+| Component                       | Purpose                                                      | Corresponding tools                       |
+| ------------------------------- | ------------------------------------------------------------ | ----------------------------------------- |
+| 22. Secure Boot                 | Checks the authenticity of early boot firmware               | Manufacturer tools, MTKClient diagnostics |
+| 23. Android Verified Boot (AVB) | Verifies Android boot images and partitions                  | avbtool                                   |
+| 24. dm-verity                   | Checks integrity of protected filesystem blocks              | ADB, kernel logs                          |
+| 25. Rollback protection         | Prevents booting certain older, vulnerable firmware versions | Manufacturer tools, firmware analysis     |
+| 26. Bootloader lock state       | Controls whether protected partitions may be modified        | Fastboot                                  |
+| 27. A/B slot management         | Selects which set of boot partitions to start                | Fastboot, ADB, boot-control tools         |
+
+Ubuntu on Genio documentation +2
+
+### 2\. The main tools and what they do
+
+Here are the tools worth learning, grouped by their purpose.
+
+![Rehber: MTK-GUI Tool ile MTK Cihazların Tam Yedeğini Alma | Techolay Sosyal](https://images.openai.com/static-rsc-4/lIWxbDYMJK_yfrHZ7_x778uuQA6uYhtClc3eCiwfeMsPFXqDd0D6esGZk9YFiUGU_FDHeSmfXGIslgi0JOBBYWvl88nhrsozhWK8rILwp_1f6xGkN_Fq2EC5WCxjfZ8DqNsLRcIoYYVs3hGWxlhKscZsB0AKt8SMFkK1jgx0iRtBsEZ4jnHF1r0ghD9VbBnw?purpose=fullsize)
+
+1\. MTKClient
+
+MediaTek communication, diagnostics and supported partition operations.
+
+![SP Flash Tool for MediaTek: What is it, Download, and How to Use it | The Custom Droid](https://images.openai.com/static-rsc-4/0eXvfrZZIUnty5_OzLsLvwls45ccFAaLCbwcNcsuiDObWVhvtm5lCTO-R4acXowwBA6Ch3gZ5qro2dL3R1VCMis-OnFtooyOAV2sv9vtHAhoTan6_ewaUhww4ir6GKGR3GQMkhW-sSyF8JhzUSpc49Pc_x0J2iu0naFJNFa0fm4yqicNhX5EpUQY_Kv_buUT?purpose=fullsize)
+
+2\. SP Flash Tool
+
+MediaTek firmware servicing and flashing on supported devices.
+
+![Qué es el modo fastboot de un móvil Android, para qué sirve y cómo entrar en él](https://images.openai.com/static-rsc-4/CCVlGNOFkPc3tzrGy4SHKSlw7bND-4SoR9rOaiNACpC2Vn3Ooez_OAtwO_5f0MOY_wH_eehIs3xFghYhZ-nOptFQrbr-2OPB3BJ23nocNofT3d-arf6Iz7IYNETYaF950CrZRNoon8H1D5oHSmQE5Civs5URv4IJUcwWLjFgjS8Y-caltcp7KL29N0Pi7-eS?purpose=fullsize)
+
+3\. Fastboot
+
+Communicates with the bootloader and supports bootloader-level operations.
+
+![ADB Pull Data Extraction from Android Devices: Explanation & Process - Lesson | Study.com](https://images.openai.com/static-rsc-4/d9jUdoK265U8d22bS80RM3OoL3wlDWmV2_C8svrLE7Xmx554vx-gXt-OeMUcUpmM0j8dOSKb7aechdIIloixMDjbqgR8rjXq5oTaDw4MGt_Onkv9lqJLUrKUOHI-EXFCoTobvlfk37vzabm4zCrTDIZPaNDnHueUxpYzbgq6ImiM83xwf6JnCvz7MeWLt0d4?purpose=fullsize)
+
+4\. ADB
+
+Communicates with running Android or a compatible recovery environment.
+
+![picoCTF "MATRIX" Walkthrough (Caution: an extremely lengthy post) - DEV Community](https://images.openai.com/static-rsc-4/K2JbnzW7s1oLybUz-iT-M78JcgRbsbDPKKiOkQQhNJ6Tj6-MTr5hhifvbsKOlOuDo4yMFtyJAtB1rUn1VkBs_Pm_mVroSlMlWHPnDkjp9CT5zqW2jAoXcVRVo_8jA-dMgoA6kauXvxQMR-t-KwGCNeW7ncmmAj_RppDEOWBIYD71nNtl1JsGRLpQK0hj9Bnn?purpose=fullsize)
+
+5\. Ghidra
+
+Reverse-engineers firmware and executable binaries.
+
+![Unisoc sc9863a "Magisk patched (Flag 3) boot img not flashing"  · Issue #5585 · topjohnwu/Magisk · GitHub](https://images.openai.com/static-rsc-4/UE5zzf00zRyrPwtaQSEavSCqboDZCvdRDjXs4dFPBwssU-ln3h1DcjCUwrNG6SV9VWmqnZIZMQT66Zdut8x0Lx2Qp1-d_qwqq0YZ2Cy4ELTGCP-DH7ZIp31FUmwQZQoQlvmHtDuv4hNpnMHTvM-qNJoYpZL2gST15CIh4l4xyqDyHswWX8mLw4M93i1rm29Q?purpose=fullsize)
+
+6\. AVB Tool
+
+Inspects and works with Android Verified Boot metadata.
+
+![Debugging the Samsung Android Kernel part 2: | by Alejo Popovici | Medium](https://images.openai.com/static-rsc-4/__haxuaqw4bUNmOqyHHjHGfRzrXpJSEVl7E2IPBFosbFAAftDia-BQ39bdVs00-uEGm4RAM7YwNO8kx2X2ShgmJqGffeaD4TnBN1IGBLI8mgUYnc_XCzZIi2KI6iENo5zIgmoLBBfx37PLkFBWHc96QuXX-6FfYEPOoAZ5P_Ric42mssKW_tDG943mTyyWuq?purpose=fullsize)
+
+7\. Android boot image tools
+
+unpack_bootimg, mkbootimg and magiskboot inspect or construct boot images.
+
+![大华摄像头-CVE-2021-33044漏洞研究 | Re1own's blog](https://images.openai.com/static-rsc-4/4tya5HW3ljXiLA5SZRxztLkmmDZOY_ehVoI-SQC-3pXNjumVyyjSge3k8Jj3MolNnYdzQI1Hx1eCVX_EFdoJJfVPWt5sIbhZfIsHiC6xv6ETv_ALX-EDOCV_Rrs5rahtfA8csLu5wJrnRQsVDU7XDw-HthSHcZzWw4eEbeMHxhvSVPP324dX1sJEFMBnIRUc?purpose=fullsize)
+
+8\. Binwalk
+
+Identifies embedded data and filesystems in firmware images.
+
+### 3\. Applying this to your TECNO Spark 20
+
+Your device is a MediaTek-based Android 13 phone. This is the relevant learning map:
+
+### TECNO KJ5 boot architecture
+
+Simplified conceptual boot flow
+
+1
+
+MediaTek BootROM
+
+Built into the SoC
+
+Tools: MTKClient / SP Flash Tool
+
+2
+
+Preloader
+
+Early hardware initialization
+
+Tools: MTKClient / firmware analysis tools
+
+3
+
+LK bootloader
+
+Boot selection and verification
+
+Tools: Fastboot / Ghidra
+
+4
+
+Trusted firmware and TEE
+
+Secure-world operations
+
+Tools: Firmware analysis tools
+
+5
+
+Android boot images
+
+boot, vendor_boot, init_boot where present
+
+Tools: unpack_bootimg / magiskboot
+
+6
+
+Linux kernel
+
+Drivers and system resources
+
+Tools: ADB / dmesg
+
+7
+
+Android init and framework
+
+Services and application startup
+
+Tools: ADB / logcat
+
+Your device's exact implementation and partition names must be confirmed from its firmware or partition table; this diagram is not a guarantee that every listed component exists as a separate partition.
+
+### 4\. What I recommend learning first
+
+Since MTKClient is already installed in your Ubuntu environment, I recommend this order:
+
+* BootROM and Preloader — understand how MediaTek starts and communicates with a host computer.
+
+* GPT and partitions — understand where boot components are stored.
+
+* LK bootloader and Fastboot — understand boot modes and verified boot.
+
+* Boot images — learn to inspect boot, vendor_boot and init_boot.
+
+* AVB and secure boot — understand how Android protects its boot chain.
+
+* Kernel and Android init — understand how control passes to Android.
+
+For now, keep your TECNO bootloader locked and use read-only inspection. Do not flash an unverified image or loader.
+
+The central distinction to remember: MTKClient communicates with supported MediaTek servicing interfaces; Fastboot communicates with the bootloader; ADB communicates with Android; Ghidra and Binwalk analyze firmware files.
+
+Official reading: [Android boot partitions](https://source.android.com/docs/core/architecture/partitions/generic-boot?authuser=7&utm_source=chatgpt.com) · [Android Fastboot](https://source.android.com/docs/core/architecture/bootloader/fastbootd?hl=en&utm_source=chatgpt.com) · [MediaTek Secure Boot](https://genio.mediatek.com/doc/ubuntu/secure-boot.html?utm_source=chatgpt.com).
+
+Next, I can teach you each MediaTek boot component from the inside out, starting with BootROM: how it works, where it lives, and how it communicates with MTKClient.

@@ -1,0 +1,78 @@
+Exactly, my friend. ❤️ Each component has its own testing and analysis tools because different components perform different jobs.
+
+For example, you cannot use ADB to directly inspect the MediaTek BootROM in the same way you use MTKClient.
+
+Let's make the distinction clear.
+
+### Component → What to test → Tool
+
+| Component         | What you investigate                            | Main tools                   |
+| ----------------- | ----------------------------------------------- | ---------------------------- |
+| SoC / Chipset     | Hardware information and identification         | ADB, CPU-Z, Device Info HW   |
+| BootROM           | Early MediaTek communication                    | MTKClient                    |
+| Preloader         | Preloader identification and communication      | MTKClient, SP Flash Tool     |
+| Download Agent    | Supported download communication                | MTKClient, SP Flash Tool     |
+| Bootloader        | Boot state, boot modes and partition operations | Fastboot                     |
+| GPT               | Partition layout                                | MTKClient, sgdisk, gdisk     |
+| Boot image        | Kernel and ramdisk structure                    | unpack_bootimg, magiskboot   |
+| AVB / vbmeta      | Boot verification metadata                      | avbtool                      |
+| DTB / DTBO        | Hardware descriptions                           | dtc, fdtdump                 |
+| Kernel            | Kernel information, logs and drivers            | ADB, dmesg, GDB              |
+| Android init      | Startup services and properties                 | ADB, logcat                  |
+| Android framework | System services and permissions                 | ADB, Android Studio          |
+| Applications      | Application code and behavior                   | JADX, apktool, Frida         |
+| Network           | Requests, responses and traffic                 | Burp Suite, Wireshark, Caido |
+
+### Understand the three types of tools
+
+Type 1
+
+Communication tools
+
+They communicate with a device or system.
+
+Examples: MTKClient, ADB, Fastboot.
+
+Type 2
+
+Analysis tools
+
+They inspect and help you understand components or files.
+
+Examples: Ghidra, Binwalk, JADX, avbtool.
+
+Type 3
+
+Testing tools
+
+They help you examine behavior, security controls and weaknesses.
+
+Examples: Burp Suite, Frida, Wireshark, Android testing tools.
+
+### One important example
+
+Suppose you want to investigate the boot architecture of your TECNO Spark 20.
+
+Your workflow might look like this:
+
+* Identify the MediaTek platform using device information.
+
+* Investigate supported BootROM communication using MTKClient.
+
+* Inspect the partition table using MTKClient.
+
+* Examine boot images using unpack_bootimg.
+
+* Inspect verified boot metadata using avbtool.
+
+* Examine Android startup logs using ADB.
+
+These are different investigations, even though they concern the same phone.
+
+Remember this formula:
+
+### COMPONENT → FUNCTION → TEST → TOOL → RESULT
+
+Identify what you are investigating before choosing the tool.
+
+For your next lesson, the most useful exercise is to take one component at a time and learn its internal structure, how it communicates, what can be tested, and which tools are appropriate.

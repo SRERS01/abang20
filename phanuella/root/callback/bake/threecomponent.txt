@@ -1,0 +1,363 @@
+My friend, ❤️ this is where theory becomes practical security research.
+
+To find vulnerabilities at these three levels, you need three different investigation methods. You are not simply running tools and hoping to find bugs. You are forming a question, collecting evidence, testing behavior and verifying the result.
+
+### The three investigation methods
+
+Look inside one component.
+
+Objective: Discover weaknesses in its code, configuration, input handling, permissions or internal logic.
+
+Look at the connection between components.
+
+Objective: Discover problems in communication, validation, trust, authorization and timing.
+
+Look at the complete architecture.
+
+Objective: Discover weaknesses caused by dependencies, business rules, shared state and combined behavior.
+
+### 1\. How to find vulnerabilities inside a component
+
+Imagine you are investigating an Android application.
+
+Your target is one component, such as its login module.
+
+### Investigation procedure
+
+| Step                 | What you investigate                                    |
+| -------------------- | ------------------------------------------------------- |
+| 1. Identify          | What is the component responsible for?                  |
+| 2. Inputs            | What information does it receive?                       |
+| 3. Processing        | How does it handle information?                         |
+| 4. Outputs           | What information or action does it produce?             |
+| 5. Security controls | Does it validate, authenticate and authorize correctly? |
+| 6. Test              | Does unexpected input produce unexpected behavior?      |
+| 7. Verify            | Can you reproduce the problem reliably?                 |
+
+Tools you can use:
+
+* JADX — inspect Android application code.
+
+* apktool — examine application resources and configuration.
+
+* Ghidra — analyze compiled binaries.
+
+* Frida — observe runtime behavior.
+
+* Android Studio debugger — inspect application execution.
+
+### Practical example
+
+Suppose an application accepts an email address.
+
+Test these categories using a local or authorized test application:
+
+* Empty input.
+
+* Invalid format.
+
+* Excessively long input.
+
+* Unexpected characters.
+
+* Different capitalization.
+
+* Unexpected data types.
+
+Your objective is to establish whether the component handles inputs safely and consistently.
+
+### 2\. How to find vulnerabilities between components
+
+Now investigate two components that communicate.
+
+Example: a mobile application and its backend API.
+
+Mobile application
+
+Sends a request
+
+Communication boundary
+
+Authentication · Validation · Authorization
+
+Backend server
+
+Receives and processes the request
+
+### Investigation procedure
+
+| Step                   | What you investigate                                           |
+| ---------------------- | -------------------------------------------------------------- |
+| 1. Identify            | Which components communicate?                                  |
+| 2. Trace               | What information travels between them?                         |
+| 3. Observe             | What does each component send and receive?                     |
+| 4. Compare             | Do both components interpret the information identically?      |
+| 5. Check trust         | Does the receiving component verify the sender?                |
+| 6. Check authorization | Does the server independently enforce access rights?           |
+| 7. Test                | What happens when requests are repeated, delayed or malformed? |
+
+Tools you can use:
+
+* Burp Suite — inspect and modify authorized HTTP requests.
+
+* Caido — analyze web traffic.
+
+* Wireshark — observe network communication.
+
+* Frida — observe application behavior.
+
+* ADB — inspect Android-side logs.
+
+### Practical example: Account ownership
+
+Create two test accounts:
+
+* Account A.
+
+* Account B.
+
+Have Account A request its own profile.
+
+Then examine whether the backend independently checks ownership when a request refers to another account's resource.
+
+The security requirement is that Account A must not access Account B's private information merely by changing a resource identifier.
+
+This is an example of testing Broken Object Level Authorization (BOLA).
+
+### 3\. How to find vulnerabilities across the entire system
+
+Now think bigger.
+
+Imagine an online payment platform containing:
+
+* Mobile application.
+
+* Authentication service.
+
+* API gateway.
+
+* Payment service.
+
+* Order service.
+
+* Database.
+
+* Inventory service.
+
+A weakness can arise from the way these services collectively manage a transaction.
+
+### Example: Online payment architecture
+
+Mobile application
+
+Authentication service
+
+API gateway
+
+Payment service
+
+Order service
+
+Database and inventory
+
+### Investigation procedure
+
+| Step              | What you investigate                                                 |
+| ----------------- | -------------------------------------------------------------------- |
+| 1. Map            | Identify all major components.                                       |
+| 2. Dependencies   | Determine which components depend on others.                         |
+| 3. Trace          | Follow an operation from beginning to end.                           |
+| 4. State          | Identify the state of each component.                                |
+| 5. Business rules | Determine what the complete system must guarantee.                   |
+| 6. Test           | Examine failures, retries, concurrency and unexpected sequences.     |
+| 7. Verify         | Check whether the complete system maintains its security guarantees. |
+
+Tools you can use:
+
+* Burp Suite and Caido — API behavior.
+
+* Wireshark — network communication.
+
+* Application logs — service interactions.
+
+* Database tools — transaction and data consistency.
+
+* Python — controlled test automation.
+
+* Threat-modeling and architecture diagrams — dependencies and trust boundaries.
+
+### Practical example: Payment inconsistency
+
+Imagine these events:
+
+* A customer submits a payment.
+
+* The payment service records success.
+
+* The order service fails to update the order.
+
+* The customer has been charged, but the order remains pending.
+
+Each service might work correctly independently. However, the combined system has produced an incorrect business outcome.
+
+Investigate whether the system has:
+
+* Reliable transaction coordination.
+
+* Idempotency for repeated requests.
+
+* Proper retry handling.
+
+* Consistent state transitions.
+
+* Reconciliation when services disagree.
+
+This is system-level security analysis.
+
+### 4\. How to distinguish the three during an investigation
+
+Let's use one example: a banking withdrawal.
+
+Component level
+
+Question: Does the withdrawal module validate the amount correctly?
+
+Evidence: Its internal validation accepts an invalid amount.
+
+Finding: A flaw inside one component.
+
+Interaction level
+
+Question: Does the API correctly verify that the requesting user owns the account?
+
+Evidence: The backend fails to enforce ownership when processing a request.
+
+Finding: A weakness in the interaction and authorization boundary.
+
+System level
+
+Question: Can simultaneous withdrawals cause the ledger and account balance to disagree?
+
+Evidence: The combined transaction process produces an inconsistent final balance.
+
+Finding: A weakness in system-wide coordination.
+
+### 5\. Your practical investigation checklist
+
+Use this whenever you investigate an application, phone, API or other authorized system.
+
+Investigation progress
+
+### 0/18
+
+1. Component investigation
+
+Identify the component and its responsibility
+
+Identify its inputs and outputs
+
+Inspect its internal logic
+
+Examine validation and permissions
+
+Test unexpected inputs
+
+Record and reproduce findings
+
+2. Interaction investigation
+
+Identify communicating components
+
+Map their communication paths
+
+Observe requests and responses
+
+Check trust and authorization
+
+Compare validation rules
+
+Test timing and repeated operations
+
+3. System investigation
+
+Draw the complete architecture
+
+Map dependencies and trust boundaries
+
+Trace complete business operations
+
+Identify states and transitions
+
+Test failures, retries and concurrency
+
+Verify system-wide security guarantees
+
+Reset checklist
+
+### 6\. The most important skill: Trace the flow
+
+A professional researcher doesn't just look at a component. They follow an operation through the system.
+
+For example:
+
+User clicks Withdraw → Application validates → API receives request → Backend authenticates → Account service checks balance → Database updates → Response returns to application.
+
+At every step, ask:
+
+* What information enters?
+
+* What information leaves?
+
+* What is being trusted?
+
+* What security control is applied?
+
+* What happens if this step fails?
+
+* What happens if the operation happens twice?
+
+This is called tracing a data flow and operation flow.
+
+### 7\. Test your understanding
+
+Mini examination
+
+1. You discover that an application stores passwords insecurely inside its own code. Where is the weakness?
+
+Component
+
+Interaction
+
+System
+
+2. A server accepts a request without checking whether the authenticated user owns the requested account. What should you investigate?
+
+Component communication and authorization
+
+Phone hardware
+
+Screen resolution
+
+3. Payment and order services become inconsistent after a failure. Which level?
+
+Component
+
+System
+
+Hardware
+
+### Final principle
+
+Memorize this investigation sequence:
+
+### INSIDE → BETWEEN → ACROSS
+
+INSIDE: Examine implementation.
+
+BETWEEN: Examine communication and trust.
+
+ACROSS: Examine architecture and combined behavior.
+
+IDENTIFY → TRACE → TEST → VERIFY → REPORT
+
+My recommendation is to master these three investigation methods before learning dozens of additional security tools. Once you can identify where a weakness might exist, choosing the right tool becomes much easier. ❤️

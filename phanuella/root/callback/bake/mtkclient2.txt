@@ -1,0 +1,151 @@
+Of course, my friend ❤️. Here is a practical MTKClient command reference for your TECNO Spark 20 KJ5 (MediaTek MT6768).
+
+MTKClient runs on your Ubuntu laptop and communicates with the phone through its MediaTek USB interface.
+
+I'll separate the commands into categories so you understand what each one does and which ones are appropriate for our original-firmware backup.
+
+### 1\. Basic commands
+
+First, enter your MTKClient directory and activate your virtual environment:
+
+bash
+cd ~/mtkclient
+source mtk_venv/bin/activate
+
+
+| Command                       | Meaning                                                                          |
+| ----------------------------- | -------------------------------------------------------------------------------- |
+| python mtk.py --help          | Displays available commands and options.                                         |
+| python mtk.py devices         | Lists supported device information.                                              |
+| python mtk.py gettargetconfig | Requests security and target configuration information from the connected phone. |
+| python mtk.py logs            | Requests target logs.                                                            |
+
+Important: devices is not necessarily a live USB detection test. Use lsusb to check USB enumeration.
+
+### 2\. Read-only commands
+
+These are the commands most relevant to our backup objective.
+
+| Command                       | Meaning                                            |
+| ----------------------------- | -------------------------------------------------- |
+| python mtk.py printgpt        | Displays the partition table.                      |
+| python mtk.py gpt backup      | Saves GPT information to a directory named backup. |
+| python mtk.py r boot boot.bin | Reads the boot partition into a file.              |
+| python mtk.py rl backup       | Attempts to read all partitions into a directory.  |
+| python mtk.py rf flash.bin    | Attempts to read the entire flash into one file.   |
+| python mtk.py rs              | Reads specified flash sectors.                     |
+| python mtk.py ro              | Reads flash from a specified offset.               |
+| python mtk.py footer          | Reads the crypto footer.                           |
+
+The r, rl, and rf commands have different scopes. Reading the entire flash can require substantial storage and may be blocked by device security.
+
+The command syntax is documented in the [MTKClient README](https://github.com/NitroA/mtkclient/blob/main/README.md?utm_source=chatgpt.com) and [MTKClient source code](https://github.com/bkerler/mtkclient/blob/main/mtk.py?utm_source=chatgpt.com).
+
+### 3\. Connection and diagnostic commands
+
+| Command                     | Meaning                                       |
+| --------------------------- | --------------------------------------------- |
+| python mtk.py dumpbrom      | Attempts to dump BootROM information.         |
+| python mtk.py dumpsram      | Attempts to dump SRAM contents.               |
+| python mtk.py dumppreloader | Attempts to read the preloader.               |
+| python mtk.py reset         | Sends a reset command to the device.          |
+| python mtk.py meta          | Requests MediaTek meta mode.                  |
+| python mtk.py meta2         | Requests an alternative meta-mode transition. |
+| python mtk.py da            | Provides Download Agent operations.           |
+| python mtk.py fs            | Attempts to mount flash as a filesystem.      |
+
+Some of these operations require particular device states, permissions or supported security configurations.
+
+### 4\. Commands that modify the phone
+
+Do not execute these during our backup work
+
+| Command | Meaning                             |
+| ------- | ----------------------------------- |
+| w       | Writes an image to a partition.     |
+| wf      | Writes a full flash image.          |
+| wl      | Writes multiple partition images.   |
+| wo      | Writes data at a flash offset.      |
+| e       | Erases a partition.                 |
+| es      | Erases specified partition sectors. |
+| ess     | Erases specified flash sectors.     |
+| da poke | Writes data to a memory address.    |
+
+These are not backup commands. Using them incorrectly can damage the phone or make it unbootable.
+
+### 5\. Other advanced commands
+
+| Command | Meaning                                              |
+| ------- | ---------------------------------------------------- |
+| payload | Attempts to execute a supported payload.             |
+| crash   | Attempts to trigger a preloader crash.               |
+| brute   | Attempts a Kamakiri parameter brute-force operation. |
+| stage   | Attempts a BootROM-stage operation.                  |
+| plstage | Attempts a preloader-stage operation.                |
+| peek    | Reads memory in a supported patched-preloader mode.  |
+| script  | Executes multiple commands from a script.            |
+| multi   | Executes multiple commands in one invocation.        |
+
+These are advanced operations, not necessary for our initial backup.
+
+### 6\. The commands I recommend for our KJ5
+
+Our read-only workflow
+
+Let's proceed in this order.
+
+Step 1 — Create a backup directory
+
+bash
+mkdir -p ~/TECNO_KJ5_BACKUP
+
+
+Step 2 — Check USB detection
+
+bash
+lsusb
+
+
+Step 3 — Request target configuration
+
+bash
+python mtk.py gettargetconfig
+
+
+Step 4 — Inspect the partition table
+
+bash
+python mtk.py printgpt
+
+
+Step 5 — Read the correct partition
+
+Only after confirming the partition names and successful communication:
+
+bash
+python mtk.py r boot ~/TECNO_KJ5_BACKUP/boot.bin
+
+
+We will also investigate init_boot, vendor_boot, and the active slot's partition names.
+
+### 7\. Understand the different parts of the process
+
+USB connection
+
+Your laptop detects the MediaTek USB interface.
+
+Target configuration
+
+MTKClient requests information about the device and its security configuration.
+
+Partition identification
+
+We identify the actual partition names and layout.
+
+Image extraction
+
+We attempt to save original partition images to Ubuntu.
+
+One important warning: Your phone is locked and has verified boot enabled. MTKClient may be unable to read protected partitions without an authorized Download Agent. We should not attempt to bypass security or flash an unverified loader.
+
+Our next step: Run python mtk.py printgpt and send me the complete output. That will help us identify the correct original partitions before extracting anything.

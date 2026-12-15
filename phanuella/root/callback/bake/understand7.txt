@@ -1,0 +1,123 @@
+My friend, ❤️ when you hold any smartphone, the first thing that should come into your mind is:
+
+"What is the architecture of this device, and how do its components communicate?"
+
+Don't start by thinking about tools or commands. Start by identifying the device and understanding its system.
+
+### Your 7-point smartphone investigation mindset
+
+* 1\. Identify the device
+
+    * Manufacturer and model
+
+    * Android or iOS
+
+    * Operating system version
+
+    * Build number
+
+* 2\. Identify the hardware
+
+    * MediaTek, Qualcomm, Samsung Exynos or Apple Silicon?
+
+    * Which SoC?
+
+    * How much RAM?
+
+    * What storage technology?
+
+* 3\. Understand the boot architecture
+
+    * BootROM
+
+    * Preloader, if applicable
+
+    * Bootloader
+
+    * Verified Boot
+
+    * Boot images
+
+* 4\. Understand the kernel
+
+    * Linux or another kernel?
+
+    * Hardware drivers
+
+    * Memory management
+
+    * Privileges
+
+* 5\. Understand the operating system
+
+    * System services
+
+    * Permissions
+
+    * User accounts
+
+    * Security boundaries
+
+* 6\. Understand applications
+
+    * Application logic
+
+    * Authentication
+
+    * Local storage
+
+    * API communication
+
+* 7\. Understand the network
+
+    * Wi-Fi and mobile data
+
+    * DNS
+
+    * HTTP/HTTPS
+
+    * TLS
+
+    * WebSockets
+
+    * Backend servers
+
+### The professional's first questions
+
+Whenever you hold a phone, train your mind to ask:
+
+* What hardware is inside?
+
+* What firmware starts the device?
+
+* What operating system is running?
+
+* What security mechanisms protect it?
+
+* How do applications communicate with the system?
+
+* How does the device communicate with external servers?
+
+* Where could a security weakness exist, and how can I test it with authorization?
+
+### Apply this to your TECNO Spark 20
+
+![Смартфон TECNO Spark 20 (KJ5N) 8/256GB Gravity Black Гарантия низких цен! Большой ассортимент смартфонов, асксессуаров, детских игрушек, автотехники. Скидки. Акции. Самовывоз. Доставка. Trade-in](https://images.openai.com/static-rsc-4/c-nV6f2UGSK3LiBi3LmAllrwnBaG3viBVqmg-jzMbB8dqNNKGoh_0plQvxcFy9bslr8hJ5vLfIYjBKWOIhfinta_oMxZWO4dfYrxNnK3wjikK6POe18JiSVsjzj3vR3rfS76ccG5OZRiQbekwupLkLJ5YjjXhr_nDcu6yroV79yDgPsIGe5pYAzyt1SpRvRR?purpose=fullsize)
+
+Your investigation begins here.
+
+* Model: TECNO KJ5
+
+* SoC platform: MediaTek MT6768
+
+* OS: Android 13
+
+* Build: 241009V1507
+
+* Bootloader: Locked
+
+One final principle I want you to remember:
+
+A tool tells you how to investigate. Architecture tells you what to investigate.
+
+Become someone who understands the system before choosing the tool. That is how you develop into a strong security researcher. ❤️

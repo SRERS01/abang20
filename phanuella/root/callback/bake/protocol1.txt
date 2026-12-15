@@ -1,0 +1,332 @@
+Network communication protocols are the rules that allow computers, smartphones, servers, applications, and network devices to communicate and exchange information.
+
+For cybersecurity and bug bounty research, you should understand them in layers, from the physical network connection to application-level communication.
+
+There are hundreds of protocols and protocol variants. Below is a structured map of the major protocols.
+
+### 1\. Physical and data-link protocols
+
+These handle communication over physical or wireless networks.
+
+| Protocol / Technology | Main purpose                          |
+| --------------------- | ------------------------------------- |
+| Ethernet (IEEE 802.3) | Wired network communication           |
+| Wi-Fi (IEEE 802.11)   | Wireless network communication        |
+| Bluetooth             | Short-range wireless communication    |
+| BLE                   | Low-energy Bluetooth communication    |
+| NFC                   | Very short-range communication        |
+| ARP                   | Maps IPv4 addresses to MAC addresses  |
+| RARP                  | Reverse address resolution (legacy)   |
+| PPP                   | Point-to-point communication          |
+| PPPoE                 | PPP over Ethernet                     |
+| VLAN (802.1Q)         | Network segmentation                  |
+| STP                   | Prevents switching loops              |
+| LLDP                  | Discovers neighboring network devices |
+| MACsec                | Ethernet link encryption              |
+
+### 2\. Internet and network-layer protocols
+
+These handle addressing, routing and delivery of packets.
+
+| Protocol | Main purpose                            |
+| -------- | --------------------------------------- |
+| IPv4     | Internet addressing                     |
+| IPv6     | Next-generation IP addressing           |
+| ICMP     | Network error reporting and diagnostics |
+| ICMPv6   | IPv6 diagnostics                        |
+| IGMP     | IPv4 multicast membership               |
+| MLD      | IPv6 multicast membership               |
+| IPsec    | Network-layer security                  |
+| GRE      | Network tunnelling                      |
+| IP-in-IP | Encapsulates IP packets                 |
+| OSPF     | Internal network routing                |
+| BGP      | Internet route exchange                 |
+| RIP      | Routing information exchange            |
+| IS-IS    | Network routing                         |
+| VRRP     | Router redundancy                       |
+
+### 3\. Transport-layer protocols
+
+These determine how data travels between applications.
+
+| Protocol | Main purpose                                     |
+| -------- | ------------------------------------------------ |
+| TCP      | Reliable, ordered data transmission              |
+| UDP      | Lightweight datagram transmission                |
+| QUIC     | Secure, multiplexed transport over UDP           |
+| SCTP     | Reliable message-oriented transport              |
+| DCCP     | Datagram congestion-controlled transport         |
+| DTP      | Transport mechanisms in specialized environments |
+
+Important distinction:
+
+* TCP: establishes a connection and reliably delivers ordered data.
+
+* UDP: sends datagrams without guaranteeing delivery.
+
+* QUIC: provides secure, reliable streams with features such as connection migration.
+
+### 4\. Application-layer protocols
+
+These are especially important for web security and bug bounty research.
+
+### A. Web communication
+
+| Protocol                 | Main purpose                         |
+| ------------------------ | ------------------------------------ |
+| HTTP                     | Transfers web requests and responses |
+| HTTPS                    | HTTP protected by TLS                |
+| HTTP/1.0                 | Earlier HTTP version                 |
+| HTTP/1.1                 | Persistent HTTP connections          |
+| HTTP/2                   | Multiplexed HTTP communication       |
+| HTTP/3                   | HTTP over QUIC                       |
+| WebSocket                | Two-way real-time communication      |
+| WebSocket Secure (WSS)   | WebSocket protected by TLS           |
+| WebTransport             | Modern bidirectional web transport   |
+| Server-Sent Events (SSE) | Server-to-client event streaming     |
+| WebDAV                   | Remote web-based file management     |
+| gRPC                     | Remote procedure calls               |
+| SOAP                     | XML-based web services               |
+| XML-RPC                  | Remote procedure calls using XML     |
+
+![WebSocket vs HTTP Comparison for Network Protocols - CEL](https://images.openai.com/static-rsc-4/Zrx0mNfB1wbycgybpkzee2Pnd2vbtCGK941KhdT8rzCY6No3AU1GbjVsvucNkbROr2_YlOXai6XoVszAEixcE2lbWLSUn31BKpewGijbN4BWyGmUeFiPWBY24La6H874gb0DeTvmR22oPXv8bu9eFF2UnLvueUyZLDGUl2O7Fowyv7ESBwKRrLKiWW9wq_aM?purpose=fullsize)
+
+### B. DNS and domain communication
+
+| Protocol | Main purpose                            |
+| -------- | --------------------------------------- |
+| DNS      | Resolves domain names into IP addresses |
+| DoH      | DNS over HTTPS                          |
+| DoT      | DNS over TLS                            |
+| DoQ      | DNS over QUIC                           |
+| mDNS     | Local network name resolution           |
+| LLMNR    | Local link name resolution              |
+| DNSSEC   | DNS data authenticity and integrity     |
+| DDNS     | Dynamic DNS updates                     |
+
+### C. Email protocols
+
+| Protocol | Main purpose                     |
+| -------- | -------------------------------- |
+| SMTP     | Sends email                      |
+| SMTPS    | SMTP protected by TLS            |
+| POP3     | Retrieves email                  |
+| POP3S    | Secure POP3                      |
+| IMAP     | Synchronizes and retrieves email |
+| IMAPS    | Secure IMAP                      |
+| MIME     | Defines email content formats    |
+| S/MIME   | Email encryption and signatures  |
+
+### D. File transfer protocols
+
+| Protocol       | Main purpose                  |
+| -------------- | ----------------------------- |
+| FTP            | File transfer                 |
+| FTPS           | FTP protected by TLS          |
+| SFTP           | Secure file transfer over SSH |
+| TFTP           | Simple file transfer          |
+| SCP            | Secure file copying           |
+| SMB            | Network file sharing          |
+| NFS            | Network file systems          |
+| rsync protocol | File synchronization          |
+| WebDAV         | Remote file management        |
+
+### E. Remote access and administration
+
+| Protocol | Main purpose                     |
+| -------- | -------------------------------- |
+| SSH      | Secure remote shell              |
+| Telnet   | Unencrypted remote terminal      |
+| RDP      | Remote desktop                   |
+| VNC      | Remote graphical access          |
+| WinRM    | Windows remote management        |
+| SNMP     | Network device monitoring        |
+| NETCONF  | Network device configuration     |
+| RESTCONF | REST-based network configuration |
+| IPMI     | Hardware management              |
+
+### 5\. Authentication and security protocols
+
+These control identity verification, encryption and access.
+
+| Protocol       | Main purpose                        |
+| -------------- | ----------------------------------- |
+| TLS            | Encrypts network communication      |
+| SSL            | Obsolete predecessor to TLS         |
+| DTLS           | TLS-like security for datagrams     |
+| SSH            | Secure remote communication         |
+| Kerberos       | Network authentication              |
+| LDAP           | Directory access                    |
+| LDAPS          | LDAP protected by TLS               |
+| RADIUS         | Centralized authentication          |
+| TACACS+        | Network access control              |
+| OAuth 2.0      | Delegated authorization             |
+| OpenID Connect | Identity and authentication         |
+| SAML           | Federated identity                  |
+| FIDO2          | Passwordless authentication         |
+| EAP            | Extensible authentication framework |
+| WPA2           | Wi-Fi security                      |
+| WPA3           | Modern Wi-Fi security               |
+| WireGuard      | VPN tunnelling                      |
+| OpenVPN        | VPN communication                   |
+| IKEv2          | IPsec key exchange                  |
+
+### 6\. Real-time communication protocols
+
+These support voice, video and live applications.
+
+| Protocol | Main purpose                          |
+| -------- | ------------------------------------- |
+| RTP      | Real-time audio/video delivery        |
+| RTCP     | RTP monitoring and control            |
+| RTSP     | Streaming media control               |
+| SIP      | Establishes voice/video sessions      |
+| SDP      | Describes multimedia sessions         |
+| SRTP     | Secure real-time media                |
+| WebRTC   | Browser-based real-time communication |
+| MQTT     | Lightweight messaging                 |
+| AMQP     | Message queuing                       |
+| XMPP     | Instant messaging                     |
+| STOMP    | Simple messaging protocol             |
+| CoAP     | Lightweight IoT communication         |
+| DDS      | Real-time distributed data exchange   |
+
+### 7\. Mobile and telecommunications protocols
+
+These are important when studying Android devices and mobile networks.
+
+| Protocol / Technology | Main purpose                                 |
+| --------------------- | -------------------------------------------- |
+| GSM                   | 2G mobile communication                      |
+| GPRS                  | 2G packet data                               |
+| EDGE                  | Enhanced 2G data                             |
+| UMTS                  | 3G mobile communication                      |
+| HSPA                  | Enhanced 3G data                             |
+| LTE                   | 4G mobile communication                      |
+| LTE Advanced          | Enhanced 4G                                  |
+| 5G NR                 | 5G radio communication                       |
+| NAS                   | Mobile core-network signalling               |
+| RRC                   | Radio resource control                       |
+| Diameter              | Mobile network authentication and signalling |
+| SS7                   | Traditional telecommunications signalling    |
+| MAP                   | Mobile application signalling                |
+| GTP                   | Mobile network tunnelling                    |
+| PFCP                  | Packet forwarding control                    |
+
+### 8\. Database and application communication protocols
+
+These are relevant when examining how applications communicate with backend systems.
+
+| Protocol                 | Main purpose                           |
+| ------------------------ | -------------------------------------- |
+| PostgreSQL wire protocol | PostgreSQL client/server communication |
+| MySQL protocol           | MySQL client/server communication      |
+| TDS                      | Microsoft SQL Server communication     |
+| MongoDB Wire Protocol    | MongoDB communication                  |
+| Redis RESP               | Redis communication                    |
+| JDBC                     | Java database connectivity API         |
+| ODBC                     | Database connectivity interface        |
+| GraphQL over HTTP        | API query communication                |
+| JSON-RPC                 | JSON-based remote procedure calls      |
+| MQTT                     | IoT messaging                          |
+| Kafka protocol           | Distributed messaging                  |
+
+### 9\. Industrial and IoT protocols
+
+| Protocol | Main purpose                       |
+| -------- | ---------------------------------- |
+| Modbus   | Industrial device communication    |
+| CAN      | Controller-area networking         |
+| CANopen  | CAN-based industrial communication |
+| OPC UA   | Industrial interoperability        |
+| BACnet   | Building automation                |
+| PROFINET | Industrial Ethernet                |
+| EtherCAT | Real-time industrial Ethernet      |
+| Zigbee   | Low-power wireless networking      |
+| Z-Wave   | Smart-home communication           |
+| Thread   | Low-power mesh networking          |
+| Matter   | Smart-home interoperability        |
+| LoRaWAN  | Long-range IoT networking          |
+| 6LoWPAN  | IPv6 over low-power networks       |
+
+### 10\. How the protocols work together
+
+Consider opening a website from your TECNO Spark 20.
+
+![Network Protocols Run the Internet - by Alex Xu](https://images.openai.com/static-rsc-4/G0xL5BSpA_taYUB3k7GmlHS1OU8_6BfzzOI4KD1JiMNewN-72KdPV8utSCe-dQ-oZYtiQL1F0jYBSvxuXvjchKSP2ULYFcHuCSddxXwm5DmJDGm-hMUPZJ5Lap43vNwlD8pBSpYnQsQPW_zHzCLWjbUrbV77hOipjtz0VK8Psis6CEBu_YtiVI83EscSLxE_?purpose=fullsize)
+
+A simplified communication process:
+
+Application
+
+HTTP / HTTPS / WebSocket
+
+Security
+
+TLS
+
+Transport
+
+TCP / UDP / QUIC
+
+Internet
+
+IPv4 / IPv6 / ICMP
+
+Network access
+
+Wi-Fi / Ethernet / Cellular
+
+### 11\. Which protocols should you learn for bug bounty?
+
+I recommend studying these in this order:
+
+| Priority | Protocol       | What to investigate          |
+| -------- | -------------- | ---------------------------- |
+| 1        | HTTP/HTTPS     | Requests, responses, headers |
+| 2        | DNS            | Domain resolution            |
+| 3        | TCP            | Connections and ports        |
+| 4        | TLS            | Certificates and encryption  |
+| 5        | WebSocket      | Real-time communication      |
+| 6        | UDP            | Datagram behaviour           |
+| 7        | QUIC / HTTP/3  | Modern web transport         |
+| 8        | OAuth 2.0      | Authorization flows          |
+| 9        | OpenID Connect | Authentication               |
+| 10       | SSH            | Secure remote access         |
+| 11       | MQTT           | Messaging                    |
+| 12       | gRPC           | Backend communication        |
+
+### 12\. Practical Linux tools for studying them
+
+| Tool       | What it helps you examine        |
+| ---------- | -------------------------------- |
+| curl       | HTTP/HTTPS requests              |
+| dig        | DNS queries                      |
+| nslookup   | DNS resolution                   |
+| ping       | ICMP connectivity                |
+| traceroute | Network paths                    |
+| ss         | Network sockets                  |
+| tcpdump    | Packet capture                   |
+| Wireshark  | Packet analysis                  |
+| nmap       | Network service discovery        |
+| openssl    | TLS certificates and connections |
+| nc         | TCP/UDP connections              |
+| tshark     | Command-line packet analysis     |
+| Burp Suite | Web application traffic          |
+| Caido      | Web application traffic          |
+
+### The most important concept
+
+Remember these three levels of network security:
+
+* Inside a protocol: Is the protocol implemented securely?
+
+* Between protocols: Are the protocols interacting securely?
+
+* Across the system: Does the complete communication architecture behave securely?
+
+For example, an application might use HTTPS correctly, but have an insecure authentication flow or improperly validate a WebSocket message.
+
+That is why understanding the protocols is more powerful than simply running a scanner.
+
+Next lesson: We can study HTTP from the ground up, including request methods, headers, cookies, sessions, status codes, endpoints, and how to inspect every part using your Ubuntu terminal and Burp Suite.
