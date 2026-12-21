@@ -1,0 +1,6 @@
+adb shell getprop ro.product.model
+adb shell getprop ro.build.display.id
+adb shell getprop ro.product.locale
+adb shell getprop ro.boot.hardware.sku
+adb shell getprop ro.product.name
+https://mobifirmware.com/download-tecno-spark-20-kj5-firmware-stock-rom-flash-file/
