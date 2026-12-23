@@ -1,0 +1,87 @@
+You can inspect your TECNO Spark 20 (KJ5) firmware directly through ADB without rooting the phone.
+
+Connect your phone with USB debugging enabled.
+
+### 1\. Check the firmware build number
+
+```bash
+adb shell getprop ro.build.display.id
+```
+
+### 2\. Check the complete firmware fingerprint
+
+```bash
+adb shell getprop ro.build.fingerprint
+```
+
+### 3\. Check the Android version
+
+```bash
+adb shell getprop ro.build.version.release
+```
+
+### 4\. Check the security patch
+
+```bash
+adb shell getprop ro.build.version.security_patch
+```
+
+### 5\. Check the device model
+
+```bash
+adb shell getprop ro.product.model
+```
+
+### 6\. Check the device codename
+
+```bash
+adb shell getprop ro.product.device
+```
+
+### 7\. Check the chipset
+
+```bash
+adb shell getprop ro.hardware
+```
+
+### 8\. Get all important firmware properties together
+
+Copy and execute:
+
+```bash
+adb shell '
+echo "MODEL:"; getprop ro.product.model
+echo "DEVICE:"; getprop ro.product.device
+echo "BUILD:"; getprop ro.build.display.id
+echo "FINGERPRINT:"; getprop ro.build.fingerprint
+echo "ANDROID:"; getprop ro.build.version.release
+echo "SECURITY PATCH:"; getprop ro.build.version.security_patch
+echo "HARDWARE:"; getprop ro.hardware
+echo "BUILD DATE:"; getprop ro.build.date
+echo "INCREMENTAL:"; getprop ro.build.version.incremental
+'
+```
+
+### 9\. Check bootloader and verified boot properties
+
+```bash
+adb shell getprop ro.boot.flash.locked
+adb shell getprop ro.boot.verifiedbootstate
+adb shell getprop ro.boot.slot_suffix
+```
+
+These help identify the boot security state and active slot.
+
+### What we want to compare
+
+| Property       | Your known previous information     |
+| -------------- | ----------------------------------- |
+| Model          | TECNO KJ5                           |
+| Android        | 13                                  |
+| Build          | KJ5-H6931ABCDEFGHI-T-OP-241009V1507 |
+| Security patch | 2024-09-05                          |
+| Hardware       | MT6768                              |
+
+Important: ADB reads the firmware properties currently installed on the phone. It does not extract the complete firmware ZIP.
+
+Run command 8 and send me the output. We can compare it with the firmware ZIP you downloaded before attempting any flashing or modification.
