@@ -1,0 +1,117 @@
+You're right: the OSI model has exactly 7 layers. Below is a practical tool map showing tools that can construct, generate, send, capture, or analyze traffic at each layer.
+
+One important distinction: not every tool constructs traffic. Some generate packets, some send requests, and others capture or inspect what is sent. Many tools work across multiple layers.
+
+### OSI 7 layers and their tools
+
+| OSI layer       | What it handles                                                         | Tools that can construct or generate traffic                                                                 | Other useful tools                                                |
+| --------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| 7. Application  | HTTP, HTTPS, DNS, SMTP, FTP, SSH, WebSocket                             | cURL, Postman, Python Requests, HTTPie, Burp Suite, Caido, mitmproxy, browser DevTools, dig, nslookup, swaks | Wireshark, TShark, tcpdump                                        |
+| 6. Presentation | Data encoding, serialization, encryption, compression                   | OpenSSL, Python ssl, Python cryptography, base64, jq, Protocol Buffers tools                                 | Wireshark, TShark, CyberChef                                      |
+| 5. Session      | Establishing, maintaining and ending communication sessions             | Python sockets, Netcat (nc), SSH, OpenSSH, WebSocket clients, websocat                                       | Wireshark, TShark, Burp Suite                                     |
+| 4. Transport    | TCP and UDP communication, ports, connections                           | Scapy, Python socket, Netcat, hping3, Ncat, socat                                                            | Wireshark, TShark, tcpdump                                        |
+| 3. Network      | IP addressing, routing, ICMP                                            | Scapy, Nmap, ping, traceroute, mtr, nping                                                                    | Wireshark, TShark, tcpdump                                        |
+| 2. Data Link    | Ethernet frames, MAC addresses, VLANs, ARP                              | Scapy, arping, macchanger, Ostinato, tcpreplay                                                               | Wireshark, TShark, tcpdump                                        |
+| 1. Physical     | Electrical signals, radio signals, light, cables and transmission media | SDR tools such as GNU Radio and gr-osmosdr; hardware signal generators                                       | Oscilloscopes, logic analyzers, spectrum analyzers, cable testers |
+
+### What each layer looks like in practice
+
+### 7 — Application
+
+Example: Construct an HTTP request.
+
+bash
+curl -X GET https://example.com
+
+
+### 6 — Presentation
+
+Example: Encode text using Base64.
+
+bash
+echo -n "hello" | base64
+
+
+### 5 — Session
+
+Example: Establish an SSH session.
+
+bash
+ssh user@192.0.2.10
+
+
+### 4 — Transport
+
+Example: Open a TCP connection to a port.
+
+bash
+nc -vz 192.0.2.10 443
+
+
+### 3 — Network
+
+Example: Send an ICMP request.
+
+bash
+ping 192.0.2.10
+
+
+### 2 — Data Link
+
+Example: Inspect the local ARP table.
+
+bash
+ip neigh
+
+
+### 1 — Physical
+
+Example: Inspect the physical network interface.
+
+bash
+ip link show
+
+
+### Tools that work across multiple layers
+
+| Tool       | Main purpose                                 | Layers it can work with                            |
+| ---------- | -------------------------------------------- | -------------------------------------------------- |
+| Scapy      | Construct and manipulate packets             | 2, 3, 4, and some application protocols            |
+| Wireshark  | Graphical packet analysis                    | 2–7, depending on captured traffic                 |
+| TShark     | Command-line packet analysis                 | 2–7, depending on captured traffic                 |
+| tcpdump    | Capture packets                              | 2–7, depending on interface and traffic            |
+| Nmap       | Network and service discovery                | Mainly 3–7                                         |
+| Burp Suite | Construct, intercept and modify web requests | Mainly 7                                           |
+| Caido      | Web traffic interception and testing         | Mainly 7                                           |
+| Netcat     | Send and receive TCP/UDP data                | 4–7                                                |
+| OpenSSL    | TLS and cryptographic operations             | Primarily 6, with transport connections underneath |
+
+### How to remember the distinction
+
+* Construct: Create a request, frame, packet or data stream.
+
+* Send: Transmit it through a network interface.
+
+* Capture: Record traffic travelling through an interface.
+
+* Dissect: Break captured traffic into protocol fields.
+
+* Analyze: Interpret what the traffic means.
+
+* Modify: Change traffic in an authorized testing environment.
+
+For example, a useful learning workflow is:
+
+1\. Construct — cURL or Scapy
+
+2\. Send — Network interface
+
+3\. Capture — tcpdump
+
+4\. Dissect — TShark
+
+5\. Analyze — Wireshark
+
+Important: OSI is a conceptual model. Real protocols do not always fit neatly into one layer. For example, TLS is often associated with the presentation layer, but it operates between application protocols and transport connections.
+
+The key distinction for your reverse-engineering studies is that Scapy helps you build packets, cURL helps you build application requests, and Wireshark helps you understand the traffic produced.

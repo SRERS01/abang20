@@ -1,0 +1,3 @@
+python mtk.py gettargetconfig
+python mtk.py printgpt
+python mtk.py r boot ~/TECNO_KJ5_BACKUP/boot.bin

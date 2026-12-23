@@ -1,0 +1,132 @@
+RCE (Remote Code Execution) is a vulnerability class in which an attacker can cause code to execute on a remote system.
+
+There isn't one universally fixed list of RCE types. They are commonly classified by the mechanism that causes code execution.
+
+Here is a comprehensive classification for your bug bounty studies.
+
+### 1\. Types of RCE by vulnerability mechanism
+
+| No. | RCE type                              | Explanation                                                                                          |
+| --- | ------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 1   | OS Command Injection                  | User input is improperly included in an operating-system command.                                    |
+| 2   | Code Injection                        | Attacker-controlled input is evaluated as executable code.                                           |
+| 3   | Expression Language Injection         | An expression engine evaluates malicious expressions with excessive capabilities.                    |
+| 4   | Server-Side Template Injection (SSTI) | Untrusted template content is evaluated by a server-side template engine.                            |
+| 5   | Insecure Deserialization              | Processing manipulated serialized objects triggers unintended code execution.                        |
+| 6   | Unsafe Reflection                     | Application reflection mechanisms allow attacker-controlled code or methods to be invoked.           |
+| 7   | Dynamic Code Evaluation               | Functions such as eval execute untrusted input.                                                      |
+| 8   | SQL Injection leading to RCE          | A database vulnerability is escalated into operating-system or database-host code execution.         |
+| 9   | File Upload RCE                       | An uploaded file is interpreted or executed by a server.                                             |
+| 10  | File Inclusion RCE                    | A local or remote file inclusion weakness causes executable content to run.                          |
+| 11  | Archive Extraction RCE                | Unsafe archive processing results in executable files being placed or loaded in dangerous locations. |
+| 12  | Dependency RCE                        | A vulnerable third-party package allows remote code execution.                                       |
+| 13  | Plugin or Extension RCE               | A vulnerable plugin or extension allows attacker-controlled code execution.                          |
+| 14  | Protocol-Based RCE                    | A network protocol implementation contains a flaw that permits remote code execution.                |
+| 15  | Memory Corruption RCE                 | Memory-safety bugs allow control-flow manipulation or code execution.                                |
+| 16  | Buffer Overflow RCE                   | Input exceeds a memory buffer and corrupts adjacent memory, potentially enabling execution.          |
+| 17  | Use-After-Free RCE                    | A program accesses memory after it has been freed, potentially allowing execution.                   |
+| 18  | Integer Overflow RCE                  | An arithmetic overflow causes unsafe memory handling that can lead to code execution.                |
+| 19  | Format String RCE                     | Improperly handled format strings cause memory corruption and potentially code execution.            |
+| 20  | Deserialization Gadget-Chain RCE      | A chain of existing object behaviours is triggered during unsafe deserialization.                    |
+
+### 2\. Types based on where execution occurs
+
+| Category                          | Explanation                                                | Example environment        |
+| --------------------------------- | ---------------------------------------------------------- | -------------------------- |
+| Server-side RCE                   | Code executes on a remote server.                          | Web server                 |
+| Application-server RCE            | Code executes inside an application runtime.               | Java, PHP, Node.js         |
+| Database-server RCE               | Code executes through a database server's capabilities.    | Database engine            |
+| Network-service RCE               | Code executes inside an exposed network service.           | DNS or mail service        |
+| Client-side remote code execution | Remote content triggers code execution on a user's device. | Browser or document viewer |
+| Container RCE                     | Code executes inside a vulnerable container.               | Docker container           |
+| Cloud workload RCE                | Code executes inside a cloud-hosted workload.              | Cloud application          |
+
+### 3\. Types based on execution conditions
+
+| Classification          | Explanation                                                               |
+| ----------------------- | ------------------------------------------------------------------------- |
+| Pre-authentication RCE  | Can be triggered without successfully authenticating.                     |
+| Post-authentication RCE | Requires an authenticated account.                                        |
+| Unauthenticated RCE     | No account authentication is required.                                    |
+| Authenticated RCE       | Requires a valid identity or session.                                     |
+| One-request RCE         | Triggered through a single request.                                       |
+| Multi-stage RCE         | Requires several conditions or stages before execution.                   |
+| Blind RCE               | Execution occurs but its result is not directly returned in the response. |
+| Out-of-band RCE         | Execution causes an observable interaction with another system.           |
+
+These classifications describe access conditions and observability, not separate root causes.
+
+### 4\. Important RCE-related techniques and concepts
+
+These are often confused with RCE itself.
+
+| Term                           | Meaning                                                                   |
+| ------------------------------ | ------------------------------------------------------------------------- |
+| Reverse shell                  | Target initiates an outgoing connection that carries shell communication. |
+| Bind shell                     | Target listens for an incoming shell connection.                          |
+| Web shell                      | Server-side script that provides command execution through web requests.  |
+| Command injection              | Unsafe input handling that can cause OS commands to execute.              |
+| Arbitrary code execution (ACE) | Ability to execute attacker-chosen code; may be local or remote.          |
+| Remote code execution (RCE)    | Arbitrary or unintended code execution triggered remotely.                |
+| Privilege escalation           | Obtaining higher permissions than initially available.                    |
+| Persistence                    | Maintaining access after the initial compromise.                          |
+
+### 5\. Where to investigate each type in bug bounty
+
+Using your divide-and-conquer framework:
+
+| Security level     | RCE investigation areas                                                                        |
+| ------------------ | ---------------------------------------------------------------------------------------------- |
+| Inside a component | Command execution, unsafe deserialization, memory corruption, dynamic evaluation               |
+| Between components | API-to-shell interactions, service-to-service data processing, unsafe message queues           |
+| Across the system  | Exposed services, vulnerable dependencies, insecure container boundaries, excessive privileges |
+
+### 6\. Tools used to investigate RCE
+
+| Tool             | Investigation purpose                        |
+| ---------------- | -------------------------------------------- |
+| Burp Suite       | Inspect and modify HTTP requests             |
+| Caido            | Web application testing                      |
+| cURL             | Construct HTTP requests                      |
+| Netcat           | Test TCP/UDP communication                   |
+| Nmap             | Identify exposed services                    |
+| Wireshark        | Analyze network traffic                      |
+| TShark           | Command-line protocol analysis               |
+| Semgrep          | Identify potentially unsafe code patterns    |
+| CodeQL           | Analyze code paths and security weaknesses   |
+| JADX             | Inspect Android application code             |
+| MobSF            | Analyze mobile application security          |
+| Ghidra           | Reverse-engineer compiled binaries           |
+| AddressSanitizer | Detect memory-safety problems during testing |
+
+### 7\. The most important distinction to remember
+
+Vulnerability mechanism
+
+Examples: command injection, SSTI, deserialization, buffer overflow.
+
+Execution capability
+
+Arbitrary or unintended code execution.
+
+Possible access method
+
+Reverse shell, bind shell, web shell.
+
+Possible next impact
+
+Information disclosure, privilege escalation, or further system compromise.
+
+My recommendation: Study these five mechanisms first:
+
+* OS Command Injection
+
+* Server-Side Template Injection
+
+* Insecure Deserialization
+
+* File Upload RCE
+
+* Memory Corruption RCE
+
+They will give you a strong foundation for understanding how remote code execution vulnerabilities arise, how to recognize them, and how to validate them safely in authorized bug bounty programs.
