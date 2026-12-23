@@ -1,0 +1,72 @@
+Yes! You can leave your Ubuntu laptop downloading the TECNO firmware while you're away, even overnight.
+
+From your picture, you're downloading the firmware ZIP from MediaFire. The important thing is to prevent Ubuntu from suspending the laptop.
+
+### 1\. Prevent Ubuntu from sleeping
+
+Open Terminal and run:
+
+```bash
+systemd-inhibit --what=sleep --why="Firmware download" sleep infinity
+```
+
+Leave that terminal running while the download continues.
+
+This prevents automatic sleep or suspend. It does not prevent shutdown or loss of power.
+
+### 2\. Change Ubuntu power settings
+
+Open:
+
+Settings → Power
+
+Adjust these settings:
+
+* Automatic Suspend: Off
+
+* Screen Blank: You can leave this enabled.
+
+* Power mode: Balanced is fine.
+
+The screen can turn off while the download continues. The laptop must remain awake.
+
+### 3\. Prepare your laptop
+
+Before leaving, check these items:
+
+* Connect your laptop to its charger.
+
+* Keep Wi-Fi connected.
+
+* Keep the laptop lid open.
+
+* Keep the MediaFire download running.
+
+* Keep enough disk space for the firmware.
+
+* Make sure Ubuntu does not suspend.
+
+### 4\. Check the download
+
+In Chrome:
+
+* Press `Ctrl + J`.
+
+* Find the firmware download.
+
+* Confirm that the downloaded size is increasing.
+
+* Check that it hasn't failed or paused.
+
+### 5\. Important
+
+| Situation                       | Will downloading continue? |
+| ------------------------------- | -------------------------- |
+| Screen turns off                | Yes                        |
+| You leave the laptop unattended | Yes                        |
+| Browser remains open            | Yes                        |
+| Laptop enters suspend           | No                         |
+| Laptop shuts down               | No                         |
+| Internet disconnects            | Usually pauses or fails    |
+
+One question: Are you downloading this firmware on Ubuntu using Chrome, as shown in your picture?
