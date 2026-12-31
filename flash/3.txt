@@ -1,0 +1,29 @@
+user@user-Latitude-3380:~/TECNO_FIRMWARE$ fastboot devices
+111395541M000595	 fastboot
+
+user@user-Latitude-3380:~/TECNO_FIRMWARE$ fastboot getvar current-slot
+current-slot: b
+Finished. Total time: 0.003s
+user@user-Latitude-3380:~/TECNO_FIRMWARE$ fastboot getvar product
+product: kj5_h6931
+Finished. Total time: 0.003s
+user@user-Latitude-3380:~/TECNO_FIRMWARE$ ls
+backup_original  extracted  KJ5-H6931ABCDEFGHI-T-OP-241009V1507.zip  patched
+user@user-Latitude-3380:~/TECNO_FIRMWARE$ cd patched
+user@user-Latitude-3380:~/TECNO_FIRMWARE/patched$ ls
+magisk_patched-31100_8ZZ1S.img
+user@user-Latitude-3380:~/TECNO_FIRMWARE/patched$ fastboot getvar unlocked
+unlocked: yes
+Finished. Total time: 0.003s
+user@user-Latitude-3380:~/TECNO_FIRMWARE/patched$ fastboot getvar partition-type:boot_b
+partition-type:boot_b: raw data
+Finished. Total time: 0.003s
+user@user-Latitude-3380:~/TECNO_FIRMWARE/patched$ fastboot flash boot_b magisk_patched-31100_8ZZ1S.img
+Sending 'boot_b' (32768 KB)                        OKAY [  1.473s]
+Writing 'boot_b'                                   OKAY [  0.464s]
+Finished. Total time: 1.953s
+user@user-Latitude-3380:~/TECNO_FIRMWARE/patched$ fastboot reboot
+Rebooting                                          OKAY [  0.004s]
+Finished. Total time: 0.054s
+user@user-Latitude-3380:~/TECNO_FIRMWARE/patched$ 
+

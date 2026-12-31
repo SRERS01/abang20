@@ -1,0 +1,11 @@
+You now have full root access on your TECNO KJ5. The prompt changing from TECNO-KJ5:/ $ to TECNO-KJ5:/ # confirms you are operating as root (uid=0).
+
+Quick Final Checks & Best Practices
+
+• Verify id as root: Type id at the # prompt if you want to see uid=0(root) gid=0(root).
+• Reset Magisk Automatic Response (if changed): If you temporarily set Magisk's Automatic Response to Grant, switch it back to Prompt in Magisk Settings so random apps cannot silently gain root.
+• Keep your stock backup: Hold onto ~/TECNO_FIRMWARE/backup_original/boot.img on your Ubuntu laptop in case you ever need to unroot or install an OTA update.
+What are you planning to do next with root access? I can help you set up:
+• Root hiding / Play Integrity (so banking or mobile money apps like MTN MoMo / Orange Money still work)
+• Zygisk & LSPosed / Frida for app inspection or reverse engineering
+• System-level tweaks or debloating via ADB

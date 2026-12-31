@@ -1,0 +1,11 @@
+The fact that su returns Permission denied (rather than su: not found) proves that the Magisk binary is present on your TECNO KJ5, which means Magisk is simply denying the ADB Shell user (uid=2000) permission to elevate to root.
+
+How to Grant Root to ADB Shell
+
+1. Unlock your phone and open the Magisk app.
+2. Tap the Superuser tab (the shield icon at the bottom).
+3. Find Shell (com.android.shell) in the list and toggle its switch ON.
+	• If Shell isn't listed yet: Open the Magisk app Settings (gear icon at top right) → set Automatic Response to Grant (or ensure Superuser Access is set to Apps and ADB), then re-run su in your terminal.
+4. Go back to your Ubuntu terminal and run su or id again—the prompt will change from $ to # and id will show uid=0(root).
+(Tip: Once you verify root works, remember to switch Automatic Response back to Prompt in Magisk Settings for security.)
+Let me know once uid=0(root) shows up, or if Superuser is grayed out in the Magisk app!

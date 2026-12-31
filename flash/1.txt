@@ -1,0 +1,31 @@
+Your TECNO KJ5 is connected in fastboot mode on slot b, and your patched Magisk image (magisk_patched-31100_8ZZ1S.img) is ready to flash.
+
+1. Verify Bootloader Status & Partition Layout
+
+Before writing to the partition, confirm the bootloader is unlocked and check whether your device uses boot or init_boot (TECNO Spark 20 / KJ5 on Android 13 typically uses boot). Run:
+bash
+fastboot getvar unlocked
+fastboot getvar partition-type:boot_b
+Use code with caution.
+• unlocked must return yes.
+• partition-type:boot_b should return raw (or emmc).
+
+2. Flash the Patched Image to Slot B
+
+Since current-slot is b, flash the patched image specifically to boot_b:
+bash
+fastboot flash boot_b magisk_patched-31100_8ZZ1S.img
+Use code with caution.
+(Note: Keep your stock boot.img inside ~/TECNO_FIRMWARE/backup_original safe in case you ever need to restore it via fastboot flash boot_b ../backup_original/boot.img.)
+
+3. Reboot and Verify Root
+
+Once the flash reports OKAY and Finished:
+bash
+fastboot reboot
+Use code with caution.
+After the phone boots into Android:
+1. Open the Magisk app.
+2. Confirm that Installed shows 31100 (or the current Magisk version) instead of N/A.
+3. If Magisk prompts for Additional Setup, allow it to complete and reboot once more.
+If you run into any issues, paste the terminal output from the flash command or let me know if you also need to disable vbmeta verification.

@@ -1,0 +1,25 @@
+Both checks passed (unlocked: yes and partition-type:boot_b: raw data), so you are clear to flash the patched image to boot_b and reboot.
+
+1. Flash boot_b
+
+Run this command from your current ~/TECNO_FIRMWARE/patched directory:
+bash
+fastboot flash boot_b magisk_patched-31100_8ZZ1S.img
+Use code with caution.
+Wait for both Sending 'boot_b' and Writing 'boot_b' to return OKAY.
+
+2. Reboot into Android
+
+Once flashing finishes cleanly:
+bash
+fastboot reboot
+Use code with caution.
+(Note: If the phone bootloops or gets stuck on the TECNO logo due to Android Verified Boot, force reboot back into fastboot using Volume Down + Power and we can flash vbmeta with verification disabled or restore ../backup_original/boot.img.)
+
+3. Confirm Root in Magisk
+
+When the home screen loads:
+1. Open the Magisk app.
+2. Check that Installed displays the version number instead of N/A.
+3. Accept the prompt if Magisk asks to perform Additional Setup and reboot.
+Paste the terminal output after running the flash command, or let me know if it boots straight into Android!

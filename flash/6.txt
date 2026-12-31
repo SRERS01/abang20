@@ -1,0 +1,11 @@
+user@user-Latitude-3380:~$ adb devices
+List of devices attached
+111395541M000595	device
+
+user@user-Latitude-3380:~$ adb shell
+TECNO-KJ5:/ $ su
+TECNO-KJ5:/ # id
+uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+TECNO-KJ5:/ #                                                                                                                   TECNO-KJ5:/ #                                                                                                                  
+
+
