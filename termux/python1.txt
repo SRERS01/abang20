@@ -1,0 +1,38 @@
+We can set up myvenv with Python security-learning tools for your own code and authorized test labs. I’ll start with defensive auditing tools rather than exploit or attack tools.
+
+Run these commands in Termux:
+
+bash
+cd ~/python-projects
+source myvenv/bin/activate
+
+python -m pip install --upgrade pip
+python -m pip install bandit pip-audit
+
+
+* Bandit — checks Python code for common security weaknesses.
+
+* pip-audit — checks installed Python packages for known vulnerabilities.
+
+Wait for installation to finish, then verify the tools:
+
+bash
+which bandit
+which pip-audit
+
+bandit --version
+pip-audit --version
+
+
+To scan your own Python project:
+
+bash
+bandit -r ~/python-projects
+pip-audit
+
+
+These tools are documented by the [Bandit project](https://bandit.readthedocs.io/en/latest/start.html?utm_source=chatgpt.com) and [pip-audit project](https://github.com/pypa/pip-audit?utm_source=chatgpt.com). Bandit documentation +1
+
+Important: Keep myvenv active whenever you use these tools. They are for checking code and dependencies, not breaking into systems.
+
+Send me the installation output if you encounter an error.
