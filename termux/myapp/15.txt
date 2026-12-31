@@ -1,0 +1,223 @@
+Great — the project structure is correct, including `strings.xml` and the Google Maven repository configuration.
+
+Next we'll add the Android manifest and a basic PIN screen. This first version will protect access to the locker itself; it won't yet claim to lock other apps.
+
+### Step 1 — Create the Android manifest
+
+Run:
+
+```bash
+cd ~/PrivateAppLocker
+
+cat > app/src/main/AndroidManifest.xml <<'EOF'
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+        </activity>
+    </application>
+</manifest>
+EOF
+```
+
+### Step 2 — Create the PIN screen
+
+This version lets you create a PIN on first launch and checks it on later launches. It stores a salted, iterated PIN hash rather than the PIN itself.
+
+```bash
+cat > app/src/main/java/com/privateapplocker/MainActivity.kt <<'EOF'
+package com.privateapplocker
+
+import android.app.Activity
+import android.os.Bundle
+import android.graphics.Color
+import android.view.Gravity
+import android.view.ViewGroup
+import android.widget.*
+
+import java.security.MessageDigest
+import java.security.SecureRandom
+import javax.crypto.SecretKeyFactory
+import javax.crypto.spec.PBEKeySpec
+import android.util.Base64
+
+class MainActivity : Activity() {
+
+    private val prefs by lazy {
+        getSharedPreferences("locker_security", MODE_PRIVATE)
+    }
+
+    private lateinit var pinInput: EditText
+    private lateinit var message: TextView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        showPinScreen()
+    }
+
+    private fun showPinScreen() {
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(40, 40, 40, 40)
+            setBackgroundColor(Color.WHITE)
+        }
+
+        val title = TextView(this).apply {
+            text = "PRIVATE APP LOCKER"
+            textSize = 25f
+            setTextColor(Color.BLACK)
+            gravity = Gravity.CENTER
+        }
+
+        val subtitle = TextView(this).apply {
+            text = if (prefs.contains("pin_hash"))
+                "Enter your PIN to unlock"
+            else
+                "Create your private PIN"
+            textSize = 16f
+            gravity = Gravity.CENTER
+        }
+
+        pinInput = EditText(this).apply {
+            hint = "Enter PIN"
+            inputType = 18
+            gravity = Gravity.CENTER
+            textSize = 22f
+        }
+
+        message = TextView(this).apply {
+            gravity = Gravity.CENTER
+            textSize = 15f
+        }
+
+        val button = Button(this).apply {
+            text = if (prefs.contains("pin_hash")) "UNLOCK" else "CREATE PIN"
+            setOnClickListener { handlePin() }
+        }
+
+        layout.addView(title)
+        layout.addView(subtitle)
+        layout.addView(pinInput)
+        layout.addView(button)
+        layout.addView(message)
+
+        setContentView(layout)
+    }
+
+    private fun handlePin() {
+        val pin = pinInput.text.toString()
+
+        if (pin.length !in 6..12 || !pin.all { it.isDigit() }) {
+            message.text = "Use 6 to 12 digits."
+            return
+        }
+
+        if (!prefs.contains("pin_hash")) {
+            val salt = ByteArray(16)
+            SecureRandom().nextBytes(salt)
+
+            val hash = hashPin(pin, salt) ?: run {
+                message.text = "PIN setup failed."
+                return
+            }
+
+            prefs.edit()
+                .putString("pin_salt", Base64.encodeToString(salt, Base64.NO_WRAP))
+                .putString("pin_hash", Base64.encodeToString(hash, Base64.NO_WRAP))
+                .apply()
+
+            showUnlocked()
+            return
+        }
+
+        val salt = Base64.decode(prefs.getString("pin_salt", ""), Base64.NO_WRAP)
+        val expected = Base64.decode(prefs.getString("pin_hash", ""), Base64.NO_WRAP)
+        val actual = hashPin(pin, salt)
+
+        if (actual != null && MessageDigest.isEqual(expected, actual)) {
+            showUnlocked()
+        } else {
+            message.text = "Incorrect PIN. Try again."
+            pinInput.text.clear()
+        }
+    }
+
+    private fun hashPin(pin: String, salt: ByteArray): ByteArray? {
+        return try {
+            val spec = PBEKeySpec(pin.toCharArray(), salt, 120000, 256)
+            SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256")
+                .generateSecret(spec).encoded
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    private fun showUnlocked() {
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(32, 32, 32, 32)
+        }
+
+        val title = TextView(this).apply {
+            text = "Locker unlocked"
+            textSize = 26f
+            gravity = Gravity.CENTER
+        }
+
+        val info = TextView(this).apply {
+            text = "Your private locker is ready for the next development stage."
+            textSize = 16f
+            gravity = Gravity.CENTER
+        }
+
+        layout.addView(title)
+        layout.addView(info)
+        setContentView(layout)
+    }
+}
+EOF
+```
+
+### Step 3 — Configure the Gradle wrapper
+
+Generate a wrapper for Gradle 8.9:
+
+```bash
+gradle wrapper --gradle-version 8.9 --distribution-type bin
+```
+
+### Step 4 — Check the project
+
+```bash
+find . -maxdepth 8 -type f
+```
+
+You should now have:
+
+* `AndroidManifest.xml`
+
+* `MainActivity.kt`
+
+* `settings.gradle.kts`
+
+* `build.gradle.kts`
+
+* `app/build.gradle.kts`
+
+* Gradle wrapper files.
+
+Stop here and send me the output, especially any errors from the wrapper command. Then we'll build and verify the first APK.

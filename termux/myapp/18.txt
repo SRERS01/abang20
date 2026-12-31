@@ -1,0 +1,29 @@
+The Gradle wrapper was created successfully. Your output confirms:
+
+* `gradlew` was generated.
+
+* `gradle-wrapper.jar` exists.
+
+* The wrapper is configured for Gradle 8.9.
+
+* The wrapper task completed successfully.
+
+One important thing: the Kotlin code in your pasted terminal command appears to have some imports joined together. Let's verify the actual file before building.
+
+Step 1 — Check the imports
+
+Run:
+
+```bash
+cd ~/PrivateAppLocker
+
+head -n 15 app/src/main/java/com/privateapplocker/MainActivity.kt
+```
+
+Step 2 — Verify Gradle 8.9
+
+```bash
+./gradlew --version
+```
+
+Send me both outputs. Then we'll fix anything necessary and build your first APK.

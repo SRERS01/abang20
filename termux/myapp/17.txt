@@ -1,0 +1,14 @@
+Excellent.
+
+Your project now has the Gradle 8.9 wrapper, which is the version we want for Android Gradle Plugin 8.7.3.
+
+Next, verify the wrapper:
+
+```bash
+cd ~/PrivateAppLocker
+./gradlew --version
+```
+
+Wait for it to finish. The output should show Gradle 8.9.
+
+Then send me the output. We'll build the first APK after confirming the version.

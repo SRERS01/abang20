@@ -1,0 +1,46 @@
+Perfect! Java 21 is now correctly configured, and your project directory has been created.
+
+Step 4 completed
+
+### Step 5 — Make Java configuration permanent
+
+So you don't have to configure Java every time Termux starts, run:
+
+```bash
+echo 'export JAVA_HOME=$PREFIX/lib/jvm/java-21-openjdk' >> ~/.bashrc
+echo 'export PATH=$JAVA_HOME/bin:$PATH' >> ~/.bashrc
+```
+
+### Step 6 — Check Android SDK installation options
+
+We need Android SDK command-line tools and platform build tools to compile your APK.
+
+Run:
+
+```bash
+pkg install wget unzip -y
+```
+
+Then:
+
+```bash
+cd ~/PrivateAppLocker
+```
+
+Check your available storage:
+
+```bash
+df -h $HOME
+```
+
+And check whether Android SDK tools already exist:
+
+```bash
+find $PREFIX -name sdkmanager -type f 2>/dev/null
+```
+
+Send me the output.
+
+Next: We'll set up the SDK and create the first working version of your Private App Locker.
+
+One important design decision: we'll use Android's supported app-pinning and authentication mechanisms rather than promising that an ordinary app can secretly intercept and lock every other app.

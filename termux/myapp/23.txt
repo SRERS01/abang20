@@ -1,0 +1,29 @@
+Your APK is now in your phone's Downloads folder.
+
+### Install PrivateAppLocker
+
+* Open your phone's File Manager.
+
+* Open Downloads.
+
+* Find `app-debug.apk`.
+
+* Tap the APK.
+
+* Select Install.
+
+* If Android asks, allow installation from this source.
+
+### After installation
+
+Open PrivateAppLocker and test whether:
+
+* The app launches correctly.
+
+* You can create your PIN.
+
+* You can select apps to lock.
+
+* App protection works after selecting an app.
+
+Tell me what happens when you open PrivateAppLocker.

@@ -1,0 +1,46 @@
+Excellent! Your PrivateAppLocker Android project has compiled successfully.
+
+The APK has been generated.
+
+### Next step: Locate your APK
+
+Run this command in Termux:
+
+```bash
+cd ~/PrivateAppLocker
+find app/build/outputs/apk/debug -name "*.apk"
+```
+
+You should see:
+
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+### Install the APK
+
+```bash
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+If ADB cannot find your phone, you can copy the APK to your Downloads folder:
+
+```bash
+cp app/build/outputs/apk/debug/app-debug.apk ~/storage/downloads/
+```
+
+Then install it using your phone's file manager.
+
+### After installation
+
+Test these features:
+
+* Does PrivateAppLocker open?
+
+* Can you create your app-lock PIN?
+
+* Can you select installed apps?
+
+* Does the selected app require authentication before opening?
+
+Next, let's verify that the app locker actually works on your TECNO KJ5.

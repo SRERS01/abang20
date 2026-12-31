@@ -1,0 +1,65 @@
+The build reached Kotlin/Java compatibility checking. The issue is:
+
+* Java compiler target: 1.8
+
+* Kotlin compiler target: 21
+
+Both need to use the same JVM target. We'll set both to Java 17, which is compatible with your Java 21 installation and Android Gradle Plugin 8.7.3.
+
+### Step 1 — Open your app build file
+
+Run:
+
+```bash
+cd ~/PrivateAppLocker
+nano app/build.gradle.kts
+```
+
+### Step 2 — Add this inside the existing `android { }` block
+
+```kotlin
+compileOptions {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+kotlinOptions {
+    jvmTarget = "17"
+}
+```
+
+Your file should have this structure:
+
+```kotlin
+android {
+    namespace = "com.privateapplocker"
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = "com.privateapplocker"
+        minSdk = 23
+        targetSdk = 34
+        versionCode = 1
+        versionName = "1.0"
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+```
+
+Save in nano using `CTRL + O`, Enter, then `CTRL + X`.
+
+### Step 3 — Build again
+
+```bash
+./gradlew assembleDebug --no-daemon
+```
+
+Send me the final build output.

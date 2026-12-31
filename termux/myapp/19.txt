@@ -1,0 +1,43 @@
+Great! Gradle 8.9 is installed and running correctly on your Android device with Java 21.
+
+However, your `MainActivity.kt` imports are joined together. Kotlin requires each import on its own line. Let's fix that before compiling.
+
+### Step 1 — Repair the imports
+
+Run this command:
+
+```bash
+cd ~/PrivateAppLocker
+
+sed -i '1,15c\
+package com.privateapplocker\
+\
+import android.app.Activity\
+import android.os.Bundle\
+import android.graphics.Color\
+import android.view.Gravity\
+import android.widget.*\
+import java.security.MessageDigest\
+import java.security.SecureRandom\
+import javax.crypto.SecretKeyFactory\
+import javax.crypto.spec.PBEKeySpec\
+import android.util.Base64' app/src/main/java/com/privateapplocker/MainActivity.kt
+```
+
+### Step 2 — Verify
+
+```bash
+head -n 15 app/src/main/java/com/privateapplocker/MainActivity.kt
+```
+
+You should see each import on a separate line.
+
+### Step 3 — Build the APK
+
+If the imports look correct, run:
+
+```bash
+./gradlew assembleDebug --no-daemon
+```
+
+Wait for the build to finish and send me the final output, especially whether it says `BUILD SUCCESSFUL` or `BUILD FAILED`.

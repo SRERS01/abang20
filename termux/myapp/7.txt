@@ -1,0 +1,51 @@
+Great. We'll use Option 1: build your Private App Locker entirely on your TECNO KJ5 using Termux, without needing your Ubuntu laptop.
+
+Your ARM64 phone can support on-device Android development, but we need compatible Android build tools. We won't download random x86-64 executables onto your phone. GitHub +2
+
+### Step 8 — Prepare the ARM64 SDK
+
+First, we'll use an on-device SDK setup project and inspect its installation instructions before running anything.
+
+Your existing Java 21, Gradle and project directory will be retained.
+
+### Step 8A — Download the setup project
+
+We'll use a community project designed for native ARM64 Termux builds. It advertises checksum verification and SDK compatibility checks. GitHub
+
+First, install the remaining dependencies:
+
+```bash
+pkg install git curl wget unzip xz-utils \
+tar coreutils -y
+```
+
+Clone the setup project:
+
+```bash
+cd ~
+git clone https://github.com/AdrianM269/termux-android-build-env.git
+```
+
+Enter its directory:
+
+```bash
+cd ~/termux-android-build-env
+```
+
+### Step 8B — Inspect before installation
+
+Do not run the installer yet. First execute:
+
+```bash
+sed -n '1,240p' setup.sh
+```
+
+Then:
+
+```bash
+sed -n '1,160p' README.md
+```
+
+Send me the output.
+
+I'll check the installation commands with you before we execute them. We want a working SDK without accidentally overwriting your existing Java or Gradle configuration.

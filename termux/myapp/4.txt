@@ -1,0 +1,36 @@
+### Step 4 — Correct Java configuration
+
+Your Java 21 installation is working, but `JAVA_HOME` still points to Java 17.
+
+Run:
+
+```bash
+export JAVA_HOME=$PREFIX/lib/jvm/java-21-openjdk
+export PATH=$JAVA_HOME/bin:$PATH
+```
+
+Verify:
+
+```bash
+echo $JAVA_HOME
+java -version
+gradle --version
+```
+
+### Step 5 — Create our project directory
+
+Run:
+
+```bash
+mkdir -p ~/PrivateAppLocker
+cd ~/PrivateAppLocker
+pwd
+```
+
+### Important SDK note
+
+Your package search did not return an Android SDK package. We should not pretend the SDK is installed.
+
+After these checks, we'll choose a compatible SDK installation method for your ARM64 phone.
+
+Send me the new output. We'll continue with the actual APK development setup.

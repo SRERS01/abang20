@@ -1,0 +1,46 @@
+Excellent. We've now inspected the complete installer.
+
+The important findings:
+
+* It supports your ARM64 architecture.
+
+* It downloads four SDK archives.
+
+* It checks SHA-256 hashes before extraction.
+
+* It installs Android platform 34 by default.
+
+* It configures `ANDROID_HOME` and Java 21.
+
+* It does not need root access.
+
+One correction: the installer uses its own Gradle-compatible Android build setup, so we'll avoid relying on the system Gradle 9.9.4 for the actual Android project.
+
+### Step 9 — Install the Android SDK
+
+We can now proceed.
+
+Run:
+
+```bash
+cd ~/termux-android-build-env
+bash setup.sh --project ~/PrivateAppLocker
+```
+
+Allow the package installation if Termux asks for confirmation.
+
+The setup may take some time because it downloads and extracts the Android SDK.
+
+Important:
+
+* Keep Termux open during installation.
+
+* Keep your internet connection active.
+
+* Do not interrupt the extraction.
+
+* Do not run the command with `su`.
+
+When it finishes, send me the complete installation summary, especially any lines marked `FAIL`, `NOT FOUND` or `warn`.
+
+Next we'll create the Android application itself, including its PIN screen and private app selection interface.

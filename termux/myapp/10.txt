@@ -1,0 +1,46 @@
+Good. You're in the correct directory:
+
+`~/termux-android-build-env`
+
+Those are the setup instructions, not confirmation that the SDK has been installed yet.
+
+### Step 1 — Run the setup
+
+Enter:
+
+```bash
+./setup.sh --project ~/PrivateAppLocker
+```
+
+If you get a permission error, use:
+
+```bash
+bash setup.sh --project ~/PrivateAppLocker
+```
+
+### Step 2 — Wait for verification
+
+The script should download and configure the Android SDK tools. Let it finish, and don't close Termux while it is running.
+
+### Step 3 — Send me the result
+
+When it finishes, run:
+
+```bash
+echo "=== JAVA ==="
+java -version
+
+echo "=== ANDROID SDK ==="
+echo "$ANDROID_HOME"
+
+echo "=== AAPT2 ==="
+which aapt2
+
+echo "=== ADB ==="
+which adb
+
+echo "=== GRADLE ==="
+gradle --version
+```
+
+Send me the complete output. Then we'll configure the Android project and build the first version of your Private App Locker.

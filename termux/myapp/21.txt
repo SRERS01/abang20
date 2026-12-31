@@ -1,0 +1,52 @@
+The new error means your `app/build.gradle.kts` has a missing closing brace `}`. Let's replace the entire file with a clean, correctly structured version.
+
+### Step 1 — Replace the file
+
+Copy and run this complete command:
+
+```bash
+cd ~/PrivateAppLocker
+
+cat > app/build.gradle.kts <<'EOF'
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+}
+
+android {
+    namespace = "com.privateapplocker"
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = "com.privateapplocker"
+        minSdk = 23
+        targetSdk = 34
+        versionCode = 1
+        versionName = "1.0"
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+EOF
+```
+
+### Step 2 — Build again
+
+```bash
+./gradlew assembleDebug --no-daemon
+```
+
+If it succeeds, verify the APK:
+
+```bash
+ls -lh app/build/outputs/apk/debug/app-debug.apk
+```
+
+Send me the result. We'll take the next step after confirming the APK exists.

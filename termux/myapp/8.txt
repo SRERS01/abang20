@@ -1,0 +1,41 @@
+Good work. The repository has downloaded successfully, and we've inspected its main installation script and README.
+
+The setup script includes several useful safeguards:
+
+* Checks that the device is ARM64.
+
+* Downloads Android build-tool archives.
+
+* Verifies downloaded files using SHA-256 checksums.
+
+* Uses a separate SDK directory.
+
+* Avoids replacing your existing project.
+
+One thing to check: The README and script describe slightly different Gradle installation behaviour. We'll inspect the remaining installer before executing it.
+
+### Step 8C — Inspect the remaining installer
+
+Inside `~/termux-android-build-env`, run:
+
+```bash
+sed -n '220,520p' setup.sh
+```
+
+Then list the project files:
+
+```bash
+find . -maxdepth 2 -type f
+```
+
+Finally, check the Git repository:
+
+```bash
+git status --short --branch
+```
+
+Send me the output.
+
+Please don't execute `./setup.sh` yet. I want to inspect the remaining installation and verification commands first.
+
+After that, we'll install the SDK, configure your project and build your first Private App Locker APK.

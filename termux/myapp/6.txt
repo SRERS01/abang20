@@ -1,0 +1,38 @@
+Great. Your phone has plenty of available storage, and the Java configuration is ready.
+
+### Step 6 verification
+
+* Java 21: working.
+
+* Gradle 9.9.4: working.
+
+* AAPT: installed.
+
+* APK Signer: installed.
+
+* Available storage: approximately 88 GB.
+
+* Android SDK Manager: not installed.
+
+### Step 7 — Prepare Android SDK command-line tools
+
+We'll download Google's official Android command-line tools.
+
+First, check that your phone can reach Google's download server:
+
+```bash
+curl -I https://dl.google.com/android/repository/repository2-3.xml
+```
+
+Then check your project directory:
+
+```bash
+cd ~/PrivateAppLocker
+pwd
+```
+
+Send me the output of the first command.
+
+Why this step matters: We need the Android SDK platform, build tools and platform tools to compile, package and verify your private app locker APK.
+
+We'll keep the project in `~/PrivateAppLocker` and use the Termux background-session configuration so long builds can continue when you switch applications.

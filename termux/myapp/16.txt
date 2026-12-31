@@ -1,0 +1,45 @@
+The Gradle wrapper command has started. The warning about native environment integration is generally harmless on Termux.
+
+However, I noticed something important in your Kotlin input: several `import` statements appear joined together on the same line. Kotlin requires each import to be on its own line.
+
+Let's verify the source before attempting a build.
+
+### Step 1 — Check the Kotlin imports
+
+Run:
+
+```bash
+cd ~/PrivateAppLocker
+
+head -n 15 app/src/main/java/com/privateapplocker/MainActivity.kt
+```
+
+The imports should look like this:
+
+```kotlin
+package com.privateapplocker
+
+import android.app.Activity
+import android.os.Bundle
+import android.graphics.Color
+import android.view.Gravity
+import android.widget.*
+
+import java.security.MessageDigest
+import java.security.SecureRandom
+import javax.crypto.SecretKeyFactory
+import javax.crypto.spec.PBEKeySpec
+import android.util.Base64
+```
+
+### Step 2 — Check whether the wrapper was created
+
+Run:
+
+```bash
+ls -la gradlew gradle/wrapper/
+```
+
+Send me both outputs.
+
+We'll fix any formatting issues before downloading Gradle 8.9 or building the APK.
