@@ -1,0 +1,91 @@
+To prevent Termux from stopping downloads when your screen is off or you switch to another app, configure Android and Termux as follows.
+
+### 1\. Acquire a Termux wake lock
+
+Open Termux and run:
+
+```bash
+termux-wake-lock
+```
+
+This helps prevent the device from sleeping while Termux is working.
+
+### 2\. Disable battery optimization
+
+On your TECNO Android 13:
+
+* Open Settings.
+
+* Go to Apps → App Management.
+
+* Select Termux.
+
+* Open Battery usage.
+
+* Select Unrestricted or Don't optimize, depending on the available option.
+
+### 3\. Allow background activity
+
+In Termux app settings:
+
+* Allow background activity.
+
+* Allow background data.
+
+* Allow unrestricted data usage.
+
+* Avoid force-stopping Termux.
+
+### 4\. Use a persistent download session
+
+Install `tmux`:
+
+```bash
+pkg update && pkg install tmux -y
+```
+
+Start a session:
+
+```bash
+tmux new -s download
+```
+
+Run your download inside it:
+
+```bash
+wget -c "DOWNLOAD_URL"
+```
+
+Detach without stopping the download:
+
+Press:
+
+```text
+CTRL + B
+```
+
+Then press:
+
+```text
+D
+```
+
+Return later with:
+
+```bash
+tmux attach -t download
+```
+
+### 5\. Check wake lock
+
+```bash
+termux-wake-lock
+```
+
+When finished downloading, release it:
+
+```bash
+termux-wake-unlock
+```
+
+Important: `tmux` keeps a terminal session alive, while the wake lock helps prevent Android from suspending Termux. Neither guarantees uninterrupted downloads if Android kills the process or the network disconnects.
