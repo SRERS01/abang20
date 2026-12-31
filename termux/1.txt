@@ -1,0 +1,78 @@
+Let's set up Burp Suite natively on your TECNO Android phone using Termux, while keeping your Ubuntu installation available.
+
+We'll proceed step by step so we can verify each stage.
+
+### Step 1: Prepare Termux
+
+Open Termux normally. Do not enter `su`.
+
+Run:
+
+```bash
+pkg update && pkg upgrade -y
+```
+
+Then install the X11 repository:
+
+```bash
+pkg install x11-repo -y
+```
+
+Install Java and the graphical environment:
+
+```bash
+pkg install openjdk-17 termux-x11-nightly xfce4 -y
+```
+
+### Step 2: Verify Java
+
+Run:
+
+```bash
+java -version
+```
+
+Then:
+
+```bash
+echo $PREFIX
+```
+
+You should see Java 17 and a Termux directory.
+
+### Step 3: Prepare storage
+
+Run:
+
+```bash
+termux-setup-storage
+```
+
+Allow storage permission when Android asks.
+
+### Step 4: Verify installation
+
+Run:
+
+```bash
+command -v java
+command -v termux-x11
+command -v xfce4-session
+```
+
+### Step 5: Transfer Burp Suite
+
+Before transferring anything, let's locate the actual Burp installation on Ubuntu.
+
+On your Ubuntu laptop:
+
+```bash
+find ~/ /opt /usr/local \
+-name 'burpsuite_community.jar' 2>/dev/null
+```
+
+If the JAR is found, we can prepare the ADB transfer command using its actual path.
+
+Stop here and send me the output of Steps 2 and 4.
+
+We'll verify Java and X11 before proceeding to the Burp installation.
